@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b3d47">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Элим">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>Элимийн Ундарга</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тайван, дулаан, өндөр настанд ойлгомжтой — нэг том товч, том үсэг, цөөн өнгө.
+   IDEA: Элим — цөлийн дундах 12 булаг, 70 далдуу модтой баянбүрд (Гэтлэл 15:27): амрах, ундаалах газар.
+   PICTURE: оройн баянбүрдийн дүр зураг, түүн дээр мөргөлийн карт ба нэг том шүрэн улаан товч.
+   COLOUR/TYPE: гүн ус-ногоон #0b3d47, элсэн #f3e2bf, булгийн цэнхэр #7fd6d6, шүрэн #e5533d; Noto Serif + Noto Sans (Ө Ү бүрэн).
+   LAYOUT: нэг багана ≤760px, цэс баруун талаас гарна, хэсэг бүр өөрийн хуудас (#hash). */
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f1,#0a1d22);--card:light-dark(#ffffff,#10292f);--ink:light-dark(#14262b,#eef5f4);--soft:light-dark(#566a6f,#a7bfc1);--deep:#0b3d47;--sand:#f3e2bf;--spring:#7fd6d6;--coral:#e5533d;--tint:light-dark(#eaf3f1,#143238);--line:light-dark(#dfe7e4,#21434a);--fs:20px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{font-size:var(--fs);scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 "Noto Sans",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif",Cambria,serif;line-height:1.12;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.45rem,5vw,1.8rem)}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:4px solid #f2b705;outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.logo{display:inline-grid;place-items:center;flex:none;border-radius:50%;background:#fff;box-shadow:0 2px 8px #0003}.logo img{display:block;object-fit:contain}
+.bar{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff;box-shadow:0 2px 14px #0003}
+.bar .wrap{display:flex;align-items:center;gap:12px;min-height:76px}
+.brand{display:flex;align-items:center;gap:12px;flex:1;text-decoration:none}
+.brand b{font:700 1.35rem "Noto Serif",serif;display:block;line-height:1.1;white-space:nowrap}
+.brand small{font-size:.72rem;opacity:.8}
+@media(max-width:440px){.brand small{display:none}}
+.ib{display:flex;align-items:center;gap:8px;min-height:56px;padding:0 16px;border-radius:16px;border:2px solid #ffffff55;background:#ffffff14;color:#fff;font-weight:700;cursor:pointer}
+.ib.sm{padding:0;width:56px;justify-content:center}
+:root[lang=ko] body{word-break:keep-all}
+.lw{position:relative}
+.lmenu{position:absolute;right:0;top:64px;z-index:35;background:var(--card);border-radius:18px;box-shadow:0 14px 40px #0005;padding:8px;display:grid;gap:4px;min-width:180px}
+.lmenu button,.glang button{min-height:54px;border-radius:14px;border:0;background:transparent;color:var(--ink);font:700 1.05rem "Noto Sans",sans-serif;text-align:left;padding:0 16px;cursor:pointer}
+.lmenu button[aria-pressed=true]{background:var(--deep);color:#fff}
+.glang{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.glang button{background:#ffffff1f;color:#fff;border:2px solid #ffffff55;text-align:center;flex:1 1 0;padding:0 8px}
+.glang button[aria-pressed=true]{background:#fff;color:var(--deep)}
+.notice{background:var(--coral);color:#fff;font-weight:700;text-align:center;padding:10px 18px;font-size:.9rem}
+</style>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="#home" aria-label="Нүүр хуудас">
+    <span class="logo" style="width:48px;height:48px"><img src="logo.png" alt="Элим" width="44" height="44"></span>
+    
+  </a>
+  <div class="lw"><button class="ib sm" id="langBtn" aria-label="Хэл сонгох" aria-haspopup="true">МН</button>
+    <div class="lmenu" id="langMenu" hidden data-notr><button data-lang="mn">Монгол</button><button data-lang="en">English</button><button data-lang="ko">한국어</button></div></div>
+  <button class="ib sm" id="fsBtn" aria-label="Үсэг томруулах" title="Үсэг томруулах">А+</button>
+  <button class="ib" id="menuBtn" aria-expanded="false" aria-controls="drawer">
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>Цэс
+  </button>
+</div></header>
+<div class="notice" id="notice" hidden></div>
+
+<style>
+.scrim{position:fixed;inset:0;background:#0008;z-index:30;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(360px,88vw);background:var(--card);z-index:31;transform:translateX(105%);transition:transform .28s ease;display:flex;flex-direction:column;box-shadow:-10px 0 40px #0004;overflow-y:auto}
+.drawer.open{transform:none}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:18px 18px 8px}
+.dh b{font:700 1.3rem "Noto Serif",serif}
+.x{width:56px;height:56px;border-radius:16px;border:2px solid var(--line);background:transparent;cursor:pointer;font-size:1.4rem}
+.nav{display:grid;gap:6px;padding:8px 12px 20px}
+.nav a{display:flex;align-items:center;gap:16px;min-height:64px;padding:0 14px;border-radius:16px;text-decoration:none;font-weight:700;font-size:1.05rem}
+.nav a svg{flex:none;width:30px;height:30px}
+.nav a:hover{background:var(--tint)}
+.nav a[aria-current=page]{background:var(--deep);color:#fff}
+.nav hr{border:0;border-top:2px solid var(--line);margin:8px 6px}
+</style>
+<div class="scrim" id="scrim"></div>
+<nav class="drawer" id="drawer" aria-label="Цэс">
+  <div class="dh"><b>Цэс</b><button class="x" id="closeBtn" aria-label="Хаах">✕</button></div>
+  <div class="nav" id="nav"></div>
+</nav>
+
+<style>
+.hero{position:relative;height:clamp(310px,62vw,380px);overflow:hidden;background:var(--deep)}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .cap{position:absolute;left:0;right:0;top:22px;text-align:center;color:#fff;padding:0 18px}
+.hero h1{font-size:clamp(1.7rem,6.5vw,2.6rem);text-shadow:0 2px 12px #0006}
+.hero p{margin:6px 0 0;opacity:.9;font-size:.85rem}
+.hero .sub2{font:italic 600 .95rem "Noto Serif",serif;opacity:1;color:#f3e2bf;margin-top:4px}
+.livecard{position:relative;margin:-56px auto 0;background:var(--card);border-radius:28px;padding:22px 20px 24px;box-shadow:0 18px 50px #0b3d4733,0 2px 0 var(--line)}
+.state{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--soft);margin:0}
+.dot{width:16px;height:16px;border-radius:50%;background:#9fb4b7;flex:none}
+.on .dot{background:var(--coral);animation:pulse 1.6s infinite}
+.on .state{color:var(--coral)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #e5533d99}100%{box-shadow:0 0 0 14px #e5533d00}}
+.when{font:700 clamp(1.5rem,6vw,2.1rem)/1.15 "Noto Serif",serif;margin:8px 0 18px}
+.go{display:flex;align-items:center;justify-content:center;gap:16px;width:100%;min-height:112px;border-radius:24px;background:var(--coral);color:#fff;text-decoration:none;font:800 clamp(1.5rem,6.5vw,2rem)/1.1 "Noto Sans",sans-serif;box-shadow:0 8px 0 #a3321f,0 16px 30px #e5533d44;cursor:pointer}
+.go:active{transform:translateY(5px);box-shadow:0 3px 0 #a3321f}
+.go svg{flex:none}
+.go[aria-disabled=true]{background:#7d9599;box-shadow:0 8px 0 #4d6266}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:22px}
+.pair a{display:flex;align-items:center;gap:12px;min-height:84px;border-radius:20px;background:var(--tint);text-decoration:none;font-weight:800;padding:10px 14px;line-height:1.2}
+.pair a small{display:block;font-weight:400;font-size:.78rem;color:var(--soft)}
+.pair svg{flex:none;width:36px;height:36px}
+@media(max-width:400px){.pair a{flex-direction:column;align-items:flex-start;gap:6px}}
+.hint{color:var(--coral);font-weight:700;margin:14px 0 0;font-size:.9rem}
+.hint:empty{display:none}
+</style>
+<main id="v-home" class="view">
+  <div class="hero">
+    <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b3d47"/><stop offset=".62" stop-color="#2d7570"/><stop offset="1" stop-color="#e9b77a"/></linearGradient>
+        <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3d1"/><stop offset=".5" stop-color="#ffe2a3" stop-opacity=".9"/><stop offset="1" stop-color="#ffe2a3" stop-opacity="0"/></radialGradient>
+        <linearGradient id="dune" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e2bf"/><stop offset="1" stop-color="#d9b983"/></linearGradient>
+        <g id="palm"><path d="M0 0C1-18 4-34 10-48" stroke="#0a2c33" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+          <g fill="#0a2c33" transform="translate(10,-48)"><path d="M0 0C-10-8-24-6-30 4-20-2-10-2 0 0z"/><path d="M0 0C6-11 20-14 28-6 18-6 8-4 0 0z"/><path d="M0 0C12-2 22 6 24 16 16 8 8 3 0 0z"/><path d="M0 0C-8 4-14 12-14 22-9 12-5 6 0 0z"/><path d="M0 0C-2-10 2-20 8-24 4-14 2-8 0 0z"/></g></g>
+      </defs>
+      <rect width="400" height="220" fill="url(#sky)"/>
+      <circle cx="200" cy="150" r="70" fill="url(#sun)"/>
+      <g fill="#fff" opacity=".8"><circle cx="40" cy="30" r="1.2"/><circle cx="90" cy="55" r=".9"/><circle cx="330" cy="26" r="1.3"/><circle cx="370" cy="64" r=".9"/><circle cx="260" cy="40" r=".8"/><circle cx="140" cy="22" r="1"/></g>
+      <path d="M0 170Q80 148 170 162T400 156V220H0z" fill="#c99d66" opacity=".7"/>
+      <path d="M0 186Q100 168 210 182T400 176V220H0z" fill="url(#dune)"/>
+      <use href="#palm" transform="translate(70,188) scale(1.05)"/>
+      <use href="#palm" transform="translate(98,190) scale(.75) rotate(-8)"/>
+      <use href="#palm" transform="translate(300,186) scale(-1.1,1.1)"/>
+      <use href="#palm" transform="translate(330,190) scale(-.7,.7) rotate(6)"/>
+      <use href="#palm" transform="translate(150,186) scale(.55)"/>
+      <use href="#palm" transform="translate(262,186) scale(-.5,.5)"/>
+      <g fill="#7fd6d6"><ellipse cx="120" cy="200" rx="22" ry="4"/><ellipse cx="200" cy="196" rx="30" ry="5"/><ellipse cx="280" cy="202" rx="20" ry="4"/></g>
+      <g fill="#fff" opacity=".7"><ellipse cx="195" cy="195" rx="10" ry="1.2"/><ellipse cx="116" cy="199" rx="7" ry="1"/><ellipse cx="284" cy="201" rx="6" ry="1"/></g>
+    </svg>
+    <div class="cap"><h1 id="heroName">Элимийн Ундарга</h1><p class="sub2">Монголын Ахлагчдын Чиглэлийн Чуулган</p><p>«Тэд Элимд ирэв. Тэнд арван хоёр булаг, далан далдуу мод байв» — Гэтлэл 15:27</p></div>
+  </div>
+  <div class="wrap">
+    <section class="livecard" id="live" aria-labelledby="when">
+      <p class="state"><span class="dot"></span><span id="stateTx">Дараагийн мөргөл</span></p>
+      <p class="when" id="when">…</p>
+      <a class="go" id="go" target="_blank" rel="noopener">
+        <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#fff"/><path d="M22 16l20 12-20 12z" fill="#e5533d"/></svg>
+        <span id="goTx">Мөргөлд орох</span>
+      </a>
+      <div class="pair">
+        <a id="fb" target="_blank" rel="noopener"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#1877f2"/><path d="M22 33V21h4l.6-4.6H22v-3c0-1.3.4-2.2 2.3-2.2H27V7.3A33 33 0 0 0 23.4 7C19.9 7 17.5 9.1 17.5 13v3.4h-4V21h4v12z" fill="#fff"/></svg><span>Facebook<small>Зөвхөн үзэх</small></span></a>
+        <a id="meet" target="_blank" rel="noopener"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#00897b"/><rect x="8" y="13" width="17" height="14" rx="3" fill="#fff"/><path d="M25 18l7-4.5v13L25 22z" fill="#fff"/></svg><span>Google Meet<small>Хамт оролцох</small></span></a>
+      </div>
+      <a class="givebtn" href="#give"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27s-11-6.6-11-14a6 6 0 0 1 11-3.3A6 6 0 0 1 27 13c0 7.4-11 14-11 14z" fill="#e5533d"/></svg>Өргөл өргөх</a>
+      <p class="hint" id="hint"></p>
+    </section>
+  </div>
+
+<style>
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:30px 0 10px}
+.tile{display:flex;flex-direction:column;gap:10px;min-height:132px;padding:18px;border-radius:22px;background:var(--card);border:2px solid var(--line);text-decoration:none}
+.tile svg{width:40px;height:40px;flex:none}
+.tile.wide svg{width:46px;height:46px;color:var(--sand)}
+.tile b{font-size:1.05rem;line-height:1.2}
+.tile small{color:var(--soft);font-size:.8rem;line-height:1.3}
+.tile.wide{grid-column:1/-1;flex-direction:row;align-items:center;background:var(--deep);color:#fff;border-color:var(--deep);min-height:0}
+.tile.wide small{color:#d6ebe8}
+.tile.wide blockquote{margin:0;font:600 1.1rem/1.4 "Noto Serif",serif}
+</style>
+  <div class="wrap">
+    <section class="soon" id="soonBox" hidden><div class="soonh"><h2>Удахгүй болох</h2><a href="#calendar">Календарь ›</a></div><div class="elist" id="soon"></div></section>
+    <div class="tiles" id="tiles"></div>
+  </div>
+</main>
+
+<style>
+.page{padding-top:28px;padding-bottom:60px}
+.page h2{margin-bottom:6px}
+.lead{color:var(--soft);margin:0 0 20px}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 16px;border-radius:14px;background:var(--tint);text-decoration:none;font-weight:700;margin-bottom:18px}
+.week{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.week li{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:14px;padding:18px;border-radius:20px;background:var(--card);border:2px solid var(--line);align-items:center}
+.week .tm{font:700 1.55rem "Noto Serif",serif;white-space:nowrap;color:var(--deep)}
+.week .dy{display:block;font-weight:800;font-size:1.05rem}
+.week .nt{color:var(--soft);font-size:.88rem}
+.week li.nx{border-color:var(--coral);box-shadow:0 0 0 3px #e5533d22}
+.week li.nx .tm{color:var(--coral)}
+.tag{display:inline-block;background:var(--coral);color:#fff;font-size:.7rem;font-weight:800;padding:2px 10px;border-radius:99px;margin-left:6px;vertical-align:2px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .week .tm{color:var(--spring)}}
+:root[data-theme=dark] .week .tm{color:var(--spring)}
+</style>
+<main id="v-schedule" class="view" hidden><div class="wrap page">
+  <a class="back" href="#home">‹ Нүүр</a>
+  <h2>Мөргөлийн хуваарь</h2>
+  <p class="lead">Долоо хоног бүр. Улаан хүрээтэй нь дараагийн мөргөл.</p>
+  <ul class="week" id="week"></ul>
+</div></main>
+
+<style>
+.verse{position:relative;border-radius:28px;background:var(--deep);color:#fff;padding:34px 26px;overflow:hidden}
+.verse::after{content:"";position:absolute;right:-40px;bottom:-40px;width:180px;height:180px;border-radius:50%;background:#7fd6d61f}
+.verse .yr{display:inline-block;background:var(--sand);color:var(--deep);font-weight:800;font-size:.8rem;padding:4px 14px;border-radius:99px;margin-bottom:16px}
+.verse blockquote{margin:0;font:600 clamp(1.4rem,5.5vw,1.9rem)/1.4 "Noto Serif",serif;position:relative}
+.verse cite{display:block;margin-top:16px;font-style:normal;font-weight:800;color:var(--sand)}
+.vnote{margin:18px 4px 0;white-space:pre-line}
+</style>
+<main id="v-verse" class="view" hidden><div class="wrap page">
+  <a class="back" href="#home">‹ Нүүр</a>
+  <h2 style="margin-bottom:16px">Энэ жилийн үг</h2>
+  <div class="verse"><span class="yr" id="vYear"></span><blockquote id="vText"></blockquote><cite id="vRef"></cite></div>
+  <p class="vnote" id="vNote"></p>
+</div></main>
+
+<style>
+.study{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.study li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;padding:16px 18px;border-radius:20px;background:var(--card);border:2px solid var(--line);align-items:center}
+.cal{grid-row:span 2;width:4.2em;text-align:center;border-radius:14px;background:var(--tint);padding:6px 0;line-height:1.1}
+.cal small{display:block;font-size:.7rem;font-weight:700;color:var(--soft)}
+.cal b{font:700 1.6rem "Noto Serif",serif}
+.study .t{font-weight:800}
+.study .r{color:var(--soft);font-size:.9rem}
+.study li.now{border-color:var(--coral)}
+.study li.now .cal{background:var(--coral);color:#fff}.study li.now .cal small{color:#fff}
+.study li.done{opacity:.5}
+</style>
+<style>
+.soon{margin-top:30px}.soonh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}.soonh a{font-weight:800;color:var(--coral);text-decoration:none}
+.elist{display:grid;gap:10px}
+.ev{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:14px 16px;border-radius:18px;background:var(--card);border:2px solid var(--line);border-left:8px solid var(--k,#0b3d47)}
+.ev .dc{grid-row:span 2;text-align:center;min-width:3.4em;line-height:1.1}.ev .dc b{display:block;font:700 1.5rem "Noto Serif",serif}.ev .dc small{font-size:.72rem;color:var(--soft);font-weight:700}
+.ev .tt{font-weight:800}.ev .sb{color:var(--soft);font-size:.85rem;grid-column:2}.ev .tm{grid-row:span 2;font-weight:800;white-space:nowrap;color:var(--k,#0b3d47)}
+.calbox{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:14px}
+.calh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.calh b{font:700 1.2rem "Noto Serif",serif;text-align:center;flex:1}
+.calh button{width:52px;height:52px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-size:1.3rem;cursor:pointer;color:var(--ink)}
+.cgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cgrid .wd{text-align:center;font-size:.72rem;font-weight:800;color:var(--soft);padding:4px 0}
+.cgrid button{aspect-ratio:1;border-radius:12px;border:0;background:transparent;color:var(--ink);font:700 1rem "Noto Sans",sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0}
+.cgrid button.out{visibility:hidden}.cgrid button.td{outline:2px solid var(--coral)}.cgrid button[aria-pressed=true]{background:var(--deep);color:#fff}
+.dots{display:flex;gap:2px;height:6px}.dots i{width:6px;height:6px;border-radius:50%;background:var(--k)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 4px 0;font-size:.78rem;color:var(--soft)}.legend span{display:flex;align-items:center;gap:6px}.legend i{width:10px;height:10px;border-radius:50%;background:var(--k)}
+.team{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px;margin-bottom:14px}
+.team h3{font-size:1.3rem;margin:0 0 2px}.team .ld{color:var(--coral);font-weight:800;font-size:.9rem}.team .ds{margin:8px 0 12px;white-space:pre-line;color:var(--soft)}
+.team details summary{cursor:pointer;color:var(--soft);font-weight:700;margin-top:10px;min-height:44px;display:flex;align-items:center}
+.pform{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px}
+.pform textarea,.pform input[type=text]{width:100%;min-height:52px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-size:18px}
+.pform textarea{min-height:140px;resize:vertical}
+.chk{display:flex;align-items:center;gap:12px;min-height:48px;font-weight:700;cursor:pointer}.chk input{width:26px;height:26px;accent-color:var(--deep)}
+.pr{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px}
+.pr p{margin:6px 0 0;white-space:pre-line}.pr small{color:var(--soft);font-weight:700}.pr .ans{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:99px;background:#1f8a5b;color:#fff;font-size:.72rem;font-weight:800}
+.pa{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.pa button{min-height:44px;padding:0 12px;border-radius:12px;border:0;font-weight:800;cursor:pointer;background:var(--card);color:var(--ink)}
+.pa button.on{background:var(--deep);color:#fff}
+.sub2l{grid-column:1/-1;border-top:2px dashed var(--line);padding-top:10px}
+</style>
+<main id="v-calendar" class="view" hidden><div class="wrap page">
+  <a class="back" href="#home">‹ Нүүр</a>
+  <h2 style="margin-bottom:16px">Чуулганы календарь</h2>
+  <div class="calbox"><div class="calh"><button id="calPrev" aria-label="Өмнөх сар">‹</button><b id="calTitle"></b><button id="calNext" aria-label="Дараах сар">›</button></div>
+    <div class="cgrid" id="cgrid"></div>
+    <div class="legend" id="legend"></div></div>
+  <h3 id="calDayTitle" style="margin:22px 0 10px;font-size:1.2rem"></h3>
+  <div class="elist" id="calDay"></div>
+  <h3 style="margin:26px 0 10px;font-size:1.2rem">Энэ сарын үйл явдлууд</h3>
+  <div class="elist" id="calMonth"></div>
+</div></main>
+<main id="v-teams" class="view" hidden><div class="wrap page">
+  <a class="back" href="#home">‹ Нүүр</a>
+  <h2>Сайнмэдээний багууд</h2>
+  <p class="lead">Баг бүрийн үйл ажиллагаа, төлөвлөгөө</p>
+  <div id="teams"></div>
+</div></main>
+<main id="v-prayer" class="view" hidden><div class="wrap page">
+  <a class="back" href="#home">‹ Нүүр</a>
+  <h2>Залбирлын хүсэлт</h2>
+  <p class="lead">«Аливаа юмны төлөө залбирал, гуйлтаар Бурханд хүсэлтээ илэрхийл» — Филиппой 4:6</p>
+  <div class="pform">
+    <label class="fld"><span>Таны нэр</span><input type="text" id="pName" maxlength="60"></label>
+    <label class="fld"><span>Залбирлын хүсэлт</span><textarea id="pText" maxlength="1500" placeholder="Юуны төлөө залбируулах вэ?"></textarea></label>
+    <label class="chk"><input type="checkbox" id="pAnon"><span>Нэрээ нууцлах</span></label>
+    <label class="chk"><input type="checkbox" id="pShare" checked><span>Чуулганы гишүүдтэй хуваалцах</span></label>
+    <p class="sub" style="margin:2px 0 12px">Хуваалцахгүй бол зөвхөн удирдагчид харна.</p>
+    <button class="gbtn" id="pSend">Хүсэлт илгээх</button>
+    <p class="gmsg" id="pMsg"></p>
+  </div>
+  <h3 style="margin:26px 0 10px;font-size:1.2rem">Хамтдаа залбирцгаая</h3>
+  <div class="elist" id="prayers"></div>
+</div></main>
+<style>
+.player{position:relative;aspect-ratio:16/9;background:#000;border-radius:20px;overflow:hidden;box-shadow:0 12px 30px #0003}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player .ph{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:700;text-align:center;padding:20px}
+.now{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 6px}.now b{font-size:1.15rem}
+.pctl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 6px}.pctl button{min-height:58px;border-radius:16px;border:0;background:var(--tint);color:var(--ink);font-weight:800;font-size:1rem;cursor:pointer}
+.yt{width:100%;min-height:52px;border-radius:14px;border:2px solid var(--line);background:transparent;color:var(--soft);font-weight:700;cursor:pointer;margin-bottom:16px}
+.songs{display:grid;gap:8px}
+.song{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px;border-radius:16px;background:var(--card);border:2px solid var(--line);cursor:pointer;text-align:left;color:var(--ink)}
+.song img{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:var(--tint)}
+.song b{font-size:1rem;line-height:1.3}.song i{font-style:normal;color:var(--coral);font-size:1.4rem;padding-right:6px}
+.song[aria-current=true]{border-color:var(--coral);background:var(--tint)}
+.prog{background:var(--deep);color:#fff;border-radius:24px;padding:20px}
+.prog b{font:700 2rem "Noto Serif",serif}.prog small{opacity:.85}
+.bar{height:14px;border-radius:99px;background:#ffffff33;margin:12px 0 6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--sand);border-radius:99px}
+.dayc{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:16px;margin-top:16px}
+.dayh{display:flex;align-items:center;gap:8px}.dayh div{flex:1;text-align:center}.dayh b{display:block;font:700 1.25rem "Noto Serif",serif}.dayh small{color:var(--soft);font-weight:700}
+.dayh button{width:52px;height:52px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-size:1.3rem;cursor:pointer;color:var(--ink)}
+.chap{display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:0 14px;margin-top:8px;border-radius:16px;border:2px solid var(--line);background:var(--bg);font:700 1.15rem "Noto Sans",sans-serif;color:var(--ink);cursor:pointer;text-align:left}
+.chap .bx{width:30px;height:30px;border-radius:9px;border:3px solid var(--deep);display:grid;place-items:center;flex:none;color:#fff;font-size:1rem}
+.chap[aria-pressed=true]{background:#e6f4ec;border-color:#1f8a5b}.chap[aria-pressed=true] .bx{background:#1f8a5b;border-color:#1f8a5b}
+:root[data-theme=dark] .chap[aria-pressed=true]{background:#123a2a}
+.bsec{margin:14px 2px 2px;font-weight:800;color:var(--soft);font-size:.85rem}
+.allbtn{width:100%;min-height:56px;margin-top:12px;border-radius:16px;border:0;background:var(--deep);color:#fff;font-weight:800;font-size:1rem;cursor:pointer}
+.books{display:grid;gap:8px;margin-top:10px}
+.books details{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:0 14px}
+.books summary{list-style:none;cursor:pointer;min-height:56px;display:flex;align-items:center;justify-content:space-between;font-weight:800;gap:10px}
+.books summary small{color:var(--soft);font-weight:700}.books summary small.done{color:#1f8a5b}
+.cgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;padding-bottom:14px}
+.cgr button{aspect-ratio:1;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;cursor:pointer}
+.cgr button[aria-pressed=true]{background:#1f8a5b;border-color:#1f8a5b;color:#fff}
+</style>
+<main id="v-songs" class="view" hidden><div class="wrap page">
+  <a class="back" href="#home">‹ Нүүр</a>
+  <h2 style="margin-bottom:16px">Магтан дуу</h2>
+  <div class="player" id="player"><div class="ph">Дуу сонгоно уу</div></div>
+  <div class="now" data-notr><b id="nowT"></b></div>
+  <div class="pctl"><button id="sPrev">‹ Өмнөх</button><button id="sNext">Дараах ›</button></div>
+  <button class="yt" id="sYt">YouTube-ээр нээх</button>
+  <div class="songs" id="songs"></div>
+</div></main>
+<main id="v-bible" class="view" hidden><div class="wrap page">
+  <a class="back" href="#home">‹ Нүүр</a>
+  <h2>Жилийн Библи унших</h2>
+  <p class="lead">Өдөр бүр 2–3 бүлэг уншаад нэг жилд Библийг уншина. Сургаалт үгсийг сар бүр, Дуулалыг мягмар гарагийн үүрийн залбиралд уншина. Эхэлсэн өдрөөсөө тоологдоно.</p>
+  <div class="prog" id="bProg" data-notr></div>
+  <div class="dayc"><div class="dayh"><button id="bPrev" aria-label="Өмнөх өдөр">‹</button><div id="bDayT" data-notr></div><button id="bNext" aria-label="Дараах өдөр">›</button></div>
+    <div id="bDay" data-notr></div><button class="allbtn" id="bAll">Энэ өдрийнхийг бүгдийг уншсан</button><button class="yt" id="bToday" style="margin:10px 0 0">Өнөөдөр рүү буцах</button></div>
+  <h3 style="margin:26px 0 4px;font-size:1.2rem">Ном бүрээр</h3>
+  <div class="books" id="bBooks" data-notr></div>
+</div></main>
+<style>
+.lsearch{width:100%;min-height:56px;padding:0 16px;border-radius:16px;border:2px solid var(--line);background:var(--card);font-size:18px;color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
+.chips button{flex:none;min-height:46px;padding:0 16px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.lib{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+.book{display:flex;flex-direction:column;border-radius:18px;background:var(--card);border:2px solid var(--line);overflow:hidden;cursor:pointer;text-align:left;padding:0;color:var(--ink)}
+.cover{position:relative;aspect-ratio:3/4;background:linear-gradient(160deg,var(--deep),#145a66);display:grid;place-items:center;overflow:hidden}
+.cover b{color:#f3e2bf;font:700 1.05rem/1.25 "Noto Serif",serif;padding:16px;text-align:center}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
+.book .bi{padding:10px 12px 14px}.book .bi strong{display:block;font-size:.95rem;line-height:1.3}.book .bi small{color:var(--soft);font-size:.8rem}
+.book .rd{display:inline-block;margin-top:8px;padding:6px 14px;border-radius:99px;background:var(--coral);color:#fff;font-weight:800;font-size:.8rem}
+.bdesc{grid-column:1/-1}
+@media(min-width:620px){.lib{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<main id="v-library" class="view" hidden><div class="wrap page">
+  <a class="back" href="#home">‹ Нүүр</a>
+  <h2 style="margin-bottom:14px">Номын сан</h2>
+  <input class="lsearch" id="lq" type="search" placeholder="Ном хайх…">
+  <div class="chips" id="lcats"></div>
+  <div class="lib" id="lib"></div>
+</div></main>
+<main id="v-study" class="view" hidden><div class="wrap page">
+  <a class="back" href="#home">‹ Нүүр</a>
+  <div class="banner" data-bg="study" hidden></div>
+  <h2 id="stTitle">Библийн хичээл</h2>
+  <p class="lead" id="stLead"></p>
+  <ul class="study" id="study"></ul>
+</div></main>
+
+<style>
+.news{display:grid;gap:12px}
+.news article{padding:18px 20px;border-radius:20px;background:var(--card);border:2px solid var(--line);border-left:8px solid var(--coral)}
+.news b{display:block;font-size:1.1rem}
+.news time{display:block;color:var(--coral);font-weight:700;font-size:.82rem;margin-bottom:2px}
+.news p{margin:4px 0 0;color:var(--soft);white-space:pre-line}
+.nimg{display:block;width:100%;max-height:260px;object-fit:cover;border-radius:14px;margin-top:10px}
+.empty{color:var(--soft);padding:20px;text-align:center;border:2px dashed var(--line);border-radius:20px}
+</style>
+<main id="v-news" class="view" hidden><div class="wrap page">
+  <a class="back" href="#home">‹ Нүүр</a>
+  <div class="banner" data-bg="news" hidden></div>
+  <h2 style="margin-bottom:16px">Мэдээ, зарлал</h2>
+  <div class="news" id="news"></div>
+</div></main>
+
+<style>
+.help{display:grid;gap:14px}
+.box{padding:20px;border-radius:22px;background:var(--card);border:2px solid var(--line)}
+.box h3{font-size:1.15rem;margin-bottom:10px}
+.box ol{margin:0;padding-left:1.3em}.box li{margin-bottom:8px}
+.call{display:flex;align-items:center;justify-content:center;gap:12px;min-height:76px;border-radius:20px;background:var(--deep);color:#fff;text-decoration:none;font-weight:800;font-size:1.2rem;text-align:center;padding:10px}
+</style>
+<style>
+.givebtn{display:flex;align-items:center;justify-content:center;gap:12px;min-height:72px;margin-top:14px;border-radius:20px;border:3px solid var(--coral);color:var(--coral);text-decoration:none;font-weight:800;font-size:1.15rem}
+.qrbox{background:#fff;border-radius:28px;padding:22px;text-align:center;box-shadow:0 10px 30px #0b3d4722;border:2px solid var(--line)}
+.qrbox img{width:min(100%,320px);aspect-ratio:1;object-fit:contain;display:block;margin:0 auto;image-rendering:pixelated}
+.qrbox p{margin:12px 0 0;color:#14262b;font-weight:700}
+.acct{display:grid;gap:10px;margin-top:16px}
+.arow{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;background:var(--card);border:2px solid var(--line)}
+.arow div{flex:1}.arow small{display:block;color:var(--soft);font-size:.78rem;font-weight:700}
+.arow b{font-size:1.2rem;word-break:break-all}
+.cp{flex:none;min-height:52px;padding:0 16px;border-radius:14px;border:0;background:var(--deep);color:#fff;font-weight:800;cursor:pointer}
+.steps{margin:18px 0 10px;padding-left:1.3em}.steps li{margin-bottom:6px}
+.banks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bank{display:flex;align-items:center;gap:12px;min-height:72px;padding:10px 14px;border-radius:18px;background:var(--card);border:2px solid var(--line);font-weight:800;cursor:pointer;text-align:left}
+.bank i{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font-style:normal;font-size:.8rem;font-weight:800}
+@media(max-width:360px){.banks{grid-template-columns:1fr}}
+</style>
+<main id="v-give" class="view" hidden><div class="wrap page">
+  <a class="back" href="#home">‹ Нүүр</a>
+  <div class="banner" data-bg="give" hidden></div>
+  <h2>Өргөл өргөх</h2>
+  <p class="lead">«Хүн бүр зүрхэндээ шийдсэнээрээ өгөг» — 2 Коринт 9:7</p>
+  <div class="qrbox" id="qrBox"><img id="qrImg" alt="Өргөлийн QR код" onerror="this.parentNode.hidden=true"><p>Банкны app-аараа уншуулна уу</p></div>
+  <div class="acct" id="acct"></div>
+  <h3 style="margin-top:26px;font-size:1.2rem">Утсаараа шилжүүлэх</h3>
+  <ol class="steps"><li><b>«Хуулах»</b> дарж дансны дугаарыг хуулна.</li><li>Доороос өөрийн банкны app-ыг сонгоно.</li><li>Шилжүүлэг хийж, гүйлгээний утгад <b id="noteTx">Өргөл</b> гэж бичнэ.</li></ol>
+  <div class="banks" id="banks"></div>
+</div></main>
+
+<style>
+.banner{height:170px;border-radius:24px;background:var(--deep) center/cover no-repeat;margin-bottom:18px;box-shadow:0 10px 30px #0b3d4722}
+.albums{display:grid;gap:26px}
+.album h3{font-size:1.25rem;margin:0 0 4px}.album small{color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.grid button{padding:0;border:0;border-radius:12px;overflow:hidden;aspect-ratio:1;background:var(--tint);cursor:pointer}
+.grid img{width:100%;height:100%;object-fit:cover;display:block}
+.viewer{position:fixed;inset:0;z-index:50;background:#000;display:flex;flex-direction:column}
+.vtop{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;color:#fff;gap:10px}
+.vtop b{font-size:.95rem}
+.vtop button{width:56px;height:56px;border-radius:16px;border:2px solid #fff6;background:#fff2;color:#fff;font-size:1.4rem;cursor:pointer}
+.strip{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.strip figure{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:8px}
+.strip img{max-width:100%;max-height:78vh;object-fit:contain}
+.strip figcaption{color:#fff;text-align:center;margin-top:10px;font-size:.95rem}
+.vnav{display:flex;justify-content:space-between;padding:10px 14px 18px}
+.vnav button{min-width:110px;min-height:56px;border-radius:16px;border:0;background:#fff;color:#0b3d47;font-weight:800;cursor:pointer}
+</style>
+<main id="v-gallery" class="view" hidden><div class="wrap page">
+  <a class="back" href="#home">‹ Нүүр</a>
+  <div class="banner" data-bg="gallery" hidden></div>
+  <h2 style="margin-bottom:16px">Зургийн цомог</h2>
+  <div class="albums" id="albums"></div>
+</div></main>
+<div class="viewer" id="viewer" hidden><div class="vtop"><b id="vTitle"></b><button id="vClose" aria-label="Хаах">✕</button></div><div class="strip" id="strip"></div><div class="vnav"><button id="vPrev">‹ Өмнөх</button><button id="vNext">Дараах ›</button></div></div>
+
+<main id="v-help" class="view" hidden><div class="wrap page">
+  <a class="back" href="#home">‹ Нүүр</a>
+  <h2 style="margin-bottom:16px">Тусламж</h2>
+  <div class="help">
+    <div class="box"><h3>Утасны нүүрэнд байрлуулах</h3><ol>
+      <li><b>Android:</b> Chrome-ын баруун дээд <b>⋮</b> → «Нүүр дэлгэцэнд нэмэх».</li>
+      <li><b>iPhone:</b> Safari-ын доод <b>Хуваалцах</b> → «Нүүр дэлгэцэнд нэмэх».</li>
+      <li>Цаашид нүүрэн дээрх <b>Элим</b>-ийг дараад улаан товчийг дарахад л болно.</li></ol></div>
+    <div class="box"><h3>Үсэг жижиг байвал</h3><p style="margin:0">Дээд талын <b>А+</b> товчийг дарахад үсэг томорно. Дахин дарвал буцна.</p></div>
+    <div class="box"><h3>Орж чадахгүй бол</h3><p style="margin:0 0 12px">Үйлчлэгч рүү залгаарай:</p><a class="call" id="call"></a><p id="callTx" style="text-align:center;margin:8px 0 0;color:var(--soft)"></p></div>
+  </div>
+</div></main>
+
+<style>
+.adm h3{font-size:1.2rem;margin:0 0 4px}
+.adm .box{margin-bottom:16px}
+.adm .sub{color:var(--soft);font-size:.85rem;margin:0 0 14px}
+.fld{display:grid;gap:4px;margin-bottom:12px}
+.fld>span{font-weight:700;font-size:.85rem}
+.adm input,.adm select,.adm textarea{width:100%;min-height:52px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-size:16px}
+.adm textarea{min-height:96px;resize:vertical}
+.adm input:focus,.adm select:focus,.adm textarea:focus{border-color:var(--deep);outline:none}
+.row{position:relative;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));padding:14px;padding-right:66px;border-radius:16px;background:var(--tint);margin-bottom:10px}
+.row .del{position:absolute;top:10px;right:10px;width:46px;height:46px;border-radius:12px;border:0;background:#e5533d22;color:var(--coral);font-size:1.2rem;cursor:pointer}
+.row .fld{margin:0}
+.add{min-height:52px;padding:0 18px;border-radius:14px;border:2px dashed var(--deep);background:transparent;font-weight:700;cursor:pointer;color:var(--ink)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg label{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;border:2px solid var(--line);font-weight:700;cursor:pointer}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg input:checked+span{color:#fff}.seg label:has(input:checked){background:var(--deep);border-color:var(--deep);color:#fff}
+.savebar{position:sticky;bottom:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 0;background:var(--bg);border-top:2px solid var(--line);margin-top:10px}
+.btn{min-height:56px;padding:0 22px;border-radius:16px;border:0;font-weight:800;cursor:pointer}
+.btn.pri{background:var(--coral);color:#fff}.btn.sec{background:var(--tint)}
+.btn:disabled{opacity:.5;cursor:default}
+.msg{font-weight:700;font-size:.9rem;flex:1 1 200px}
+.login{text-align:center;padding:30px 22px}
+.login svg{margin-bottom:10px}
+.warn{color:var(--coral);font-size:.8rem;font-weight:700}
+details.sec{padding:0}details.sec>summary{list-style:none;cursor:pointer;padding:18px 20px;font:700 1.15rem "Noto Serif",serif;display:flex;justify-content:space-between;align-items:center}
+details.sec>summary::after{content:"▾";font-size:1rem;color:var(--soft)}details.sec[open]>summary::after{content:"▴"}
+details.sec[open]{padding:0 20px 20px}details.sec[open]>summary{padding:18px 0}
+.imgf{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.imgf img{width:96px;height:64px;object-fit:cover;border-radius:10px;border:2px solid var(--line)}.imgf i{color:var(--soft);font-size:.85rem}
+.up{display:inline-flex;align-items:center;cursor:pointer}
+.mem{display:grid;gap:4px 10px;grid-template-columns:minmax(0,1fr) auto;padding:12px 14px;border-radius:16px;background:var(--tint);margin-bottom:8px}
+.mem b{font-size:1.05rem}.mem small{color:var(--soft)}.mem .st{font-weight:800;font-size:.8rem;align-self:start;padding:3px 10px;border-radius:99px;background:var(--card)}
+.mem .acts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.mem .acts button{min-height:46px;padding:0 14px;border-radius:12px;border:0;font-weight:800;cursor:pointer}
+.ok{background:#1f8a5b;color:#fff}.no{background:var(--coral);color:#fff}.rm{background:var(--card);color:var(--ink)}
+.gth{width:100%;max-height:180px;object-fit:cover;border-radius:12px;grid-column:1/-1}
+</style>
+<main id="v-admin" class="view adm" hidden><div class="wrap page">
+  <a class="back" href="#home">‹ Нүүр</a>
+  <div id="admLogin" class="box login">
+    <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="var(--tint)"/><rect x="20" y="29" width="24" height="18" rx="4" fill="#0b3d47"/><path d="M25 29v-5a7 7 0 0 1 14 0v5" stroke="#0b3d47" stroke-width="4" fill="none"/></svg>
+    <h2>Админ нэвтрэх</h2>
+    <p class="sub" id="loginTx" style="margin-top:8px"></p>
+    <label class="fld" style="max-width:260px;margin:0 auto 14px"><input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="ПИН код" style="text-align:center;font-size:22px;letter-spacing:.3em"></label>
+    <button class="btn pri" id="loginBtn">Нэвтрэх</button>
+    <div id="srvBox" style="margin-top:22px;text-align:left"><details><summary class="sub" style="cursor:pointer">Серверийн холбоос</summary>
+      <label class="fld" style="margin-top:10px"><input id="srvUrl" type="url" placeholder="https://script.google.com/macros/s/…/exec"></label>
+      <button class="btn sec" id="srvSave" type="button">Хадгалах</button></details></div>
+  </div>
+  <div id="admPanel" hidden>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;flex-wrap:wrap">
+      <h2>Админ самбар</h2><div style="display:flex;gap:8px"><button class="btn sec" id="syncNow" type="button">Шинэчлэх</button><button class="btn sec" id="logoutBtn">Гарах</button></div>
+    </div>
+    <p class="sub">Хэсэг бүрийг дарж нээгээд засна. Дуусаад доорх <b>Хадгалах</b>-ыг дарна.</p>
+    <form id="admForm" autocomplete="off" onsubmit="return false"></form>
+    <div class="savebar"><button class="btn pri" id="saveBtn" type="button" disabled>Хадгалах</button><button class="btn sec" id="revertBtn" type="button" disabled>Буцаах</button><span class="msg" id="saveMsg"></span></div>
+  </div>
+</div></main>
+
+<style>
+.gate{position:fixed;inset:0;z-index:40;background:var(--deep);color:#fff;overflow-y:auto;display:flex;flex-direction:column}
+.gate .gw{max-width:520px;width:100%;margin:auto;padding:28px 22px 40px}
+.gate h1{font-size:clamp(1.8rem,7vw,2.4rem);margin:14px 0 6px}
+.gate p{opacity:.9;margin:0 0 18px}
+.gcard{background:var(--card);color:var(--ink);border-radius:26px;padding:22px}
+.gcard .fld input{width:100%;min-height:60px;padding:10px 16px;border-radius:16px;border:2px solid var(--line);background:var(--bg);font-size:20px}
+.gcard .fld>span{font-weight:800}
+.gbtn{width:100%;min-height:68px;border-radius:20px;border:0;background:var(--coral);color:#fff;font:800 1.25rem "Noto Sans",sans-serif;cursor:pointer;margin-top:6px}
+.gbtn.sec{background:var(--tint);color:var(--ink)}
+.gmsg{min-height:1.4em;font-weight:700;color:var(--coral);margin:12px 0 0}
+.gwait{text-align:center}.gwait svg{margin:6px auto 12px;display:block}
+.gadm{display:block;margin:22px auto 0;background:none;border:0;color:#fff;opacity:.75;text-decoration:underline;font-size:.9rem;cursor:pointer;min-height:44px}
+</style>
+<div class="gate" id="gate" hidden><div class="gw">
+  <div class="glang" data-notr><button data-lang="mn">Монгол</button><button data-lang="en">English</button><button data-lang="ko">한국어</button></div>
+  <span class="logo" style="width:76px;height:76px"><img src="logo.png" alt="Элим" width="70" height="70"></span>
+  <h1>Элимийн Ундаргад тавтай морил</h1>
+  <p id="gLead">Энэ app зөвхөн чуулганы гишүүдэд зориулагдсан. Нэр, утсаа бичээд хүсэлт илгээнэ үү.</p>
+  <div class="gcard" id="gForm">
+    <label class="fld"><span>Таны нэр</span><input id="gName" autocomplete="name" maxlength="60" placeholder="Жишээ: Е. Итгэл"></label>
+    <label class="fld"><span>Утасны дугаар</span><input id="gPhone" type="tel" inputmode="tel" maxlength="20" placeholder="9911-2233"></label>
+    <button class="gbtn" id="gSend">Хүсэлт илгээх</button>
+    <p class="gmsg" id="gMsg"></p>
+  </div>
+  <div class="gcard gwait" id="gWait" hidden>
+    <svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="#eaf3f1"/><circle cx="36" cy="36" r="22" fill="none" stroke="#0b3d47" stroke-width="5"/><path d="M36 24v13l8 6" stroke="#e5533d" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+    <h2 id="gwTitle">Хүсэлт илгээгдлээ</h2>
+    <p id="gwTx" style="color:var(--soft);margin:10px 0 18px">Чуулганы админ зөвшөөрсний дараа app нээгдэнэ. Түр хүлээнэ үү.</p>
+    <button class="gbtn" id="gCheck">Дахин шалгах</button>
+    <button class="gbtn sec" id="gEdit" style="margin-top:10px">Нэр, утсаа засах</button>
+    <p class="gmsg" id="gMsg2"></p>
+  </div>
+  <button class="gadm" id="gAdm">Админ нэвтрэх</button>
+  <div class="gcard" id="gAdmBox" hidden style="margin-top:12px">
+    <label class="fld"><span>Админы ПИН</span><input id="gPin" type="password" inputmode="numeric"></label>
+    <button class="gbtn" id="gPinBtn">Нэвтрэх</button>
+    <p class="gmsg" id="gMsg3"></p>
+  </div>
+</div></div>
+<p style="text-align:center;color:var(--soft);font-size:.8rem;padding:10px 18px 40px;margin:0" id="foot">Бурхан та бүхнийг ивээх болтугай</p>
+
+<script src="config.js"></script>
+<script>
+{
+/* Анхдагч мэдээлэл — админ хадгалсны дараа өгөгдлийн сангаас уншина */
+const DEFAULT={
+  name:"Элимийн Ундарга", notice:"",
+  meet:"", fb:"", main:"meet", phone:"",
+  services:[
+    {day:3,time:"19:00",name:"Лхагва гарагийн мөргөл",note:"Залбирал, Үгийн хуваалцлага",len:120},
+    {day:5,time:"19:00",name:"Баасан гарагийн мөргөл",note:"Магтаал, залбирал",len:120},
+    {day:0,time:"09:50",name:"Эзэний өдрийн мөргөл",note:"Ням гарагийн нийт мөргөл",len:120}],
+  give:{bank:"",acct:"",owner:"",note:"Өргөл",qr:""},
+  bg:{home:"",verse:"",study:"",news:"",give:"",gallery:""}, gallery:[], teams:[], events:[], prayers:[], songs:[], books:[],
+  verse:{year:"2026 оны үг",text:"Бүх зүрхээрээ ЭЗЭНд найд. Өөрийн ухаанаараа бүү түш.",ref:"Сургаалт үгс 3:5",note:""},
+  studyTitle:"Шүүгчид ном", studyLead:"Лхагва гарагийн мөргөлийн дараа",
+  study:[
+    {date:"2026-11-26",title:"Гидеон — айдсаас итгэл рүү",ref:"Шүүгчид 6–8"},
+    {date:"2026-12-03",title:"Абимелех ба Иефта",ref:"Шүүгчид 9–12"},
+    {date:"2026-12-10",title:"Самсон — хүч ба сул тал",ref:"Шүүгчид 13–16"},
+    {date:"2026-12-17",title:"Израильд хаан байсангүй",ref:"Шүүгчид 17–21"}],
+  news:[
+    {date:"2026-12-24",t:"Христийн мэндэлсний баярын мөргөл",d:"Баярын тусгай мөргөл болно. Гэр бүлээрээ ирээрэй."},
+    {date:"2026-12-31",t:"Шинэ жилийн залбирлын шөнө",d:"Оройн залбирал, талархлын цуглаан."}]
+};
+const DAYS=["Ням","Даваа","Мягмар","Лхагва","Пүрэв","Баасан","Бямба"];
+const BOOKS=[["Эхлэл","Genesis","창세기",50],["Гэтлэл","Exodus","출애굽기",40],["Левит","Leviticus","레위기",27],["Тооллого","Numbers","민수기",36],["Дэд хууль","Deuteronomy","신명기",34],["Иошуа","Joshua","여호수아",24],["Шүүгчид","Judges","사사기",21],["Рут","Ruth","룻기",4],["1 Самуел","1 Samuel","사무엘상",31],["2 Самуел","2 Samuel","사무엘하",24],["1 Хаад","1 Kings","열왕기상",22],["2 Хаад","2 Kings","열왕기하",25],["1 Шастир","1 Chronicles","역대상",29],["2 Шастир","2 Chronicles","역대하",36],["Езра","Ezra","에스라",10],["Нехемиа","Nehemiah","느헤미야",13],["Естер","Esther","에스더",10],["Иов","Job","욥기",42],["Дуулал","Psalms","시편",150],["Сургаалт үгс","Proverbs","잠언",31],["Номлогчийн","Ecclesiastes","전도서",12],["Соломоны дуу","Song of Songs","아가",8],["Исаиа","Isaiah","이사야",66],["Иеремиа","Jeremiah","예레미야",52],["Гашуудал","Lamentations","예레미야애가",5],["Езекиел","Ezekiel","에스겔",48],["Даниел","Daniel","다니엘",12],["Хосеа","Hosea","호세아",14],["Иоел","Joel","요엘",3],["Амос","Amos","아모스",9],["Обадиа","Obadiah","오바댜",1],["Иона","Jonah","요나",4],["Мика","Micah","미가",7],["Нахум","Nahum","나훔",3],["Хабаккук","Habakkuk","하박국",3],["Зефаниа","Zephaniah","스바냐",3],["Хаггаи","Haggai","학개",2],["Зехариа","Zechariah","스가랴",14],["Малахи","Malachi","말라기",4],["Матай","Matthew","마태복음",28],["Марк","Mark","마가복음",16],["Лук","Luke","누가복음",24],["Иохан","John","요한복음",21],["Үйлс","Acts","사도행전",28],["Ром","Romans","로마서",16],["1 Коринт","1 Corinthians","고린도전서",16],["2 Коринт","2 Corinthians","고린도후서",13],["Галат","Galatians","갈라디아서",6],["Ефес","Ephesians","에베소서",6],["Филиппой","Philippians","빌립보서",4],["Колоссай","Colossians","골로새서",4],["1 Тесалоник","1 Thessalonians","데살로니가전서",5],["2 Тесалоник","2 Thessalonians","데살로니가후서",3],["1 Тимот","1 Timothy","디모데전서",6],["2 Тимот","2 Timothy","디모데후서",4],["Тит","Titus","디도서",3],["Филемон","Philemon","빌레몬서",1],["Еврей","Hebrews","히브리서",13],["Иаков","James","야고보서",5],["1 Петр","1 Peter","베드로전서",5],["2 Петр","2 Peter","베드로후서",3],["1 Иохан","1 John","요한일서",5],["2 Иохан","2 John","요한이서",1],["3 Иохан","3 John","요한삼서",1],["Иуда","Jude","유다서",1],["Илчлэл","Revelation","요한계시록",22]];
+const CH=[];BOOKS.forEach((b,bi)=>{for(let c=1;c<=b[3];c++)CH.push([bi,c])});
+const NCH=CH.length;
+const PS_BI=18,PR_BI=19;
+const PLAN=CH.map((x,i)=>i).filter(i=>CH[i][0]!==PS_BI&&CH[i][0]!==PR_BI);
+const NPL=PLAN.length;
+var PS_WEEK=["1–5", "6–8", "9–11", "12–17", "18–19", "20–22", "23–26", "27–30", "31–33", "34–35", "36–37", "38–40", "41–44", "45–48", "49–50", "51–54", "55–58", "59–62", "63–66", "67–68", "69–70", "71–72", "73–74", "75–77", "78:1–39", "78:40 – 79", "80–82", "83–85", "86–88", "89", "90–92", "93–96", "97–101", "102–103", "104", "105", "106", "107–108", "109–111", "112–115", "116–118", "119:1–48", "119:49–96", "119:97–144", "119:145 – 121", "122–128", "129–134", "135–136", "137–139", "140–143", "144–146", "147–150"];
+var openBooks=new Set(),bDay=null,songI=-1,calM=null,calSel=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const pad=n=>String(n).padStart(2,"0");
+const okUrl=u=>typeof u==="string"&&/^https:\/\//.test(u.trim());
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const norm=c=>{const o=Object.assign(clone(DEFAULT),c||{});
+  ["services","study","news","gallery","teams","events","prayers","songs","books"].forEach(k=>{if(!Array.isArray(o[k]))o[k]=[]});
+  o.verse=Object.assign({},DEFAULT.verse,o.verse||{});o.give=Object.assign({},DEFAULT.give,o.give||{});o.bg=Object.assign({},DEFAULT.bg,o.bg||{});o.teams.forEach(t=>{if(!Array.isArray(t.plans))t.plans=[]});return o};
+
+let dirty=false;
+let cfg=norm(null);
+try{const c=JSON.parse(ls.get("elimCfg")||"null");if(c)cfg=norm(c)}catch(e){}
+
+const I={
+  home:'<path d="M4 15L16 5l12 10v12H20v-8h-8v8H4z" fill="currentColor"/>',
+  schedule:'<rect x="4" y="6" width="24" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M4 12h24M10 3v6M22 3v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="20" r="3" fill="#e5533d"/>',
+  verse:'<path d="M5 6h9a3 3 0 0 1 3 3v18a3 3 0 0 0-3-3H5zM27 6h-7a3 3 0 0 0-3 3v18a3 3 0 0 1 3-3h7z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>',
+  study:'<rect x="6" y="4" width="20" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M16 9v10M12 13h8" stroke="#e5533d" stroke-width="2.6" stroke-linecap="round"/>',
+  news:'<path d="M5 13v6l4 1 3 7h4l-2-6 12 4V7L9 12z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>',
+  help:'<circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M12.5 12.5a3.5 3.5 0 1 1 5 3.2c-1 .5-1.5 1.2-1.5 2.3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="22.5" r="1.7" fill="currentColor"/>',
+  give:'<path d="M16 27s-11-6.6-11-14a6 6 0 0 1 11-3.3A6 6 0 0 1 27 13c0 7.4-11 14-11 14z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>',
+  gallery:'<rect x="4" y="7" width="24" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="11" cy="13" r="2.4" fill="#e5533d"/><path d="M6 24l7-7 5 5 3-3 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>',
+  calendar:'<rect x="4" y="6" width="24" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M4 12h24M10 3v6M22 3v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M9 17h3M15 17h3M21 17h2M9 22h3M15 22h3" stroke="#0aa06e" stroke-width="2.6" stroke-linecap="round"/>',
+  teams:'<circle cx="11" cy="11" r="4" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="22" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M3 27c0-5 3.6-8 8-8s8 3 8 8M18 20c4 0 9 2 9 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',
+  prayer:'<path d="M16 4c-2 4-6 9-6 14v8h12v-8c0-5-4-10-6-14z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M16 9v15" stroke="#e5533d" stroke-width="2.4" stroke-linecap="round"/>',
+  songs:'<path d="M12 23V7l14-3v16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><circle cx="8.5" cy="23.5" r="3.5" fill="currentColor"/><circle cx="22.5" cy="20.5" r="3.5" fill="#e5533d"/>',
+  bible:'<path d="M7 4h16a2 2 0 0 1 2 2v22H9a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M11 13l3 3 6-6" fill="none" stroke="#1f8a5b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  library:'<rect x="4" y="5" width="6" height="22" rx="1.5" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="12" y="5" width="6" height="22" rx="1.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M21 7l5-1.5 4 20-5 1.5z" fill="none" stroke="#e5533d" stroke-width="2.4" stroke-linejoin="round"/>',
+  admin:'<rect x="7" y="14" width="18" height="14" rx="3" fill="currentColor"/><path d="M11 14v-3a5 5 0 0 1 10 0v3" stroke="currentColor" stroke-width="2.6" fill="none"/>'
+};
+const svg=k=>`<svg viewBox="0 0 32 32" aria-hidden="true">${I[k]}</svg>`;
+const MENU=[["home","Нүүр"],["schedule","Мөргөлийн хуваарь"],["verse","Энэ жилийн үг"],["calendar","Чуулганы календарь"],["study","Библийн хичээл"],["teams","Сайнмэдээний багууд"],["prayer","Залбирлын хүсэлт"],["songs","Магтан дуу"],["bible","Жилийн Библи унших"],["library","Номын сан"],["news","Мэдээ, зарлал"],["give","Өргөл өргөх"],["gallery","Зургийн цомог"],["help","Тусламж"]];
+$("nav").innerHTML=MENU.map(([k,t])=>`<a href="#${k}" data-k="${k}">${svg(k)}${t}</a>`).join("")+`<hr><a href="#admin" data-k="admin">${svg("admin")}Админ</a>`;
+
+// цэс
+const drawer=$("drawer"),scrim=$("scrim");
+const menu=o=>{drawer.classList.toggle("open",o);scrim.classList.toggle("open",o);$("menuBtn").setAttribute("aria-expanded",o);if(o)$("closeBtn").focus()};
+$("menuBtn").addEventListener("click",()=>menu(true));
+$("closeBtn").addEventListener("click",()=>menu(false));
+scrim.addEventListener("click",()=>menu(false));
+drawer.addEventListener("click",e=>{if(e.target.closest("a"))menu(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")menu(false)});
+
+// үсгийн хэмжээ
+const setFs=v=>{document.documentElement.style.setProperty("--fs",v+"px");$("fsBtn").setAttribute("aria-pressed",v!=="20");$("fsBtn").textContent=v==="20"?"А+":"А";ls.set("elimFs",v)};
+setFs(ls.get("elimFs")||"20");
+$("fsBtn").addEventListener("click",()=>setFs((ls.get("elimFs")||"20")==="20"?"25":"20"));
+
+// хуудас солих
+const VIEWS=["home","schedule","verse","calendar","study","teams","prayer","songs","bible","library","news","give","gallery","help","admin"];
+function route(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v="home";
+  VIEWS.forEach(k=>$("v-"+k).hidden=k!==v);
+  document.querySelectorAll("#nav a").forEach(a=>{if(a.dataset.k===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  if(v==="admin")showAdmin();
+  window.scrollTo(0,0)}
+addEventListener("hashchange",route);
+
+// мөргөл тооцох
+function findNext(now){let best=null;
+  for(let k=-1;k<=7;k++)for(const s of cfg.services){
+    const [h,m]=String(s.time||"0:0").split(":").map(Number);
+    const st=new Date(now);st.setDate(st.getDate()+k);st.setHours(h||0,m||0,0,0);
+    if(st.getDay()!==Number(s.day))continue;
+    const end=new Date(st.getTime()+(Number(s.len)||120)*60000);
+    if(end<now)continue;
+    const live=now>=new Date(st.getTime()-20*60000);
+    if(!best||st<best.st)best={s,st,live}}
+  return best}
+const ymd=d=>{const [y,m,dd]=String(d||"").split("-").map(Number);return y?new Date(y,m-1,dd):null};
+const dayWord=(d,now)=>{const a=new Date(d);a.setHours(0,0,0,0);const b=new Date(now);b.setHours(0,0,0,0);
+  const n=Math.round((a-b)/864e5);return n===0?"Өнөөдөр":n===1?"Маргааш":DAYS[d.getDay()]+" гараг"};
+
+function link(el,url){
+  if(okUrl(url)){el.href=url.trim();el.removeAttribute("aria-disabled");el.onclick=null}
+  else{el.removeAttribute("href");el.setAttribute("aria-disabled","true");
+    el.onclick=e=>{e.preventDefault();$("hint").textContent="Холбоос хараахан ороогүй байна. Үйлчлэгч рүү залгаарай."}}}
+
+function renderLive(){
+  const now=new Date(),n=findNext(now);
+  $("live").classList.toggle("on",!!(n&&n.live));
+  if(!n){$("stateTx").textContent="Мөргөлийн хуваарь";$("when").textContent="Хуваарь ороогүй байна";return}
+  $("stateTx").textContent=n.live?(now<n.st?"Удахгүй эхэлнэ — одоо орж болно":"Мөргөл явагдаж байна"):"Дараагийн мөргөл";
+  $("when").innerHTML=n.live?`<span>${esc(n.s.name)}</span>`:`<span>${esc(dayWord(n.st,now))}</span>, ${esc(n.s.time)} — <span>${esc(n.s.name)}</span>`;
+  $("goTx").textContent=n.live?"Одоо мөргөлд орох":"Мөргөлд орох";
+  const order=[...cfg.services].sort((a,b)=>((a.day+6)%7)-((b.day+6)%7)||String(a.time).localeCompare(b.time));
+  $("week").innerHTML=order.length?order.map(s=>`<li class="${s===n.s?"nx":""}"><span class="tm">${esc(s.time)}</span><span><span class="dy">${esc(DAYS[s.day])}${s===n.s?'<span class="tag">Дараагийнх</span>':""}</span><span class="dy" style="font-weight:600">${esc(s.name)}</span><span class="nt">${esc(s.note)}</span></span></li>`).join(""):'<li class="empty">Хуваарь ороогүй</li>';
+}
+
+function render(){
+  document.title=cfg.name||"Элимийн Ундарга";
+  $("heroName").textContent=cfg.name||"Элимийн Ундарга";
+  $("notice").hidden=!cfg.notice;$("notice").textContent=cfg.notice||"";
+  link($("fb"),cfg.fb);link($("meet"),cfg.meet);link($("go"),cfg.main==="meet"?cfg.meet:cfg.fb);
+  renderLive();
+  // үг
+  $("vYear").textContent=cfg.verse.year;$("vText").textContent="«"+cfg.verse.text+"»";$("vRef").textContent=cfg.verse.ref;$("vNote").textContent=cfg.verse.note||"";
+  // хичээл
+  const today=new Date();today.setHours(0,0,0,0);let marked=false,nextSt=null;
+  const st=[...cfg.study].sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+  $("stTitle").textContent="Библийн хичээл — "+(cfg.studyTitle||"");$("stLead").textContent=cfg.studyLead||"";
+  $("study").innerHTML=st.length?st.map(x=>{const d=ymd(x.date);let c="";
+    if(d&&d<today)c="done";else if(!marked){c="now";marked=true;nextSt=x}
+    return `<li class="${c}"><div class="cal"><small>${d?(d.getMonth()+1)+"-р сар":""}</small><b>${d?pad(d.getDate()):"—"}</b></div><div class="t">${esc(x.title)}</div><div class="r">${esc(x.ref)}${c==="now"?" · Дараагийн хичээл":""}</div></li>`}).join(""):'<li class="empty">Хичээл ороогүй</li>';
+  // мэдээ
+  const nw=[...cfg.news].sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
+  $("news").innerHTML=nw.length?nw.map(x=>{const d=ymd(x.date);return `<article>${d?`<time>${d.getMonth()+1}-р сарын ${d.getDate()}</time>`:""}<b>${esc(x.t)}</b>${imgUrl(x.img)?`<img class="nimg" src="${esc(imgUrl(x.img))}" alt="" loading="lazy">`:""}<p>${esc(x.d)}</p></article>`}).join(""):'<div class="empty">Одоогоор мэдээ алга</div>';
+  // утас
+  if(cfg.phone){$("call").href="tel:"+cfg.phone.replace(/[^\d+]/g,"");$("call").textContent="Залгах: "+cfg.phone;$("callTx").textContent=""}
+  else{$("call").removeAttribute("href");$("call").textContent="Утасны дугаар удахгүй";$("callTx").textContent=""}
+  // нүүрийн хавтангууд
+  const T=[["schedule","Мөргөлийн хуваарь",cfg.services.length+" мөргөл долоо хоногт"],
+    ["calendar","Чуулганы календарь","Бүх үйл явдал нэг дор"],
+    ["teams","Сайнмэдээний багууд",cfg.teams.length?cfg.teams.length+" баг":"Удахгүй"],
+    ["prayer","Залбирлын хүсэлт","Хүсэлтээ илгээх"],
+    ["songs","Магтан дуу",cfg.songs.length?cfg.songs.length+" дуу":"Удахгүй"],
+    ["bible","Жилийн Библи унших",bibleSummary()],
+    ["library","Номын сан",cfg.books.length?cfg.books.length+" ном":"Удахгүй"],
+    ["study","Библийн хичээл",nextSt?nextSt.title:(cfg.studyTitle||"")],
+    ["news","Мэдээ, зарлал",cfg.news.length?cfg.news.length+" мэдээ":"Шинэ мэдээ алга"],
+    ["give","Өргөл өргөх","QR, данс, банкны app"],
+    ["gallery","Зургийн цомог",cfg.gallery.length?cfg.gallery.length+" зураг":"Удахгүй"],
+    ["help","Тусламж","Утсанд байрлуулах, залгах"]];
+  renderGive();renderBg();renderGallery();renderCal();renderSoon();renderTeams();renderPrayers();renderSongs();renderBible();renderLib();
+  $("tiles").innerHTML=`<a class="tile wide" href="#verse">${svg("verse")}<span><small>${esc(cfg.verse.year)}</small><blockquote>«${esc(cfg.verse.text)}»</blockquote><small>${esc(cfg.verse.ref)}</small></span></a>`+
+    T.map(([k,t,s])=>`<a class="tile" href="#${k}">${svg(k)}<b>${t}</b><small>${esc(s)}</small></a>`).join("");
+  if(!$("v-admin").hidden&&!dirty&&authed())buildForm();
+}
+render();setInterval(renderLive,30000);
+
+/* ===== Календарь, удахгүй болох, багууд, залбирал ===== */
+function KIND(){return{prov:["#b7791f","Сургаалт үгс"],psalm:["#1e88e5","Үүрийн залбирал"],event:["#e5533d","Үйл явдал"],team:["#0aa06e","Сайнмэдээний баг"],study:["#6b2bd9","Библийн хичээл"],news:["#c98a00","Мэдээ"],service:["#0b3d47","Мөргөл"]}}
+function dkey(d){return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`}
+function calItems(from,to,withSvc){const out=[];const inR=d=>d&&d>=from&&d<=to;
+  cfg.events.forEach(e=>{const d=ymd(e.date);if(inR(d))out.push({d,time:e.time,title:e.title,sub:[e.place,e.note].filter(Boolean).join(" · "),kind:"event"})});
+  cfg.teams.forEach(t=>t.plans.forEach(p=>{const d=ymd(p.date);if(inR(d))out.push({d,time:p.time,title:p.title,sub:[t.name,p.note].filter(Boolean).join(" · "),kind:"team"})}));
+  cfg.study.forEach(s=>{const d=ymd(s.date);if(inR(d))out.push({d,time:"",title:s.title,sub:s.ref,kind:"study"})});
+  cfg.news.forEach(n=>{const d=ymd(n.date);if(inR(d))out.push({d,time:"",title:n.t,sub:"",kind:"news"})});
+  if(withSvc)for(let d=new Date(from);d<=to;d.setDate(d.getDate()+1))cfg.services.forEach(s=>{if(Number(s.day)===d.getDay())out.push({d:new Date(d),time:s.time,title:s.name,sub:s.note,kind:"service"})});
+  if(withSvc)for(let d=new Date(from);d<=to;d.setDate(d.getDate()+1)){const dd=new Date(d),ps=psalmLabel(dd);
+    if(ps)out.push({d:dd,time:"",title:`${bname(PS_BI)} ${ps}`,sub:"",kind:"psalm"});
+    out.push({d:dd,time:"",title:`${bname(PR_BI)} ${rng(provFor(dd))}`,sub:"Өдөр бүрийн уншлага",kind:"prov"})}
+  return out.sort((a,b)=>a.d-b.d||String(a.time).localeCompare(String(b.time)))}
+function evHtml(x,showDate=true){const k=KIND()[x.kind];
+  return `<div class="ev" style="--k:${k[0]}">${showDate?`<div class="dc"><b>${x.d.getDate()}</b><small>${x.d.getMonth()+1}-р сар</small></div>`:`<div class="dc"><small>${esc(k[1])}</small></div>`}<span class="tt">${esc(x.title)}</span>${x.time?`<span class="tm">${esc(x.time)}</span>`:"<span></span>"}<span class="sb"><span>${esc(DAYS[x.d.getDay()])}</span>${x.sub?" · "+esc(x.sub):""}</span></div>`}
+function renderCal(){const now=new Date();now.setHours(0,0,0,0);
+  if(!calM)calM=new Date(now.getFullYear(),now.getMonth(),1);
+  const y=calM.getFullYear(),m=calM.getMonth(),first=new Date(y,m,1),last=new Date(y,m+1,0);
+  if(!calSel||calSel.slice(0,7)!==dkey(first).slice(0,7))calSel=(now>=first&&now<=last)?dkey(now):dkey(first);
+  const items=calItems(first,last,true),by={};items.forEach(x=>{(by[dkey(x.d)]=by[dkey(x.d)]||[]).push(x)});
+  $("calTitle").textContent=`${y} оны ${m+1}-р сар`;
+  const WD=["Да","Мя","Лх","Пү","Ба","Бя","Ня"],K=KIND();
+  let g=WD.map(w=>`<span class="wd">${w}</span>`).join("");const lead=(first.getDay()+6)%7;
+  for(let i=0;i<lead;i++)g+=`<button class="out" tabindex="-1" aria-hidden="true"></button>`;
+  for(let d=1;d<=last.getDate();d++){const dt=new Date(y,m,d),k=dkey(dt),its=by[k]||[];
+    const kinds=[...new Set(its.map(x=>x.kind).filter(k=>k!=="prov"))].slice(0,4);
+    g+=`<button data-day="${k}" class="${k===dkey(now)?"td":""}" aria-pressed="${k===calSel}">${d}<span class="dots">${kinds.map(q=>`<i style="--k:${K[q][0]}"></i>`).join("")}</span></button>`}
+  $("cgrid").innerHTML=g;
+  $("legend").innerHTML=Object.values(K).map(([c,l])=>`<span><i style="--k:${c}"></i><span>${esc(l)}</span></span>`).join("");
+  const sd=ymd(calSel),di=by[calSel]||[];
+  $("calDayTitle").innerHTML=`<span>${sd.getMonth()+1}-р сарын ${sd.getDate()}</span>, <span>${esc(DAYS[sd.getDay()])}</span>`;
+  $("calDay").innerHTML=di.length?di.map(x=>evHtml(x,false)).join(""):'<div class="empty">Энэ өдөр үйл явдал алга</div>';
+  const mi=items.filter(x=>!["service","prov","psalm"].includes(x.kind));
+  $("calMonth").innerHTML=mi.length?mi.map(x=>evHtml(x)).join(""):'<div class="empty">Энэ сард тусгай үйл явдал алга</div>'}
+$("cgrid").addEventListener("click",e=>{const b=e.target.closest("[data-day]");if(b){calSel=b.dataset.day;renderCal()}});
+$("calPrev").addEventListener("click",()=>{calM=new Date(calM.getFullYear(),calM.getMonth()-1,1);renderCal()});
+$("calNext").addEventListener("click",()=>{calM=new Date(calM.getFullYear(),calM.getMonth()+1,1);renderCal()});
+function renderSoon(){const a=new Date();a.setHours(0,0,0,0);const b=new Date(a);b.setDate(b.getDate()+30);
+  const it=calItems(a,b,false).slice(0,5);$("soonBox").hidden=!it.length;$("soon").innerHTML=it.map(x=>evHtml(x)).join("")}
+function renderTeams(){const now=new Date();now.setHours(0,0,0,0);
+  $("teams").innerHTML=cfg.teams.length?cfg.teams.map(t=>{const ps=[...t.plans].map(p=>({...p,d:ymd(p.date)})).filter(p=>p.d).sort((a,b)=>a.d-b.d);
+    const up=ps.filter(p=>p.d>=now),past=ps.filter(p=>p.d<now).reverse();
+    const row=p=>evHtml({d:p.d,time:p.time,title:p.title,sub:p.note,kind:"team"});
+    return `<section class="team"><h3>${esc(t.name)}</h3>${t.leader?`<div class="ld"><span>Ахлагч</span>: ${esc(t.leader)}</div>`:""}${t.desc?`<p class="ds">${esc(t.desc)}</p>`:""}<div class="elist">${up.length?up.map(row).join(""):'<div class="empty">Төлөвлөгөө удахгүй</div>'}</div>${past.length?`<details><summary>Өнгөрсөн үйл ажиллагаа (${past.length})</summary><div class="elist">${past.map(row).join("")}</div></details>`:""}</section>`}).join(""):'<div class="empty">Багуудын мэдээлэл удахгүй</div>'}
+function renderPrayers(){if(!$("pName").value)$("pName").value=ls.get("elimName")||"";
+  $("prayers").innerHTML=cfg.prayers.length?cfg.prayers.map(p=>`<div class="pr"><small>${esc(p.name)} · ${esc(String(p.date).slice(0,10))}</small>${p.answered?'<span class="ans">Хариулагдсан</span>':""}<p>${esc(p.text)}</p></div>`).join(""):'<div class="empty">Одоогоор хуваалцсан хүсэлт алга</div>'}
+
+/* ===== Магтан дуу (YouTube) ===== */
+function ytInfo(u){u=String(u||"").trim();if(!/^https:\/\//.test(u))return null;
+  const L=u.match(/[?&]list=([\w-]+)/),V=u.match(/(?:youtu\.be\/|v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/);
+  if(V)return {id:V[1],list:L?L[1]:"",thumb:`https://i.ytimg.com/vi/${V[1]}/mqdefault.jpg`};
+  if(L)return {id:"",list:L[1],thumb:""};return null}
+function songList(){return cfg.songs.map(s=>({...s,yt:ytInfo(s.url)})).filter(s=>s.yt)}
+function renderSongs(){const L=songList();
+  $("songs").innerHTML=L.length?L.map((s,i)=>`<button class="song" data-song="${i}" aria-current="${i===songI}">${s.yt.thumb?`<img src="${esc(s.yt.thumb)}" alt="" loading="lazy">`:"<img alt=\"\">"}<b>${esc(s.title||("Дуу "+(i+1)))}</b><i>▶</i></button>`).join(""):'<div class="empty">Одоогоор дуу нэмэгдээгүй байна</div>';
+  $("nowT").textContent=songI>=0&&L[songI]?(L[songI].title||""):""}
+function playSong(i){const L=songList();if(!L.length)return;songI=(i+L.length)%L.length;const y=L[songI].yt;
+  const src=y.id?`https://www.youtube-nocookie.com/embed/${y.id}?autoplay=1&playsinline=1&rel=0${y.list?"&list="+y.list:""}`:`https://www.youtube-nocookie.com/embed/videoseries?list=${y.list}&autoplay=1&playsinline=1`;
+  $("player").innerHTML=`<iframe src="${esc(src)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="YouTube"></iframe>`;
+  renderSongs()}
+$("songs").addEventListener("click",e=>{const b=e.target.closest("[data-song]");if(b){playSong(+b.dataset.song);window.scrollTo({top:0,behavior:"smooth"})}});
+$("sPrev").addEventListener("click",()=>playSong(songI<0?0:songI-1));
+$("sNext").addEventListener("click",()=>playSong(songI+1));
+$("sYt").addEventListener("click",()=>{const L=songList();const s=L[Math.max(songI,0)];if(!s)return;
+  const u=s.yt.id?`https://www.youtube.com/watch?v=${s.yt.id}${s.yt.list?"&list="+s.yt.list:""}`:`https://www.youtube.com/playlist?list=${s.yt.list}`;
+  if(window.Native&&Native.openExternal)Native.openExternal(u);else location.href=u});
+
+/* ===== Жилийн Библи унших ===== */
+
+function bname(bi){return BOOKS[bi][{mn:0,en:1,ko:2}[typeof LANG==="string"?LANG:"mn"]]}
+function dayRange(d){return [Math.floor(d*NPL/365),Math.floor((d+1)*NPL/365)]}
+function readGet(){const s=ls.get("elimRead")||"";return s.length===NCH?s.split(""):Array(NCH).fill("0")}
+function readSet(a){ls.set("elimRead",a.join(""))}
+function dailyGet(){try{return JSON.parse(ls.get("elimDaily")||"{}")||{}}catch(e){return {}}}
+function dailySet(o){ls.set("elimDaily",JSON.stringify(o))}
+function bStart(){let s=ls.get("elimBibleStart");if(!/^\d{4}-\d{2}-\d{2}$/.test(s||"")){const n=new Date();s=`${n.getFullYear()}-${pad(n.getMonth()+1)}-${pad(n.getDate())}`;ls.set("elimBibleStart",s)}return ymd(s)}
+function todayIdx(){const n=new Date();return Math.max(0,Math.min(364,Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-bStart())/864e5)))}
+/* Сургаалт үгс: сарын өдөр бүр 1 бүлэг; сарын сүүлийн өдөр 31 хүртэл бүгдийг */
+function provFor(d){const day=d.getDate(),last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
+  if(day<last)return [day];const o=[];for(let c=day;c<=31;c++)o.push(c);return o}
+/* Дуулал: мягмар гарагийн үүрийн залбирал — 2461 ишлэлийг 52 долоо хоногт ишлэлийн тоогоор тэнцүүлж хуваасан (≈47/долоо хоног) */
+function psalmLabel(d){if(d.getDay()!==2)return "";const j=new Date(d.getFullYear(),0,1),ft=new Date(d.getFullYear(),0,1+((2-j.getDay()+7)%7));
+  const k=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-ft)/(7*864e5))%52;return PS_WEEK[k]}
+function rng(a){return a.length>1?`${a[0]}–${a[a.length-1]}`:`${a[0]}`}
+function bibleSummary(){const r=readGet();return `${PLAN.filter(i=>r[i]==="1").length} / ${NPL}`}
+function fmtDate(d){const m=d.getMonth()+1,dd=d.getDate(),L=typeof LANG==="string"?LANG:"mn";
+  return L==="en"?`${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m-1]} ${dd}`:L==="ko"?`${m}월 ${dd}일`:`${m}-р сарын ${dd}`}
+function T3(mn,en,ko){const L=typeof LANG==="string"?LANG:"mn";return L==="en"?en:L==="ko"?ko:mn}
+function box(on){return `<span class="bx">${on?"✓":""}</span>`}
+function renderBible(){if(bDay===null)bDay=todayIdx();const r=readGet(),dl=dailyGet();
+  const done=PLAN.filter(i=>r[i]==="1").length,pct=Math.round(done*100/NPL);
+  const ti=todayIdx(),b0=dayRange(ti)[1];let behind=0;for(let k=0;k<b0;k++)if(r[PLAN[k]]!=="1")behind++;
+  $("bProg").innerHTML=`<small>${T3("Жилийн төлөвлөгөө (Дуулал, Сургаалт үгсээс бусад)","Year plan (except Psalms and Proverbs)","1년 계획 (시편·잠언 제외)")}</small><div><b>${done}</b> / ${NPL} · ${pct}%</div><div class="bar"><i style="width:${pct}%"></i></div><small>${behind?T3(`Өнөөдрийг хүртэл ${behind} бүлэг үлдсэн`,`${behind} chapters to catch up`,`오늘까지 ${behind}장 남음`):T3("Төлөвлөгөөний дагуу явж байна ✓","You are on track ✓","계획대로 잘 하고 있어요 ✓")}</small>`;
+  const [a,b]=dayRange(bDay),st=bStart(),dt=new Date(st.getFullYear(),st.getMonth(),st.getDate()+bDay),dk=dkey(dt);
+  const wd=T3(DAYS[dt.getDay()],["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][dt.getDay()],["일요일","월요일","화요일","수요일","목요일","금요일","토요일"][dt.getDay()]);
+  $("bDayT").innerHTML=`<b>${T3(`${bDay+1}-р өдөр`,`Day ${bDay+1}`,`${bDay+1}일째`)}</b><small>${esc(fmtDate(dt))} · ${esc(wd)}${bDay===ti?" · "+T3("Өнөөдөр","Today","오늘"):""}</small>`;
+  let html=`<div class="bsec">${T3("Жилийн төлөвлөгөө","Year plan","1년 계획")}</div>`;
+  for(let k=a;k<b;k++){const i=PLAN[k],[bi,c]=CH[i];html+=`<button class="chap" data-ch="${i}" aria-pressed="${r[i]==="1"}">${box(r[i]==="1")}${esc(bname(bi))} ${c}</button>`}
+  const pv=provFor(dt),pk="pv:"+dk;
+  html+=`<div class="bsec">${T3("Өдөр бүрийн Сургаалт үгс","Daily Proverbs","매일 잠언")}</div><button class="chap" data-dl="${pk}" aria-pressed="${!!dl[pk]}">${box(dl[pk])}${esc(bname(PR_BI))} ${rng(pv)}</button>`;
+  const ps=psalmLabel(dt);if(ps){const sk="ps:"+dk;html+=`<div class="bsec">${T3("Үүрийн залбирал — Дуулал","Morning prayer — Psalms","새벽 기도 — 시편")}</div><button class="chap" data-dl="${sk}" aria-pressed="${!!dl[sk]}">${box(dl[sk])}${esc(bname(PS_BI))} ${esc(ps)}</button>`}
+  $("bDay").innerHTML=html;$("bDay").dataset.date=dk;$("bToday").hidden=bDay===ti;
+  let bk="",gi=0;BOOKS.forEach((bb,bi)=>{const st=gi;gi+=bb[3];if(bi===PS_BI||bi===PR_BI)return;let cnt=0;for(let i=st;i<gi;i++)if(r[i]==="1")cnt++;
+    bk+=`<details data-bk="${bi}" ${openBooks.has(bi)?"open":""}><summary><span>${esc(bname(bi))}</span><small class="${cnt===bb[3]?"done":""}">${cnt}/${bb[3]}${cnt===bb[3]?" ✓":""}</small></summary><div class="cgr">${Array.from({length:bb[3]},(_,k)=>`<button data-ch="${st+k}" aria-pressed="${r[st+k]==="1"}">${k+1}</button>`).join("")}</div></details>`});
+  $("bBooks").innerHTML=bk}
+document.addEventListener("click",e=>{const d=e.target.closest("#v-bible [data-dl]");
+  if(d){const o=dailyGet(),k=d.dataset.dl;if(o[k])delete o[k];else o[k]=1;dailySet(o);renderBible();return}
+  const b=e.target.closest("#v-bible [data-ch]");if(!b)return;const r=readGet(),i=+b.dataset.ch;r[i]=r[i]==="1"?"0":"1";readSet(r);renderBible();
+  const t=$("tiles").querySelector('a[href="#bible"] small');if(t)t.textContent=bibleSummary()});
+$("bBooks").addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.bk){const k=+d.dataset.bk;d.open?openBooks.add(k):openBooks.delete(k)}},true);
+$("bPrev").addEventListener("click",()=>{bDay=Math.max(0,bDay-1);renderBible()});
+$("bNext").addEventListener("click",()=>{bDay=Math.min(364,bDay+1);renderBible()});
+$("bToday").addEventListener("click",()=>{bDay=todayIdx();renderBible()});
+$("bAll").addEventListener("click",()=>{const r=readGet(),[a,b]=dayRange(bDay);for(let k=a;k<b;k++)r[PLAN[k]]="1";readSet(r);
+  const o=dailyGet(),dk=$("bDay").dataset.date;o["pv:"+dk]=1;if(psalmLabel(ymd(dk)))o["ps:"+dk]=1;dailySet(o);renderBible()});
+
+/* ===== Номын сан ===== */
+function driveId(u){const m=String(u||"").match(/(?:\/d\/|[?&]id=)([\w-]{20,})/);return m?m[1]:""}
+var libCat="";
+function renderLib(){const q=($("lq").value||"").trim().toLowerCase();
+  const cats=[...new Set(cfg.books.map(b=>b.cat).filter(Boolean))];
+  if(libCat&&!cats.includes(libCat))libCat="";
+  $("lcats").innerHTML=cats.length?`<button data-cat="" aria-pressed="${!libCat}">Бүгд</button>`+cats.map(c=>`<button data-cat="${esc(c)}" aria-pressed="${c===libCat}">${esc(c)}</button>`).join(""):"";
+  const list=cfg.books.map((b,i)=>({...b,i})).filter(b=>(!libCat||b.cat===libCat)&&(!q||[b.title,b.author,b.desc,b.cat].join(" ").toLowerCase().includes(q)));
+  $("lib").innerHTML=list.length?list.map(b=>{const id=driveId(b.file);
+    return `<button class="book" data-book="${b.i}"><div class="cover"><b>${esc(b.title)}</b>${id?`<img src="https://drive.google.com/thumbnail?id=${esc(id)}&sz=w400" alt="" loading="lazy" onerror="this.remove()">`:""}</div><div class="bi"><strong>${esc(b.title)}</strong>${b.author?`<small>${esc(b.author)}</small>`:""}<br><span class="rd">Унших</span></div></button>`}).join(""):`<div class="empty bdesc">${cfg.books.length?"Олдсонгүй":"Одоогоор ном нэмэгдээгүй байна"}</div>`}
+$("lq").addEventListener("input",renderLib);
+$("lcats").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(b){libCat=b.dataset.cat;renderLib()}});
+$("lib").addEventListener("click",e=>{const b=e.target.closest("[data-book]");if(!b)return;const bk=cfg.books[+b.dataset.book];if(!bk)return;
+  const id=driveId(bk.file),u=id?`https://drive.google.com/file/d/${id}/view`:bk.file;if(!/^https:\/\//.test(u||""))return;
+  if(window.Native&&Native.openExternal)Native.openExternal(u);else location.href=u});
+
+/* ===== Өргөл ===== */
+function qrSrc(u){u=String(u||"").trim();const m=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([\w-]{20,})/);
+  if(m)return "https://drive.google.com/thumbnail?id="+m[1]+"&sz=w1000";return /^https:\/\//.test(u)?u:""}
+function copyText(t,label){
+  label=tr(label);if(window.Native&&Native.copy){Native.copy(t,label);return}
+  try{navigator.clipboard.writeText(t).then(()=>toast(label+" хуулагдлаа"),()=>toast(t))}catch(e){toast(t)}}
+function toast(m){$("hint").textContent=m}
+function imgUrl(u){u=String(u||"").trim();const m=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=|thumbnail\?id=)([\w-]{20,})/);
+  if(m)return "https://drive.google.com/thumbnail?id="+m[1]+"&sz=w1600";return /^https:\/\//.test(u)?u:""}
+function cssUrl(u){return 'url("'+u.replace(/["\\\n]/g,"")+'")'}
+function renderBg(){const b=cfg.bg;
+  const hu=imgUrl(b.home),hero=document.querySelector(".hero");
+  hero.style.backgroundImage=hu?"linear-gradient(#0b3d4799,#0b3d4733 45%,#0b3d47cc),"+cssUrl(hu):"";hero.style.backgroundSize="cover";hero.style.backgroundPosition="center";
+  hero.querySelector("svg").style.display=hu?"none":"";
+  const vu=imgUrl(b.verse),vc=document.querySelector(".verse");
+  vc.style.backgroundImage=vu?"linear-gradient(#0b3d47d9,#0b3d47b3),"+cssUrl(vu):"";vc.style.backgroundSize="cover";vc.style.backgroundPosition="center";
+  document.querySelectorAll(".banner").forEach(el=>{const u=imgUrl(b[el.dataset.bg]);el.hidden=!u;el.style.backgroundImage=u?cssUrl(u):""})}
+function renderGallery(){const by={};
+  cfg.gallery.filter(g=>imgUrl(g.img)).forEach(g=>{const k=g.album||"Цомог";(by[k]=by[k]||[]).push(g)});
+  const albs=Object.entries(by).sort((a,b)=>String(b[1][0].date||"").localeCompare(String(a[1][0].date||"")));
+  window.__albs=albs;
+  $("albums").innerHTML=albs.length?albs.map(([name,pics],ai)=>`<section class="album"><h3>${esc(name)}</h3><small>${pics.length} зураг</small><div class="grid">${pics.map((p,pi)=>`<button data-a="${ai}" data-p="${pi}" aria-label="Зураг ${pi+1}"><img src="${esc(imgUrl(p.img).replace("sz=w1600","sz=w400"))}" alt="${esc(p.cap)}" loading="lazy"></button>`).join("")}</div></section>`).join(""):'<div class="empty">Одоогоор зураг алга</div>'}
+document.addEventListener("click",e=>{const b=e.target.closest("#albums [data-a]");if(!b)return;
+  const [name,pics]=window.__albs[+b.dataset.a];openViewer(name,pics,+b.dataset.p)});
+function openViewer(name,pics,i){$("vTitle").textContent=name;
+  $("strip").innerHTML=pics.map(p=>`<figure><img src="${esc(imgUrl(p.img))}" alt="${esc(p.cap)}">${p.cap?`<figcaption>${esc(p.cap)}</figcaption>`:""}</figure>`).join("");
+  $("viewer").hidden=false;requestAnimationFrame(()=>{$("strip").scrollLeft=i*$("strip").clientWidth})}
+function vstep(d){const s=$("strip");s.scrollTo({left:Math.round(s.scrollLeft/s.clientWidth+d)*s.clientWidth,behavior:"smooth"})}
+$("vPrev").addEventListener("click",()=>vstep(-1));$("vNext").addEventListener("click",()=>vstep(1));
+$("vClose").addEventListener("click",()=>{$("viewer").hidden=true});
+document.addEventListener("keydown",e=>{if($("viewer").hidden)return;if(e.key==="Escape")$("viewer").hidden=true;if(e.key==="ArrowRight")vstep(1);if(e.key==="ArrowLeft")vstep(-1)});
+function renderGive(){const BANKS=[["Хаан банк","com.khanbank.retail","#00693e","KB"],["Голомт банк","mn.egolomt.new.bank","#0b5aa6","GB"],["SocialPay","mn.egolomt.socialpay","#1e88e5","SP"],["ХХБ (TDB)","mn.tdb.pay","#00427a","TDB"],["Хас банк","","#e4002b","XB"],["Төрийн банк","","#004b8d","SB"],["Toki","","#f2a900","To"],["MonPay","","#ff6a00","MP"],["DiGi-Pay","","#0aa06e","DP"],["М банк","","#6b2bd9","M"],["Богд банк","","#8a1538","BB"]];
+  window.__BANKS=BANKS;const g=cfg.give,src=imgUrl(g.qr);
+  $("qrBox").hidden=!src;if(src)$("qrImg").src=src;
+  $("noteTx").textContent=g.note||"Өргөл";
+  const rows=[["Банк",g.bank,0],["Дансны дугаар",g.acct,1],["Данс эзэмшигч",g.owner,0],["Гүйлгээний утга",g.note,1]].filter(r=>r[1]);
+  $("acct").innerHTML=rows.length?rows.map((r,i)=>`<div class="arow"><div><small>${esc(r[0])}</small><b>${esc(r[1])}</b></div>${r[2]?`<button class="cp" data-cp="${i}">Хуулах</button>`:""}</div>`).join(""):'<div class="empty">Дансны мэдээлэл удахгүй нэмэгдэнэ</div>';
+  $("acct").onclick=e=>{const b=e.target.closest("[data-cp]");if(b){const r=rows[+b.dataset.cp];copyText(r[1],r[0])}};
+  $("banks").innerHTML=BANKS.map((b,i)=>`<button class="bank" data-b="${i}"><i style="background:${b[2]}">${esc(b[3])}</i>${esc(b[0])}</button>`).join("");
+  $("banks").onclick=e=>{const b=e.target.closest("[data-b]");if(!b)return;const k=window.__BANKS[+b.dataset.b];
+    if(window.Native&&Native.openApp){Native.openApp(k[1],k[0]);return}
+    const q=encodeURIComponent(k[0]),ua=navigator.userAgent,play="https://play.google.com/store/search?q="+q+"&c=apps";
+    if(/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1))location.href="itms-apps://search.itunes.apple.com/WebObjects/MZSearch.woa/wa/search?media=software&term="+q;
+    else if(/Android/.test(ua)&&k[1])location.href="intent://open/#Intent;package="+k[1]+";S.browser_fallback_url="+encodeURIComponent(play)+";end";
+    else location.href=play}}
+
+/* ===== Сервертэй холбогдох ===== */
+const EL=window.ELIM||{};
+const API=()=>ls.get("elimApi")||EL.apiUrl||"";
+const SHEET=()=>ls.get("elimSheet")||EL.sheetId||"";
+const NAT=window.Native;
+window.__cb={};
+window.__nativeCb=(id,ok,body)=>{const f=window.__cb[id];delete window.__cb[id];if(f)f(ok,body)};
+function http(method,url,body){return new Promise((res,rej)=>{
+  if(NAT&&NAT.http){const id="c"+Date.now()+Math.random().toString(36).slice(2);
+    const t=setTimeout(()=>{delete window.__cb[id];rej("timeout")},90000);
+    window.__cb[id]=(ok,b)=>{clearTimeout(t);ok?res(b):rej(b)};NAT.http(method,url,body||"",id)}
+  else fetch(url,method==="POST"?{method:"POST",body}:{}).then(r=>r.ok?r.text():Promise.reject(r.status)).then(res,rej)})}
+async function api(obj){const t=await http("POST",API(),JSON.stringify(obj));const j=JSON.parse(t);return j}
+
+/* ===== Гишүүнчлэл: зөвшөөрөгдсөн утсанд л мэдээлэл ирнэ ===== */
+function token(){let t=ls.get("elimTok");
+  if(!t||!/^[a-f0-9]{32}$/.test(t)){const a=new Uint8Array(16);crypto.getRandomValues(a);t=[...a].map(x=>x.toString(16).padStart(2,"0")).join("");ls.set("elimTok",t)}
+  return t}
+const approved=()=>ls.get("elimOk")==="1";
+function lockApp(status){
+  ls.set("elimOk","0");try{localStorage.removeItem("elimCfg")}catch(e){}
+  cfg=norm(null);render();
+  $("gate").hidden=false;document.body.style.overflow="hidden";
+  const reg=status==="none"||status==="form";
+  $("gForm").hidden=!reg;$("gWait").hidden=reg;
+  if(status==="Татгалзсан"){$("gwTitle").textContent="Хүсэлт зөвшөөрөгдсөнгүй";$("gwTx").textContent="Асуух зүйл байвал чуулганы үйлчлэгчтэй холбогдоно уу."}
+  else{$("gwTitle").textContent="Хүсэлт илгээгдлээ";$("gwTx").textContent="Чуулганы админ зөвшөөрсний дараа app нээгдэнэ. Түр хүлээнэ үү."}}
+function unlockApp(){ls.set("elimOk","1");$("gate").hidden=true;document.body.style.overflow=""}
+function applyCfg(c){cfg=norm(c);ls.set("elimCfg",JSON.stringify(cfg));ls.set("elimSync",String(Date.now()));render()}
+let syncing=false;
+async function doSync(manual){if(syncing)return;syncing=true;let msg="";
+  try{
+    if(!API())throw "noapi";
+    const j=JSON.parse(await http("GET",API()+"?t="+token()));
+    if(j.ok){unlockApp();applyCfg(j.cfg);msg="Шинэчиллээ ✓"}
+    else{lockApp(j.status||"none");msg=""}}
+  catch(e){msg="Шинэчилж чадсангүй. Интернэтээ шалгана уу.";
+    if(!approved()){lockApp(ls.get("elimAsked")==="1"?"Хүлээгдэж":"none");$("gMsg").textContent=$("gMsg2").textContent="Интернэтэд холбогдоогүй байна."}}
+  syncing=false;if(manual&&msg)admMsg(msg,msg.includes("✓"))}
+if(!approved())lockApp(ls.get("elimAsked")==="1"?"Хүлээгдэж":"none");
+doSync(false);
+setInterval(()=>{if(!dirty)doSync(false)},10*60000);
+setInterval(()=>{if(!$("gate").hidden&&!$("gWait").hidden)doSync(false)},30000);
+window.onAppResume=()=>{renderLive();if(!dirty)doSync(false)};
+$("gSend").addEventListener("click",async()=>{const name=$("gName").value.trim(),phone=$("gPhone").value.trim();
+  if(name.length<2){$("gMsg").textContent="Нэрээ бичнэ үү.";return}
+  if(phone.replace(/\D/g,"").length<8){$("gMsg").textContent="Утасны дугаараа бүтэн бичнэ үү.";return}
+  $("gSend").disabled=true;$("gMsg").textContent="Илгээж байна…";
+  try{const j=await api({action:"join",token:token(),name,phone});
+    if(j.ok){ls.set("elimAsked","1");ls.set("elimName",name);$("gMsg").textContent="";if(j.status==="Зөвшөөрсөн")doSync(false);else lockApp(j.status)}
+    else $("gMsg").textContent=j.error==="full"?"Түр хүлээгээд дахин оролдоно уу.":"Нэр, утсаа шалгана уу."}
+  catch(e){$("gMsg").textContent="Интернэтэд холбогдоогүй байна."}
+  $("gSend").disabled=false});
+$("gCheck").addEventListener("click",()=>{$("gMsg2").textContent="Шалгаж байна…";doSync(false).then(()=>{if(!$("gate").hidden)$("gMsg2").textContent="Одоохондоо зөвшөөрөгдөөгүй байна."})});
+$("gEdit").addEventListener("click",()=>{$("gForm").hidden=false;$("gWait").hidden=true});
+$("gAdm").addEventListener("click",()=>{$("gAdmBox").hidden=!$("gAdmBox").hidden});
+$("gPinBtn").addEventListener("click",async()=>{const p=$("gPin").value.trim();if(!p)return;$("gMsg3").textContent="Шалгаж байна…";
+  try{const j=await api({pin:p,action:"check",token:token()});
+    if(j.ok){try{sessionStorage.setItem("elimPin",p)}catch(e){};$("gPin").value="";$("gMsg3").textContent="";$("gAdmBox").hidden=true;await doSync(false);location.hash="admin"}
+    else $("gMsg3").textContent=j.error==="locked"?"Олон удаа буруу. 15 минутын дараа оролдоно уу.":"ПИН буруу."}
+  catch(e){$("gMsg3").textContent="Интернэтэд холбогдоогүй байна."}});
+
+$("pSend").addEventListener("click",async()=>{const text=$("pText").value.trim();
+  if(text.length<3){$("pMsg").textContent="Хүсэлтээ бичнэ үү.";return}
+  const name=$("pAnon").checked?"":$("pName").value.trim();if(name)ls.set("elimName",name);
+  $("pSend").disabled=true;$("pMsg").style.color="var(--soft)";$("pMsg").textContent="Илгээж байна…";
+  try{const j=await api({action:"pray",token:token(),name,text,share:$("pShare").checked});
+    if(j.ok){$("pText").value="";$("pMsg").style.color="#1f8a5b";$("pMsg").textContent="Таны хүсэлтийг хүлээж авлаа. Бид тантай хамт залбирна.";setTimeout(()=>doSync(false),1500)}
+    else{$("pMsg").style.color="var(--coral)";$("pMsg").textContent=j.error==="full"?"Түр хүлээгээд дахин оролдоно уу.":"Илгээж чадсангүй."}}
+  catch(e){$("pMsg").style.color="var(--coral)";$("pMsg").textContent="Интернэтэд холбогдоогүй байна."}
+  $("pSend").disabled=false});
+
+/* ===== Зураг: жижигрүүлж илгээх ===== */
+function shrink(file,max){return new Promise((res,rej)=>{const r=new FileReader();
+  r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));
+    const cv=document.createElement("canvas");cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);
+    cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);res(cv.toDataURL("image/jpeg",.84).split(",")[1])};
+    im.onerror=()=>rej("img");im.src=r.result};r.onerror=()=>rej("read");r.readAsDataURL(file)})}
+async function uploadFile(file){
+  const data=await shrink(file,1600);
+  const j=await api({pin:pin(),action:"upload",name:"elim-"+Date.now()+".jpg",mime:"image/jpeg",data});
+  if(!j.ok)throw j.error;return j.url}
+
+/* ===== Админ ===== */
+let draft=null;
+const pin=()=>{try{return sessionStorage.getItem("elimPin")||""}catch(e){return ""}};
+const authed=()=>!!pin();
+function admMsg(t,ok){const m=$("saveMsg");m.textContent=t;m.style.color=ok?"#1f8a5b":"var(--coral)"}
+function showAdmin(){const on=authed();$("admLogin").hidden=on;$("admPanel").hidden=!on;
+  $("loginTx").textContent=API()?"Админы ПИН кодоо оруулна уу.":"Сервер холбогдоогүй байна. Доорх «Серверийн холбоос»-д оруулна уу.";
+  $("srvBox").hidden=on;$("srvUrl").value=API();
+  if(on&&!dirty){buildForm();loadMembers();loadPrayers()}}
+async function login(){const p=$("pin").value.trim();if(!p)return;
+  if(!API()){$("loginTx").textContent="Эхлээд серверийн холбоосыг оруулна уу.";return}
+  $("loginTx").textContent="Шалгаж байна…";
+  try{const j=await api({pin:p,action:"check",token:token()});
+    if(j.ok){try{sessionStorage.setItem("elimPin",p)}catch(e){};$("pin").value="";showAdmin()}
+    else $("loginTx").textContent=j.error==="locked"?"Олон удаа буруу оруулсан. 15 минутын дараа дахин оролдоно уу.":"ПИН буруу байна."}
+  catch(e){$("loginTx").textContent="Сервертэй холбогдсонгүй. Интернэтээ шалгана уу."}}
+$("loginBtn").addEventListener("click",login);
+$("pin").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
+$("srvSave").addEventListener("click",()=>{const v=$("srvUrl").value.trim();
+  if(/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(v)){ls.set("elimApi",v);showAdmin();doSync(false)}
+  else $("loginTx").textContent="Холбоос https://script.google.com/macros/s/…/exec хэлбэртэй байна."});
+$("logoutBtn").addEventListener("click",()=>{try{sessionStorage.removeItem("elimPin")}catch(e){};dirty=false;draft=null;showAdmin()});
+
+const F=(label,path,val,type="text",extra="")=>{const v=esc(val);
+  if(type==="textarea")return `<label class="fld"><span>${label}</span><textarea data-p="${path}" ${extra}>${v}</textarea></label>`;
+  if(type==="day")return `<label class="fld"><span>${label}</span><select data-p="${path}" data-n="1">${DAYS.map((d,i)=>`<option value="${i}" ${i==val?"selected":""}>${d}</option>`).join("")}</select></label>`;
+  return `<label class="fld"><span>${label}</span><input type="${type}" data-p="${path}" value="${v}" ${type==="number"?'data-n="1"':""} ${extra}></label>`};
+const IMG=(label,path,val)=>{const s=imgUrl(val);
+  return `<div class="fld"><span>${label}</span><div class="imgf">${s?`<img src="${esc(s)}" alt="">`:'<i>Зураг алга</i>'}<label class="btn sec up">Зураг сонгох<input type="file" accept="image/*" data-up="${path}" hidden></label>${s?`<button type="button" class="btn sec" data-clr="${path}">Арилгах</button>`:""}</div></div>`};
+const LISTS={
+  books:{blank:()=>({title:"",author:"",cat:"",desc:"",file:""}),
+    f:(x,i)=>F("Номын нэр",`books.${i}.title`,x.title)+F("Зохиогч",`books.${i}.author`,x.author)+F("Ангилал",`books.${i}.cat`,x.cat,"text",'list="bookcats" placeholder="Жишээ: Сургаал, Залбирал"')+F("Товч тайлбар",`books.${i}.desc`,x.desc,"textarea")+`<div class="fld bdesc"><span>PDF файл</span><div class="imgf">${x.file?`<a href="${esc(x.file)}" target="_blank" style="font-weight:700;color:var(--deep)">Файл орсон ✓</a>`:'<i>Файл алга</i>'}<label class="btn sec up">PDF сонгох<input type="file" accept="application/pdf" data-upf="books.${i}.file" hidden></label></div><input type="url" data-p="books.${i}.file" value="${esc(x.file)}" placeholder="эсвэл Google Drive холбоос" style="margin-top:8px"></div>`},
+  songs:{blank:()=>({title:"",url:""}),
+    f:(x,i)=>F("Дууны нэр",`songs.${i}.title`,x.title)+F("YouTube холбоос",`songs.${i}.url`,x.url,"url",'placeholder="https://youtu.be/…"')},
+  teams:{blank:()=>({name:"",leader:"",desc:"",plans:[]}),
+    f:(x,i)=>F("Багийн нэр",`teams.${i}.name`,x.name)+F("Ахлагч",`teams.${i}.leader`,x.leader)+F("Үйл ажиллагаа, тайлбар",`teams.${i}.desc`,x.desc,"textarea")+`<div class="sub2l"><b>Төлөвлөгөө</b>${(x.plans||[]).map((p,j)=>`<div class="row">${F("Огноо",`teams.${i}.plans.${j}.date`,p.date,"date")+F("Цаг",`teams.${i}.plans.${j}.time`,p.time,"time")+F("Юу хийх",`teams.${i}.plans.${j}.title`,p.title)+F("Тайлбар",`teams.${i}.plans.${j}.note`,p.note)}<button type="button" class="del" data-del="teams.${i}.plans.${j}" aria-label="Устгах">✕</button></div>`).join("")}<button type="button" class="add" data-add="teams.${i}.plans">+ Төлөвлөгөө нэмэх</button></div>`},
+  plans:{blank:()=>({date:todayStr(),time:"",title:"",note:""})},
+  events:{blank:()=>({date:todayStr(),time:"",title:"",place:"",note:""}),
+    f:(x,i)=>F("Огноо",`events.${i}.date`,x.date,"date")+F("Цаг",`events.${i}.time`,x.time,"time")+F("Гарчиг",`events.${i}.title`,x.title)+F("Байршил",`events.${i}.place`,x.place)+F("Тайлбар",`events.${i}.note`,x.note,"textarea")},
+  services:{blank:()=>({day:0,time:"10:00",name:"",note:"",len:120}),
+    f:(x,i)=>F("Өдөр",`services.${i}.day`,x.day,"day")+F("Цаг",`services.${i}.time`,x.time,"time")+F("Нэр",`services.${i}.name`,x.name)+F("Тайлбар",`services.${i}.note`,x.note)+F("Үргэлжлэх (мин)",`services.${i}.len`,x.len,"number",'min="15" max="600"')},
+  study:{blank:()=>({date:"",title:"",ref:""}),
+    f:(x,i)=>F("Огноо",`study.${i}.date`,x.date,"date")+F("Сэдэв",`study.${i}.title`,x.title)+F("Ишлэл",`study.${i}.ref`,x.ref)},
+  news:{blank:()=>({date:todayStr(),t:"",d:"",img:""}),
+    f:(x,i)=>F("Огноо",`news.${i}.date`,x.date,"date")+F("Гарчиг",`news.${i}.t`,x.t)+F("Дэлгэрэнгүй",`news.${i}.d`,x.d,"textarea")+IMG("Зураг (заавал биш)",`news.${i}.img`,x.img)},
+  gallery:{blank:null,
+    f:(x,i)=>`<img class="gth" src="${esc(imgUrl(x.img))}" alt="">`+F("Цомог",`gallery.${i}.album`,x.album)+F("Тайлбар",`gallery.${i}.cap`,x.cap)+F("Огноо",`gallery.${i}.date`,x.date,"date")}
+};
+const todayStr=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+const list=(k,addLabel)=>`${draft[k].map((x,i)=>`<div class="row">${LISTS[k].f(x,i)}<button type="button" class="del" data-del="${k}.${i}" aria-label="Устгах">✕</button></div>`).join("")||'<p class="sub">Хоосон байна.</p>'}${addLabel?`<button type="button" class="add" data-add="${k}">+ ${addLabel}</button>`:""}`;
+const SEC=(id,title,body,open)=>`<details class="box sec" data-sec="${id}" ${open||openSecs.has(id)?"open":""}><summary>${title}</summary>${body}</details>`;
+let openSecs=new Set();
+let prayers=[],prayNew=0;
+function prayHtml(){if(!prayers.length)return '<p class="sub">Одоогоор хүсэлт алга.</p>';
+  return prayers.map(p=>`<div class="pr"><small>${esc(p.name)} · ${esc(p.date)} · ${p.share?"Нийтэд":"Нууц"}</small><p>${esc(p.text)}</p><div class="pa">${["Шинэ","Залбирсан","Хариулагдсан"].map(s=>`<button type="button" class="${p.status===s?"on":""}" data-pid="${esc(p.id)}" data-pst="${s}">${s}</button>`).join("")}<button type="button" data-pid="${esc(p.id)}" data-psh="${p.share?0:1}">${p.share?"Нууцлах":"Нийтэд харуулах"}</button><button type="button" data-pid="${esc(p.id)}" data-pst="delete">Устгах</button></div></div>`).join("")}
+async function loadPrayers(){try{const j=await api({pin:pin(),action:"prayers"});if(j.ok){prayers=j.prayers;prayNew=prayers.filter(p=>p.status==="Шинэ").length;buildForm()}}catch(e){}}
+let members=[],pendingN=0;
+const ST={"Зөвшөөрсөн":"#1f8a5b","Хүлээгдэж":"#b7791f","Татгалзсан":"#e5533d"};
+function memHtml(){if(!members.length)return '<p class="sub">Одоогоор бүртгэл алга.</p>';
+  const order={"Хүлээгдэж":0,"Зөвшөөрсөн":1,"Татгалзсан":2};
+  return [...members].sort((a,b)=>(order[a.status]??3)-(order[b.status]??3)).map(m=>`<div class="mem"><div><b>${esc(m.name)}</b><br><small>${esc(m.phone)} · ${esc(m.date)}</small></div><span class="st" style="color:${ST[m.status]||"inherit"}">${esc(m.status)}</span><div class="acts">${m.status!=="Зөвшөөрсөн"?`<button type="button" class="ok" data-ms="Зөвшөөрсөн" data-t="${esc(m.token)}">Зөвшөөрөх</button>`:""}${m.status!=="Татгалзсан"?`<button type="button" class="no" data-ms="Татгалзсан" data-t="${esc(m.token)}">${m.status==="Зөвшөөрсөн"?"Хаах":"Татгалзах"}</button>`:""}<button type="button" class="rm" data-ms="delete" data-t="${esc(m.token)}">Устгах</button></div></div>`).join("")}
+async function loadMembers(){try{const j=await api({pin:pin(),action:"members"});if(j.ok){members=j.members;pendingN=members.filter(m=>m.status==="Хүлээгдэж").length;buildForm()}}catch(e){}}
+function buildForm(){
+  if(!draft||!dirty)draft=clone(cfg);
+  const d=draft;
+  const albums=[...new Set(d.gallery.map(g=>g.album).filter(Boolean))];
+  $("admForm").innerHTML=
+   SEC("members",`Гишүүд${pendingN?` <span class="tag">${pendingN} хүлээгдэж</span>`:""}`,`<p class="sub">Шинэ хүн app-д бүртгүүлэхэд энд гарна. Зөвшөөрсөн хүн л app-ын мэдээллийг харна.</p><div id="memList">${memHtml()}</div><button type="button" class="btn sec" id="memLoad">Жагсаалт шинэчлэх</button>`,pendingN>0)+
+   SEC("prayers",`Залбирлын хүсэлт${prayNew?` <span class="tag">${prayNew} шинэ</span>`:""}`,`<p class="sub">Гишүүдийн илгээсэн бүх хүсэлт. «Нийтэд» гэсэн нь app-д бүх гишүүнд харагдана.</p><div id="prList">${prayHtml()}</div><button type="button" class="btn sec" id="prLoad">Жагсаалт шинэчлэх</button>`,prayNew>0)+
+   SEC("links","Мөргөлийн холбоос",`<p class="sub">https:// -ээр эхэлсэн бүтэн холбоос.</p>
+     ${F("Facebook Live холбоос","fb",d.fb,"url",'placeholder="https://www.facebook.com/…/live"')}
+     ${F("Google Meet холбоос","meet",d.meet,"url",'placeholder="https://meet.google.com/…"')}
+     <div class="fld"><span>Улаан том товч аль рүү орох вэ?</span><div class="seg">
+       <label><input type="radio" name="main" value="fb" ${d.main!=="meet"?"checked":""}><span>Facebook</span></label>
+       <label><input type="radio" name="main" value="meet" ${d.main==="meet"?"checked":""}><span>Google Meet</span></label></div></div>`)+
+   SEC("general","Ерөнхий, дээд зарлал",F("Чуулганы нэр","name",d.name)+F("Тусламжийн утас","phone",d.phone,"tel")+F("Дээд талын улаан зарлал (хоосон бол харагдахгүй)","notice",d.notice)+IMG("Нүүрний арын зураг","bg.home",d.bg.home))+
+   SEC("services","Мөргөлийн хуваарь",`<p class="sub">«Үргэлжлэх» хугацаанд улаан товч «Одоо орох» гэж харагдана.</p>`+list("services","Мөргөл нэмэх"))+
+   SEC("events","Чуулганы календарь (үйл явдал)",`<p class="sub">Мөргөл, Библийн хичээл, багуудын төлөвлөгөө, огноотой мэдээ календарьт автоматаар орно. Энд бусад үйл явдлыг нэмнэ.</p>`+list("events","Үйл явдал нэмэх"))+
+   SEC("teams","Сайнмэдээний багууд",list("teams","Баг нэмэх"))+
+   SEC("books","Номын сан (PDF)",`<p class="sub">PDF файлаа сонгоход таны Google Drive-ын «Элим номын сан» хавтсанд хадгалагдана. 25 MB-аас том файлыг Drive-д өөрөө оруулаад холбоосыг нь буулгана.</p><datalist id="bookcats">${[...new Set(d.books.map(b=>b.cat).filter(Boolean))].map(c=>`<option value="${esc(c)}">`).join("")}</datalist><label class="btn pri up" style="display:inline-flex;align-items:center;margin-bottom:12px">+ PDF ном нэмэх<input type="file" accept="application/pdf" multiple data-newpdf="1" hidden></label><p class="sub" id="bkMsg"></p>`+list("books","Гараар нэмэх"))+
+   SEC("songs","Магтан дуу (YouTube)",`<p class="sub">YouTube дээрх дууны холбоосыг хуулж буулгана (жагсаалтын холбоос ч болно). Эхнийх нь хамгийн дээр харагдана.</p>`+list("songs","Дуу нэмэх"))+
+   SEC("verse","Энэ жилийн үг",F("Он","verse.year",d.verse.year)+F("Ишлэлийн үг","verse.text",d.verse.text,"textarea")+F("Хаанаас","verse.ref",d.verse.ref)+F("Нэмэлт тайлбар","verse.note",d.verse.note,"textarea")+IMG("Арын зураг","bg.verse",d.bg.verse))+
+   SEC("study","Библийн хичээл",F("Цувралын нэр","studyTitle",d.studyTitle)+F("Хэзээ, хаана","studyLead",d.studyLead)+IMG("Арын зураг","bg.study",d.bg.study)+list("study","Хичээл нэмэх"))+
+   SEC("news","Мэдээ, зарлал",IMG("Арын зураг","bg.news",d.bg.news)+list("news","Мэдээ нэмэх"))+
+   SEC("give","Өргөл",F("Банк","give.bank",d.give.bank)+F("Дансны дугаар","give.acct",d.give.acct)+F("Данс эзэмшигч","give.owner",d.give.owner)+F("Гүйлгээний утга","give.note",d.give.note)+IMG("Өргөлийн QR зураг","give.qr",d.give.qr)+IMG("Арын зураг","bg.give",d.bg.give))+
+   SEC("gallery","Зургийн цомог",`<div class="fld"><span>Шинэ зургийг аль цомогт нэмэх вэ?</span><input id="galAlbum" list="albs" placeholder="Жишээ: Зул сар 2026" value="${esc(albums[0]||"")}"><datalist id="albs">${albums.map(a=>`<option value="${esc(a)}">`).join("")}</datalist></div>
+     <label class="btn pri up" style="display:inline-flex;align-items:center">+ Зураг нэмэх<input type="file" accept="image/*" multiple data-gal="1" hidden></label>
+     <p class="sub" id="galMsg" style="margin-top:10px"></p>`+IMG("Цомгийн арын зураг","bg.gallery",d.bg.gallery)+list("gallery",""))+
+   SEC("pin","ПИН код солих",`<label class="fld"><span>Шинэ ПИН (4–8 оронтой тоо)</span><input id="newPin" type="password" inputmode="numeric"></label><button class="btn sec" type="button" id="savePin">Солих</button>`);
+  $("saveBtn").disabled=$("revertBtn").disabled=!dirty;
+}
+const setPath=(o,p,v)=>{const k=p.split(".");let t=o;for(let i=0;i<k.length-1;i++)t=t[k[i]];t[k[k.length-1]]=v};
+function markDirty(){dirty=true;$("saveBtn").disabled=false;$("revertBtn").disabled=false;admMsg("Хадгалаагүй өөрчлөлт байна",false)}
+$("admForm").addEventListener("toggle",e=>{const s=e.target.dataset&&e.target.dataset.sec;if(s){e.target.open?openSecs.add(s):openSecs.delete(s)}},true);
+$("admForm").addEventListener("input",e=>{const t=e.target;
+  if(t.name==="main"){draft.main=t.value;markDirty();return}
+  if(!t.dataset.p)return;setPath(draft,t.dataset.p,t.dataset.n?Number(t.value):t.value);markDirty()});
+function b64file(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]);r.onerror=()=>rej("read");r.readAsDataURL(file)})}
+async function uploadPdf(file){if(file.size>25*1024*1024)throw "big";
+  const j=await api({pin:pin(),action:"upload",name:file.name,mime:"application/pdf",data:await b64file(file)});if(!j.ok)throw j.error;return j.url}
+$("admForm").addEventListener("change",async e=>{const t=e.target;
+  if(t.dataset.upf&&t.files[0]){admMsg("PDF илгээж байна… (том файл хэдэн минут болно)",true);
+    try{setPath(draft,t.dataset.upf,await uploadPdf(t.files[0]));markDirty();openSecs.add("books");buildForm();admMsg("PDF орлоо. «Хадгалах» дарна уу.",true)}
+    catch(err){admMsg(err==="big"?"25 MB-аас том байна. Drive-д өөрөө оруулаад холбоосыг буулгана уу.":"PDF илгээж чадсангүй",false)}}
+  if(t.dataset.newpdf&&t.files.length){const files=[...t.files];let n=0;
+    for(const f of files){$("bkMsg").textContent=`Илгээж байна… ${n+1}/${files.length}: ${f.name}`;
+      try{const url=await uploadPdf(f);draft.books.push({title:f.name.replace(/\.pdf$/i,"").replace(/[_-]+/g," "),author:"",cat:"",desc:"",file:url});n++}
+      catch(err){$("bkMsg").textContent=err==="big"?`${f.name}: 25 MB-аас том`:`${f.name}: илгээж чадсангүй`}}
+    markDirty();openSecs.add("books");buildForm();admMsg(`${n} ном нэмэгдлээ. Нэр, зохиогчийг засаад «Хадгалах» дарна уу.`,true)}
+  if(t.dataset.up&&t.files[0]){admMsg("Зураг илгээж байна…",true);
+    try{setPath(draft,t.dataset.up,await uploadFile(t.files[0]));markDirty();buildForm();admMsg("Зураг орлоо. «Хадгалах» дарна уу.",true)}
+    catch(err){admMsg(err==="pin"?"ПИН хүчингүй, дахин нэвтэрнэ үү":"Зураг илгээж чадсангүй",false)}}
+  if(t.dataset.gal&&t.files.length){const files=[...t.files],alb=($("galAlbum").value||"Цомог").trim();let n=0;
+    for(const f of files){$("galMsg").textContent=`Илгээж байна… ${n+1}/${files.length}`;
+      try{draft.gallery.unshift({album:alb,img:await uploadFile(f),cap:"",date:todayStr()});n++}catch(err){}}
+    markDirty();openSecs.add("gallery");buildForm();admMsg(`${n} зураг нэмэгдлээ. «Хадгалах» дарна уу.`,true)}});
+$("admForm").addEventListener("click",async e=>{const a=e.target.closest("[data-add]"),r=e.target.closest("[data-del]"),c=e.target.closest("[data-clr]");
+  const gp=p=>p.split(".").reduce((o,k)=>o[k],draft);
+  if(a){const path=a.dataset.add,k=path.split(".").pop();gp(path).push(LISTS[k].blank());markDirty();buildForm()}
+  if(r){const parts=r.dataset.del.split("."),i=Number(parts.pop());gp(parts.join(".")).splice(i,1);markDirty();buildForm()}
+  if(e.target.id==="prLoad"){openSecs.add("prayers");loadPrayers()}
+  const pb=e.target.closest("[data-pid]");
+  if(pb){const body={pin:pin(),action:"prayer",id:pb.dataset.pid};
+    if(pb.dataset.pst)body.status=pb.dataset.pst;if(pb.dataset.psh)body.share=pb.dataset.psh==="1";
+    pb.disabled=true;
+    try{const j=await api(body);if(j.ok){prayers=j.prayers;prayNew=prayers.filter(p=>p.status==="Шинэ").length;openSecs.add("prayers");buildForm();admMsg("Шинэчлэгдлээ ✓",true);doSync(false)}else admMsg("Чадсангүй",false)}
+    catch(err){admMsg("Сервертэй холбогдсонгүй",false)}}
+  if(c){setPath(draft,c.dataset.clr,"");markDirty();buildForm()}
+  if(e.target.id==="memLoad"){openSecs.add("members");loadMembers()}
+  const ms=e.target.closest("[data-ms]");
+  if(ms){ms.disabled=true;
+    try{const j=await api({pin:pin(),action:"member",token:ms.dataset.t,status:ms.dataset.ms});
+      if(j.ok){members=j.members;pendingN=members.filter(m=>m.status==="Хүлээгдэж").length;openSecs.add("members");buildForm();admMsg("Гишүүний төлөв шинэчлэгдлээ ✓",true)}else admMsg("Чадсангүй",false)}
+    catch(err){admMsg("Сервертэй холбогдсонгүй",false)}}
+  if(e.target.id==="savePin"){const p=$("newPin").value.trim();
+    if(!/^\d{4,8}$/.test(p)){admMsg("4–8 оронтой тоо оруулна уу",false);return}
+    try{const j=await api({pin:pin(),action:"pin",newPin:p});if(j.ok){sessionStorage.setItem("elimPin",p);admMsg("ПИН солигдлоо ✓",true)}else admMsg("Солиж чадсангүй",false)}
+    catch(err){admMsg("Сервертэй холбогдсонгүй",false)}}});
+$("revertBtn").addEventListener("click",()=>{dirty=false;draft=null;buildForm();admMsg("",true)});
+$("saveBtn").addEventListener("click",async()=>{
+  const bad=["fb","meet"].find(k=>draft[k]&&!/^https:\/\//.test(draft[k]));
+  if(bad){admMsg("Холбоос https:// -ээр эхлэх ёстой",false);return}
+  draft.services.forEach(s=>{s.day=Number(s.day)||0;s.len=Number(s.len)||120});
+  $("saveBtn").disabled=true;admMsg("Хадгалж байна…",true);
+  try{const j=await api({pin:pin(),action:"save",cfg:draft});
+    if(!j.ok)throw j.error;dirty=false;draft=null;applyCfg(j.cfg);buildForm();admMsg("Хадгаллаа ✓ Бүх утсанд шинэчлэгдэнэ.",true)}
+  catch(err){$("saveBtn").disabled=false;admMsg(err==="pin"?"ПИН хүчингүй, дахин нэвтэрнэ үү":"Хадгалж чадсангүй, дахин оролдоно уу",false)}});
+$("syncNow").addEventListener("click",()=>{admMsg("Шинэчилж байна…",true);doSync(true)});
+/* ===== Хэл: Монгол / English / 한국어 ===== */
+const I18N={
+en:{"Номын сан":"Library","Ном хайх…":"Search books…","Бүгд":"All","Унших":"Read","Олдсонгүй":"Nothing found","Одоогоор ном нэмэгдээгүй байна":"No books added yet","Сургаалт үгс":"Proverbs","Үүрийн залбирал":"Morning prayer","Өдөр бүрийн уншлага":"Daily reading","Магтан дуу":"Worship songs","Жилийн Библи унших":"Bible in a year","Дуу сонгоно уу":"Choose a song","YouTube-ээр нээх":"Open in YouTube","Одоогоор дуу нэмэгдээгүй байна":"No songs added yet","Өдөр бүр 2–3 бүлэг уншаад нэг жилд Библийг уншина. Сургаалт үгсийг сар бүр, Дуулалыг мягмар гарагийн үүрийн залбиралд уншина. Эхэлсэн өдрөөсөө тоологдоно.":"Read 2–3 chapters a day to read the Bible in a year. Proverbs is read every month and Psalms at Tuesday morning prayer. It counts from the day you start.","Өмнөх өдөр":"Previous day","Дараах өдөр":"Next day","Энэ өдрийнхийг бүгдийг уншсан":"Mark this day as read","Өнөөдөр рүү буцах":"Back to today","Ном бүрээр":"By book","Удахгүй болох":"Coming up","Календарь ›":"Calendar ›","Чуулганы календарь":"Church calendar","Сайнмэдээний багууд":"Evangelism teams","Залбирлын хүсэлт":"Prayer requests","Бүх үйл явдал нэг дор":"All events in one place","Хүсэлтээ илгээх":"Send your request","Өмнөх сар":"Previous month","Дараах сар":"Next month","Энэ сарын үйл явдлууд":"This month’s events","Энэ өдөр үйл явдал алга":"Nothing on this day","Энэ сард тусгай үйл явдал алга":"No special events this month","Үйл явдал":"Event","Сайнмэдээний баг":"Evangelism team","Мэдээ":"News","Мөргөл":"Service","Да":"Mo","Мя":"Tu","Лх":"We","Пү":"Th","Ба":"Fr","Бя":"Sa","Ня":"Su","Баг бүрийн үйл ажиллагаа, төлөвлөгөө":"Each team’s activities and plans","Ахлагч":"Leader","Төлөвлөгөө удахгүй":"Plans coming soon","Багуудын мэдээлэл удахгүй":"Team details coming soon","«Аливаа юмны төлөө залбирал, гуйлтаар Бурханд хүсэлтээ илэрхийл» — Филиппой 4:6":"“In every thing by prayer and supplication with thanksgiving let your requests be made known unto God” — Philippians 4:6","Юуны төлөө залбируулах вэ?":"What should we pray for?","Нэрээ нууцлах":"Keep my name private","Чуулганы гишүүдтэй хуваалцах":"Share with church members","Хуваалцахгүй бол зөвхөн удирдагчид харна.":"If not shared, only the leaders will see it.","Хамтдаа залбирцгаая":"Let’s pray together","Хариулагдсан":"Answered","Одоогоор хуваалцсан хүсэлт алга":"No shared requests yet","Хүсэлтээ бичнэ үү.":"Please write your request.","Таны хүсэлтийг хүлээж авлаа. Бид тантай хамт залбирна.":"We received your request. We will pray with you.","Илгээж чадсангүй.":"Could not send.","Нэрээ нууцалсан":"Anonymous","Цэс":"Menu","Үсэг томруулах":"Larger text","Нүүр хуудас":"Home","Нүүр":"Home","‹ Нүүр":"‹ Home","Хэл сонгох":"Language",
+"Мөргөлийн хуваарь":"Service schedule","Энэ жилийн үг":"Word of the year","Библийн хичээл":"Bible study","Мэдээ, зарлал":"News","Өргөл өргөх":"Give offering","Зургийн цомог":"Photo albums","Тусламж":"Help","Админ":"Admin","Хаах":"Close",
+"Монголын Ахлагчдын Чиглэлийн Чуулган":"Mongolian Presbyterian Church",
+"«Тэд Элимд ирэв. Тэнд арван хоёр булаг, далан далдуу мод байв» — Гэтлэл 15:27":"“And they came to Elim, where were twelve wells of water, and threescore and ten palm trees” — Exodus 15:27",
+"Дараагийн мөргөл":"Next service","Удахгүй эхэлнэ — одоо орж болно":"Starting soon — you can join now","Мөргөл явагдаж байна":"Service is live","Хуваарь ороогүй байна":"No schedule yet",
+"Мөргөлд орох":"Join service","Одоо мөргөлд орох":"Join now","Зөвхөн үзэх":"Watch only","Хамт оролцох":"Join together",
+"Холбоос хараахан ороогүй байна. Үйлчлэгч рүү залгаарай.":"The link is not set yet. Please call the church.",
+"Өнөөдөр":"Today","Маргааш":"Tomorrow","Ням гараг":"Sunday","Даваа гараг":"Monday","Мягмар гараг":"Tuesday","Лхагва гараг":"Wednesday","Пүрэв гараг":"Thursday","Баасан гараг":"Friday","Бямба гараг":"Saturday",
+"Ням":"Sunday","Даваа":"Monday","Мягмар":"Tuesday","Лхагва":"Wednesday","Пүрэв":"Thursday","Баасан":"Friday","Бямба":"Saturday",
+"Дараагийнх":"Next","Долоо хоног бүр. Улаан хүрээтэй нь дараагийн мөргөл.":"Every week. The one in red is the next service.",
+"Лхагва гарагийн мөргөл":"Wednesday service","Баасан гарагийн мөргөл":"Friday service","Эзэний өдрийн мөргөл":"Lord’s Day service","Залбирал, Үгийн хуваалцлага":"Prayer and sharing the Word","Магтаал, залбирал":"Praise and prayer","Ням гарагийн нийт мөргөл":"Sunday main service",
+"QR, данс, банкны app":"QR, account, bank apps","Шинэ мэдээ алга":"No new posts","Удахгүй":"Coming soon","Утсанд байрлуулах, залгах":"Add to phone, call us",
+"Шүүгчид ном":"Book of Judges","Лхагва гарагийн мөргөлийн дараа":"After the Wednesday service","Хичээл ороогүй":"No lessons yet","Одоогоор мэдээ алга":"No news yet",
+"Өргөл":"Offering","«Хүн бүр зүрхэндээ шийдсэнээрээ өгөг» — 2 Коринт 9:7":"“Every man according as he purposeth in his heart, so let him give” — 2 Corinthians 9:7",
+"Банкны app-аараа уншуулна уу":"Scan with your bank app","Банк":"Bank","Дансны дугаар":"Account number","Данс эзэмшигч":"Account holder","Гүйлгээний утга":"Transfer note","Хуулах":"Copy","Дансны мэдээлэл удахгүй нэмэгдэнэ":"Account details coming soon",
+"Утсаараа шилжүүлэх":"Transfer by phone","«Хуулах»":"“Copy”","дарж дансны дугаарыг хуулна.":"to copy the account number.","Доороос өөрийн банкны app-ыг сонгоно.":"Choose your bank app below.","Шилжүүлэг хийж, гүйлгээний утгад":"Make the transfer and write","гэж бичнэ.":"in the note.",
+"Хаан банк":"Khan Bank","Голомт банк":"Golomt Bank","Хас банк":"XacBank","Төрийн банк":"State Bank","М банк":"M Bank","Богд банк":"Bogd Bank","ХХБ (TDB)":"TDB",
+"Одоогоор зураг алга":"No photos yet","‹ Өмнөх":"‹ Prev","Дараах ›":"Next ›",
+"Утасны нүүрэнд байрлуулах":"Add to your home screen","Chrome-ын баруун дээд":"Top-right of Chrome","→ «Нүүр дэлгэцэнд нэмэх».":"→ “Add to Home screen”.","Safari-ын доод":"Bottom of Safari","Хуваалцах":"Share","Цаашид нүүрэн дээрх":"After that, tap","Элим":"Elim","-ийг дараад улаан товчийг дарахад л болно.":"and just press the red button.",
+"Үсэг жижиг байвал":"If the text is small","Дээд талын":"Tap","товчийг дарахад үсэг томорно. Дахин дарвал буцна.":"at the top to enlarge text. Tap again to go back.",
+"Орж чадахгүй бол":"If you can’t get in","Үйлчлэгч рүү залгаарай:":"Please call the church:","Утасны дугаар удахгүй":"Phone number coming soon",
+"Бурхан та бүхнийг ивээх болтугай":"God bless you all","Өргөлийн QR код":"Offering QR code",
+"Элимийн Ундаргад тавтай морил":"Welcome to Elim Undarga","Энэ app зөвхөн чуулганы гишүүдэд зориулагдсан. Нэр, утсаа бичээд хүсэлт илгээнэ үү.":"This app is for church members only. Enter your name and phone number to send a request.",
+"Таны нэр":"Your name","Утасны дугаар":"Phone number","Жишээ: Е. Итгэл":"e.g. Itgel E.","Хүсэлт илгээх":"Send request","Хүсэлт илгээгдлээ":"Request sent",
+"Чуулганы админ зөвшөөрсний дараа app нээгдэнэ. Түр хүлээнэ үү.":"The app will open once the church admin approves you. Please wait.","Хүсэлт зөвшөөрөгдсөнгүй":"Request not approved","Асуух зүйл байвал чуулганы үйлчлэгчтэй холбогдоно уу.":"If you have questions, please contact the church.",
+"Дахин шалгах":"Check again","Нэр, утсаа засах":"Edit name or phone","Админ нэвтрэх":"Admin login","Админы ПИН":"Admin PIN","Нэвтрэх":"Log in",
+"Нэрээ бичнэ үү.":"Please enter your name.","Утасны дугаараа бүтэн бичнэ үү.":"Please enter your full phone number.","Илгээж байна…":"Sending…","Шалгаж байна…":"Checking…","Одоохондоо зөвшөөрөгдөөгүй байна.":"Not approved yet.","Интернэтэд холбогдоогүй байна.":"No internet connection.","Түр хүлээгээд дахин оролдоно уу.":"Please wait and try again.","Нэр, утсаа шалгана уу.":"Please check your name and phone.","ПИН буруу.":"Wrong PIN.","Олон удаа буруу. 15 минутын дараа оролдоно уу.":"Too many attempts. Try again in 15 minutes."},
+ko:{"Номын сан":"도서관","Ном хайх…":"책 검색…","Бүгд":"전체","Унших":"읽기","Олдсонгүй":"찾을 수 없습니다","Одоогоор ном нэмэгдээгүй байна":"아직 책이 없습니다","Сургаалт үгс":"잠언","Үүрийн залбирал":"새벽 기도","Өдөр бүрийн уншлага":"매일 읽기","Магтан дуу":"찬양","Жилийн Библи унших":"1년 성경 읽기","Дуу сонгоно уу":"찬양을 고르세요","YouTube-ээр нээх":"유튜브에서 열기","Одоогоор дуу нэмэгдээгүй байна":"아직 찬양이 없습니다","Өдөр бүр 2–3 бүлэг уншаад нэг жилд Библийг уншина. Сургаалт үгсийг сар бүр, Дуулалыг мягмар гарагийн үүрийн залбиралд уншина. Эхэлсэн өдрөөсөө тоологдоно.":"하루 2–3장씩 읽어 1년에 성경을 읽습니다. 잠언은 매달, 시편은 화요일 새벽 기도에 읽습니다. 시작한 날부터 셉니다.","Өмнөх өдөр":"이전 날","Дараах өдөр":"다음 날","Энэ өдрийнхийг бүгдийг уншсан":"이 날 분량 모두 읽음","Өнөөдөр рүү буцах":"오늘로 돌아가기","Ном бүрээр":"권별 보기","Удахгүй болох":"다가오는 일정","Календарь ›":"달력 ›","Чуулганы календарь":"교회 달력","Сайнмэдээний багууд":"전도팀","Залбирлын хүсэлт":"기도 요청","Бүх үйл явдал нэг дор":"모든 일정을 한눈에","Хүсэлтээ илгээх":"기도 요청 보내기","Өмнөх сар":"이전 달","Дараах сар":"다음 달","Энэ сарын үйл явдлууд":"이번 달 일정","Энэ өдөр үйл явдал алга":"이 날은 일정이 없습니다","Энэ сард тусгай үйл явдал алга":"이번 달 특별 일정이 없습니다","Үйл явдал":"행사","Сайнмэдээний баг":"전도팀","Мэдээ":"소식","Мөргөл":"예배","Да":"월","Мя":"화","Лх":"수","Пү":"목","Ба":"금","Бя":"토","Ня":"일","Баг бүрийн үйл ажиллагаа, төлөвлөгөө":"팀별 활동과 계획","Ахлагч":"팀장","Төлөвлөгөө удахгүй":"계획 곧 추가","Багуудын мэдээлэл удахгүй":"팀 정보 곧 추가","«Аливаа юмны төлөө залбирал, гуйлтаар Бурханд хүсэлтээ илэрхийл» — Филиппой 4:6":"«모든 일에 기도와 간구로 너희 구할 것을 하나님께 아뢰라» — 빌립보서 4:6","Юуны төлөө залбируулах вэ?":"무엇을 위해 기도할까요?","Нэрээ нууцлах":"이름 숨기기","Чуулганы гишүүдтэй хуваалцах":"교인들과 나누기","Хуваалцахгүй бол зөвхөн удирдагчид харна.":"나누지 않으면 교역자만 봅니다.","Хамтдаа залбирцгаая":"함께 기도해요","Хариулагдсан":"응답됨","Одоогоор хуваалцсан хүсэлт алга":"아직 나눈 기도 요청이 없습니다","Хүсэлтээ бичнэ үү.":"기도 요청을 적어 주세요.","Таны хүсэлтийг хүлээж авлаа. Бид тантай хамт залбирна.":"요청을 받았습니다. 함께 기도하겠습니다.","Илгээж чадсангүй.":"보내지 못했습니다.","Нэрээ нууцалсан":"익명","Цэс":"메뉴","Үсэг томруулах":"글자 크게","Нүүр хуудас":"홈","Нүүр":"홈","‹ Нүүр":"‹ 홈","Хэл сонгох":"언어",
+"Мөргөлийн хуваарь":"예배 시간표","Энэ жилийн үг":"올해의 말씀","Библийн хичээл":"성경 공부","Мэдээ, зарлал":"소식·광고","Өргөл өргөх":"헌금하기","Зургийн цомог":"사진첩","Тусламж":"도움말","Админ":"관리자","Хаах":"닫기",
+"Монголын Ахлагчдын Чиглэлийн Чуулган":"몽골 장로교회",
+"«Тэд Элимд ирэв. Тэнд арван хоёр булаг, далан далдуу мод байв» — Гэтлэл 15:27":"«그들이 엘림에 이르렀을 때 그곳에는 샘 열두 개와 종려나무 일흔 그루가 있었다» — 출애굽기 15:27",
+"Дараагийн мөргөл":"다음 예배","Удахгүй эхэлнэ — одоо орж болно":"곧 시작합니다 — 지금 들어갈 수 있어요","Мөргөл явагдаж байна":"예배 진행 중","Хуваарь ороогүй байна":"아직 일정이 없습니다",
+"Мөргөлд орох":"예배 참여","Одоо мөргөлд орох":"지금 예배 참여","Зөвхөн үзэх":"시청만","Хамт оролцох":"함께 참여",
+"Холбоос хараахан ороогүй байна. Үйлчлэгч рүү залгаарай.":"링크가 아직 없습니다. 교회로 전화해 주세요.",
+"Өнөөдөр":"오늘","Маргааш":"내일","Ням гараг":"일요일","Даваа гараг":"월요일","Мягмар гараг":"화요일","Лхагва гараг":"수요일","Пүрэв гараг":"목요일","Баасан гараг":"금요일","Бямба гараг":"토요일",
+"Ням":"일요일","Даваа":"월요일","Мягмар":"화요일","Лхагва":"수요일","Пүрэв":"목요일","Баасан":"금요일","Бямба":"토요일",
+"Дараагийнх":"다음","Долоо хоног бүр. Улаан хүрээтэй нь дараагийн мөргөл.":"매주 진행됩니다. 빨간 테두리가 다음 예배입니다.",
+"Лхагва гарагийн мөргөл":"수요 예배","Баасан гарагийн мөргөл":"금요 예배","Эзэний өдрийн мөргөл":"주일 예배","Залбирал, Үгийн хуваалцлага":"기도와 말씀 나눔","Магтаал, залбирал":"찬양과 기도","Ням гарагийн нийт мөргөл":"주일 연합 예배",
+"QR, данс, банкны app":"QR·계좌·은행 앱","Шинэ мэдээ алга":"새 소식 없음","Удахгүй":"곧 공개","Утсанд байрлуулах, залгах":"홈 화면 추가·전화",
+"Шүүгчид ном":"사사기","Лхагва гарагийн мөргөлийн дараа":"수요 예배 후","Хичээл ороогүй":"아직 공부가 없습니다","Одоогоор мэдээ алга":"아직 소식이 없습니다",
+"Өргөл":"헌금","«Хүн бүр зүрхэндээ шийдсэнээрээ өгөг» — 2 Коринт 9:7":"«각자 마음에 정한 대로 하라» — 고린도후서 9:7",
+"Банкны app-аараа уншуулна уу":"은행 앱으로 스캔하세요","Банк":"은행","Дансны дугаар":"계좌번호","Данс эзэмшигч":"예금주","Гүйлгээний утга":"송금 메모","Хуулах":"복사","Дансны мэдээлэл удахгүй нэмэгдэнэ":"계좌 정보가 곧 추가됩니다",
+"Утсаараа шилжүүлэх":"휴대폰으로 송금","«Хуулах»":"«복사»","дарж дансны дугаарыг хуулна.":"를 눌러 계좌번호를 복사합니다.","Доороос өөрийн банкны app-ыг сонгоно.":"아래에서 은행 앱을 고릅니다.","Шилжүүлэг хийж, гүйлгээний утгад":"송금하면서 메모란에","гэж бичнэ.":"이라고 적습니다.",
+"Хаан банк":"칸 은행","Голомт банк":"골롬트 은행","Хас банк":"하스 은행","Төрийн банк":"국영 은행","М банк":"M 은행","Богд банк":"보그드 은행","ХХБ (TDB)":"TDB 은행",
+"Одоогоор зураг алга":"아직 사진이 없습니다","‹ Өмнөх":"‹ 이전","Дараах ›":"다음 ›",
+"Утасны нүүрэнд байрлуулах":"홈 화면에 추가","Chrome-ын баруун дээд":"크롬 오른쪽 위","→ «Нүүр дэлгэцэнд нэмэх».":"→ «홈 화면에 추가».","Safari-ын доод":"사파리 아래쪽","Хуваалцах":"공유","Цаашид нүүрэн дээрх":"이후 홈 화면의","Элим":"엘림","-ийг дараад улаан товчийг дарахад л болно.":"을 누르고 빨간 버튼만 누르면 됩니다.",
+"Үсэг жижиг байвал":"글자가 작으면","Дээд талын":"위쪽의","товчийг дарахад үсэг томорно. Дахин дарвал буцна.":"버튼을 누르면 글자가 커집니다. 다시 누르면 돌아갑니다.",
+"Орж чадахгүй бол":"접속이 안 되면","Үйлчлэгч рүү залгаарай:":"교회로 전화하세요:","Утасны дугаар удахгүй":"전화번호 곧 추가",
+"Бурхан та бүхнийг ивээх болтугай":"하나님의 축복이 함께하시길","Өргөлийн QR код":"헌금 QR 코드",
+"Элимийн Ундаргад тавтай морил":"엘림 운다르가에 오신 것을 환영합니다","Энэ app зөвхөн чуулганы гишүүдэд зориулагдсан. Нэр, утсаа бичээд хүсэлт илгээнэ үү.":"이 앱은 교인 전용입니다. 이름과 전화번호를 적어 신청해 주세요.",
+"Таны нэр":"이름","Утасны дугаар":"전화번호","Жишээ: Е. Итгэл":"예: E. 이트겔","Хүсэлт илгээх":"신청하기","Хүсэлт илгээгдлээ":"신청 완료",
+"Чуулганы админ зөвшөөрсний дараа app нээгдэнэ. Түр хүлээнэ үү.":"교회 관리자가 승인하면 앱이 열립니다. 잠시 기다려 주세요.","Хүсэлт зөвшөөрөгдсөнгүй":"승인되지 않았습니다","Асуух зүйл байвал чуулганы үйлчлэгчтэй холбогдоно уу.":"문의는 교회로 연락해 주세요.",
+"Дахин шалгах":"다시 확인","Нэр, утсаа засах":"이름·전화번호 수정","Админ нэвтрэх":"관리자 로그인","Админы ПИН":"관리자 PIN","Нэвтрэх":"로그인",
+"Нэрээ бичнэ үү.":"이름을 입력하세요.","Утасны дугаараа бүтэн бичнэ үү.":"전화번호를 모두 입력하세요.","Илгээж байна…":"보내는 중…","Шалгаж байна…":"확인 중…","Одоохондоо зөвшөөрөгдөөгүй байна.":"아직 승인되지 않았습니다.","Интернэтэд холбогдоогүй байна.":"인터넷에 연결되지 않았습니다.","Түр хүлээгээд дахин оролдоно уу.":"잠시 후 다시 시도하세요.","Нэр, утсаа шалгана уу.":"이름과 전화번호를 확인하세요.","ПИН буруу.":"PIN이 틀렸습니다.","Олон удаа буруу. 15 минутын дараа оролдоно уу.":"시도가 너무 많습니다. 15분 후 다시 시도하세요."}
+};
+const MON_EN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const PATS=[
+ [/^(\d{4}) оны (\d+)-р сар$/,{en:m=>`${MON_EN[m[2]-1]} ${m[1]}`,ko:m=>`${m[1]}년 ${m[2]}월`}],
+ [/^(\d+) ном$/,{en:m=>`${m[1]} book${m[1]==1?"":"s"}`,ko:m=>`책 ${m[1]}권`}],
+ [/^(\d+) дуу$/,{en:m=>`${m[1]} song${m[1]==1?"":"s"}`,ko:m=>`찬양 ${m[1]}곡`}],
+ [/^Дуу (\d+)$/,{en:m=>`Song ${m[1]}`,ko:m=>`찬양 ${m[1]}`}],
+ [/^(\d+) баг$/,{en:m=>`${m[1]} team${m[1]==1?"":"s"}`,ko:m=>`${m[1]}개 팀`}],
+ [/^Өнгөрсөн үйл ажиллагаа \((\d+)\)$/,{en:m=>`Past activities (${m[1]})`,ko:m=>`지난 활동 (${m[1]})`}],
+ [/^(\d+) мөргөл долоо хоногт$/,{en:m=>`${m[1]} service${m[1]==1?"":"s"} a week`,ko:m=>`주 ${m[1]}회 예배`}],
+ [/^(\d+) мэдээ$/,{en:m=>`${m[1]} post${m[1]==1?"":"s"}`,ko:m=>`소식 ${m[1]}개`}],
+ [/^(\d+) зураг$/,{en:m=>`${m[1]} photo${m[1]==1?"":"s"}`,ko:m=>`사진 ${m[1]}장`}],
+ [/^(\d{4}) оны үг$/,{en:m=>`Word for ${m[1]}`,ko:m=>`${m[1]}년 말씀`}],
+ [/^(\d+)-р сарын (\d+)$/,{en:m=>`${MON_EN[m[1]-1]} ${m[2]}`,ko:m=>`${m[1]}월 ${m[2]}일`}],
+ [/^(\d+)-р сар$/,{en:m=>MON_EN[m[1]-1],ko:m=>`${m[1]}월`}],
+ [/^Библийн хичээл — (.+)$/,{en:m=>`Bible study — ${tr(m[1])}`,ko:m=>`성경 공부 — ${tr(m[1])}`}],
+ [/^(.+) · Дараагийн хичээл$/,{en:m=>`${tr(m[1])} · Next lesson`,ko:m=>`${tr(m[1])} · 다음 공부`}],
+ [/^Шүүгчид (\d.*)$/,{en:m=>`Judges ${m[1]}`,ko:m=>`사사기 ${m[1]}`}],
+ [/^Залгах: (.+)$/,{en:m=>`Call: ${m[1]}`,ko:m=>`전화: ${m[1]}`}],
+ [/^(.+) хуулагдлаа$/,{en:m=>`${tr(m[1])} copied`,ko:m=>`${tr(m[1])} 복사됨`}]
+];
+var LANG=(()=>{const v=ls.get("elimLang");return v==="en"||v==="ko"?v:"mn"})();
+function tr(s){if(LANG==="mn"||s==null)return s;const t=String(s).trim();const d=I18N[LANG];
+  if(d[t]!==undefined)return d[t];for(const [re,f] of PATS){const m=t.match(re);if(m)return f[LANG](m)}return s}
+const ORIG=new WeakMap();
+function trNode(n){const cur=n.nodeValue;let rec=ORIG.get(n);
+  if(!rec||cur!==rec.out)rec={src:cur};
+  const t=rec.src.trim();let out=rec.src;
+  if(t&&LANG!=="mn"){const x=tr(t);if(x!==t)out=rec.src.replace(t,x)}
+  rec.out=out;ORIG.set(n,rec);if(cur!==out)n.nodeValue=out}
+function trAttr(el,a){const k="data-o-"+a;let src=el.getAttribute(k),cur=el.getAttribute(a);
+  if(src===null||cur!==el.getAttribute(k+"x")){src=cur;el.setAttribute(k,src)}
+  const out=LANG==="mn"?src:tr(src);el.setAttribute(k+"x",out);if(cur!==out)el.setAttribute(a,out)}
+let trBusy=false;
+function applyLang(){if(trBusy)return;trBusy=true;
+  const skip=n=>n.parentElement&&n.parentElement.closest("script,style,#v-admin,[data-notr]");
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+  while(n=w.nextNode()){if(!skip(n)&&/\S/.test(n.nodeValue))trNode(n)}
+  document.querySelectorAll("[placeholder],[aria-label],[alt],[title]").forEach(el=>{if(el.closest("#v-admin,[data-notr]"))return;
+    ["placeholder","aria-label","alt","title"].forEach(a=>{if(el.hasAttribute(a))trAttr(el,a)})});
+  document.documentElement.lang=LANG==="mn"?"mn":LANG;
+  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===LANG));
+  $("langBtn").firstChild.nodeValue={mn:"МН",en:"EN",ko:"한"}[LANG];
+  trBusy=false}
+function setLang(l){LANG=l;ls.set("elimLang",l);$("langMenu").hidden=true;renderBible();renderCal();applyLang()}
+let trQueued=false;
+new MutationObserver(()=>{if(trBusy||trQueued)return;trQueued=true;requestAnimationFrame(()=>{trQueued=false;applyLang()})})
+  .observe(document.body,{childList:true,subtree:true,characterData:true});
+$("langBtn").addEventListener("click",e=>{e.stopPropagation();$("langMenu").hidden=!$("langMenu").hidden});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-lang]");if(b){setLang(b.dataset.lang);return}
+  if(!e.target.closest("#langMenu"))$("langMenu").hidden=true});
+applyLang();
+
+route();
+}
+</script>
+</body>
+</html>
