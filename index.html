@@ -301,7 +301,7 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 .song[aria-current=true]{border-color:var(--coral);background:var(--tint)}
 .prog{background:var(--deep);color:#fff;border-radius:24px;padding:20px}
 .prog b{font:700 2rem "Noto Serif",serif}.prog small{opacity:.85}
-.bar{height:14px;border-radius:99px;background:#ffffff33;margin:12px 0 6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--sand);border-radius:99px}
+.pbar{height:14px;border-radius:99px;background:#ffffff33;margin:12px 0 6px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--sand);border-radius:99px}
 .dayc{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:16px;margin-top:16px}
 .dayh{display:flex;align-items:center;gap:8px}.dayh div{flex:1;text-align:center}.dayh b{display:block;font:700 1.25rem "Noto Serif",serif}.dayh small{color:var(--soft);font-weight:700}
 .dayh button{width:52px;height:52px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-size:1.3rem;cursor:pointer;color:var(--ink)}
@@ -813,7 +813,7 @@ function box(on){return `<span class="bx">${on?"✓":""}</span>`}
 function renderBible(){if(bDay===null)bDay=todayIdx();const r=readGet(),dl=dailyGet();
   const done=PLAN.filter(i=>r[i]==="1").length,pct=Math.round(done*100/NPL);
   const ti=todayIdx(),b0=dayRange(ti)[1];let behind=0;for(let k=0;k<b0;k++)if(r[PLAN[k]]!=="1")behind++;
-  $("bProg").innerHTML=`<small>${T3("Жилийн төлөвлөгөө (Дуулал, Сургаалт үгсээс бусад)","Year plan (except Psalms and Proverbs)","1년 계획 (시편·잠언 제외)")}</small><div><b>${done}</b> / ${NPL} · ${pct}%</div><div class="bar"><i style="width:${pct}%"></i></div><small>${behind?T3(`Өнөөдрийг хүртэл ${behind} бүлэг үлдсэн`,`${behind} chapters to catch up`,`오늘까지 ${behind}장 남음`):T3("Төлөвлөгөөний дагуу явж байна ✓","You are on track ✓","계획대로 잘 하고 있어요 ✓")}</small>`;
+  $("bProg").innerHTML=`<small>${T3("Жилийн төлөвлөгөө (Дуулал, Сургаалт үгсээс бусад)","Year plan (except Psalms and Proverbs)","1년 계획 (시편·잠언 제외)")}</small><div><b>${done}</b> / ${NPL} · ${pct}%</div><div class="pbar"><i style="width:${pct}%"></i></div><small>${behind?T3(`Өнөөдрийг хүртэл ${behind} бүлэг үлдсэн`,`${behind} chapters to catch up`,`오늘까지 ${behind}장 남음`):T3("Төлөвлөгөөний дагуу явж байна ✓","You are on track ✓","계획대로 잘 하고 있어요 ✓")}</small>`;
   const [a,b]=dayRange(bDay),st=bStart(),dt=new Date(st.getFullYear(),st.getMonth(),st.getDate()+bDay),dk=dkey(dt);
   const wd=T3(DAYS[dt.getDay()],["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][dt.getDay()],["일요일","월요일","화요일","수요일","목요일","금요일","토요일"][dt.getDay()]);
   $("bDayT").innerHTML=`<b>${T3(`${bDay+1}-р өдөр`,`Day ${bDay+1}`,`${bDay+1}일째`)}</b><small>${esc(fmtDate(dt))} · ${esc(wd)}${bDay===ti?" · "+T3("Өнөөдөр","Today","오늘"):""}</small>`;
