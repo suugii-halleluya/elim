@@ -34,7 +34,6 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 </style>
 </head>
 <body>
-
 <style>
 .logo{display:inline-grid;place-items:center;flex:none;border-radius:50%;background:#fff;box-shadow:0 2px 8px #0003}.logo img{display:block;object-fit:contain}
 .bar{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff;box-shadow:0 2px 14px #0003}
@@ -55,6 +54,11 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 .glang button{background:#ffffff1f;color:#fff;border:2px solid #ffffff55;text-align:center;flex:1 1 0;padding:0 8px}
 .glang button[aria-pressed=true]{background:#fff;color:var(--deep)}
 .notice{background:var(--coral);color:#fff;font-weight:700;text-align:center;padding:10px 18px;font-size:.9rem}
+.avb{width:56px;height:56px;flex:none;padding:0;border-radius:50%;border:2px solid var(--sand);background:var(--spring);color:var(--deep);display:grid;place-items:center;overflow:hidden;cursor:pointer;font:800 1.05rem "Noto Sans",sans-serif}
+.avb img{width:100%;height:100%;object-fit:cover;display:block}
+.avb span{line-height:1}
+@media(max-width:430px){.bar .wrap{gap:8px}.avb{width:48px;height:48px;font-size:.95rem}.mtxt{display:none}}
+@media(max-width:340px){.brand .logo{width:40px!important;height:40px!important}.brand .logo img{width:36px!important;height:36px!important}}
 </style>
 <header class="bar"><div class="wrap">
   <a class="brand" href="#home" aria-label="Нүүр хуудас">
@@ -66,8 +70,9 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
   <div class="lw"><button class="ib sm" id="fsBtn" aria-label="Үсгийн хэмжээ" title="Үсгийн хэмжээ" aria-haspopup="true">А+</button>
     <div class="lmenu fsmenu" id="fsMenu" hidden><button data-fs="15"><b style="font-size:15px">Аа</b>Жижиг</button><button data-fs="17"><b style="font-size:17px">Аа</b>Дунд</button><button data-fs="19"><b style="font-size:19px">Аа</b>Том</button><button data-fs="22"><b style="font-size:22px">Аа</b>Илүү том</button><button data-fs="26"><b style="font-size:26px">Аа</b>Хамгийн том</button></div></div>
   <button class="ib" id="menuBtn" aria-expanded="false" aria-controls="drawer">
-    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>Цэс
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg><span class="mtxt">Цэс</span>
   </button>
+  <button class="avb" id="avBtn" aria-label="Миний профайл" aria-controls="v-profile"><span>?</span></button>
 </div></header>
 <div class="notice" id="notice" hidden></div>
 
@@ -85,10 +90,23 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 .nav a:hover{background:var(--tint)}
 .nav a[aria-current=page]{background:var(--deep);color:#fff}
 .nav hr{border:0;border-top:2px solid var(--line);margin:8px 6px}
+.pcard{display:flex;align-items:center;gap:14px;margin:6px 12px 10px;padding:12px;border-radius:20px;background:var(--tint);text-decoration:none;color:var(--ink)}
+.pcard .pav{width:64px;height:64px;border-radius:50%;overflow:hidden;flex:none;display:grid;place-items:center;background:var(--spring);border:3px solid #fff;box-shadow:0 3px 10px #0002}
+.pcard .pav img{width:100%;height:100%;object-fit:cover;display:block}
+.pcard .pav b{font:800 1.15rem "Noto Sans",sans-serif;color:var(--deep)}
+.pcard .pt{flex:1;min-width:0}
+.pcard .pt b{display:block;font:700 1.05rem "Noto Serif",serif;line-height:1.2}
+.pcard .pt small{color:var(--soft);font-size:.8rem}
+.pcard .go2{color:var(--soft);font-size:1.3rem;flex:none}
 </style>
 <div class="scrim" id="scrim"></div>
 <nav class="drawer" id="drawer" aria-label="Цэс">
   <div class="dh"><b>Цэс</b><button class="x" id="closeBtn" aria-label="Хаах">✕</button></div>
+  <a class="pcard" href="#profile" id="pCard">
+    <span class="pav" id="pAv2"><b>?</b></span>
+    <span class="pt"><b id="pName2">Гишүүн</b><small>Миний профайл</small></span>
+    <span class="go2" aria-hidden="true">›</span>
+  </a>
   <div class="nav" id="nav"></div>
 </nav>
 
@@ -491,7 +509,7 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 
 <main id="v-help" class="view" hidden><div class="wrap page">
   <a class="back" href="#home">‹ Нүүр</a>
-  <h2 style="margin-bottom:16px">Тусламж</h2>
+  <h2 style="margin-bottom:16px">Тусламж, санал</h2>
   <div class="help">
     <div class="box"><h3>Утасны нүүрэнд байрлуулах</h3><ol>
       <li><b>Android:</b> Chrome-ын баруун дээд <b>⋮</b> → «Нүүр дэлгэцэнд нэмэх».</li>
@@ -499,8 +517,166 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
       <li>Цаашид нүүрэн дээрх <b>Элим</b>-ийг дараад улаан товчийг дарахад л болно.</li></ol></div>
     <div class="box"><h3>Үсэг жижиг байвал</h3><p style="margin:0">Дээд талын <b>А+</b> товчийг дарахад үсэг томорно. Дахин дарвал буцна.</p></div>
     <div class="box"><h3>Орж чадахгүй бол</h3><p style="margin:0 0 12px">Үйлчлэгч рүү залгаарай:</p><a class="call" id="call"></a><p id="callTx" style="text-align:center;margin:8px 0 0;color:var(--soft)"></p></div>
+    <div class="box"><h3>Санал, хүсэлт илгээх</h3>
+      <p style="margin:0 0 10px">Аппын талаар санал, анхаарах зүйл, шинэ санаа байвал энд бичээрэй. Зөвхөн чуулганы админ харна.</p>
+      <textarea id="ideaTx" maxlength="1000" rows="5" style="width:100%;border:2px solid var(--line);border-radius:14px;background:var(--bg);padding:12px;font-size:1rem;font-weight:600" placeholder="Жишээ: Номын санд аудио ном нэмэх боломжтой юу?"></textarea>
+      <button class="gbtn" id="ideaSend" type="button" style="margin-top:10px">Илгээх</button>
+      <p id="ideaMsg" style="margin:8px 0 0;color:var(--soft);font-size:.9rem"></p>
+    </div>
   </div>
 </div></main>
+
+<style>
+.gbox{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px 18px;margin:16px 0}
+.gbox>h3{font-size:1.15rem;margin:0 0 4px}
+.glead{color:var(--soft);font-size:.88rem;margin:0 0 12px;line-height:1.45}
+.game{background:var(--tint);border-radius:18px;padding:14px 16px;margin:0 0 12px}
+.game h4{margin:0 0 4px;font:700 1.08rem "Noto Serif",serif;color:var(--deep)}
+.game .gm{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.game .gm span{font-size:.76rem;font-weight:700;background:#fff;border-radius:999px;padding:2px 10px;color:var(--soft)}
+.game p{margin:0;font-size:.92rem;line-height:1.5;white-space:pre-line}
+.glink{display:block;width:100%;margin-top:10px;min-height:54px;border-radius:14px;border:0;background:var(--deep);color:#fff;font-weight:800;font-size:1rem;cursor:pointer}
+.glink:active{transform:translateY(1px)}
+.chl{display:flex;gap:12px;align-items:flex-start;border-bottom:2px solid var(--line);padding:12px 0;cursor:pointer}
+.chl:last-of-type{border-bottom:0}
+.chl input{width:30px;height:30px;flex:none;margin:2px 0 0;accent-color:#1f8a5b}
+.chl b{display:block;line-height:1.3}
+.chl small{color:var(--soft);font-size:.82rem;line-height:1.35;display:block}
+.chl.done b{text-decoration:line-through;color:var(--soft)}
+.chbar{height:14px;border-radius:999px;background:var(--tint);overflow:hidden;margin:12px 0 0}
+.chbar i{display:block;height:100%;background:linear-gradient(90deg,#1f8a5b,#7fd6d6);width:0;transition:width .3s}
+.chtx{display:flex;justify-content:space-between;font-size:.82rem;color:var(--soft);margin-top:6px;font-weight:700}
+</style>
+<main id="v-games" class="view" hidden><div class="wrap page">
+  <a class="back" href="#home">‹ Нүүр</a>
+  <h2 style="margin-bottom:6px">Тоглоом, challenge</h2>
+  <p class="glead">Гэр бүлээрээ, найзуудтайгаа тоглох тоглоом ба challenge. Долоо хоног бүр нэгийг сонгоод хамтдаа хийгээрэй.</p>
+  <section class="gbox">
+    <h3>Гэр бүлээрээ тоглох</h3>
+    <p class="glead">Тоглоом бүрийн доор линк байна — дарж тоглоно. Хүүхэд, ахмад бүгд оролцож болно.</p>
+    <div id="gameList"></div>
+  </section>
+  <section class="gbox">
+    <h3>Challenge</h3>
+    <p class="glead">Сонгосон challenge-ээ хийж дуусгаад дарж тэмдэглээрэй. Энэ утсан дээр хадгалагдана.</p>
+    <div id="chList"></div>
+    <div class="chbar"><i id="chBar"></i></div>
+    <div class="chtx"><span>Биелэлт</span><span id="chNum">0/0</span></div>
+  </section>
+</div></main>
+
+<style>
+.phead{background:linear-gradient(155deg,#0b3d47 0%,#135c63 62%,#2d7570 100%);color:#fff;border-radius:0 0 30px 30px;padding:24px 18px 30px;text-align:center;position:relative;overflow:hidden}
+.pav2{position:relative;width:124px;height:124px;margin:0 auto 12px}
+.pav2 .ph{width:124px;height:124px;border-radius:50%;overflow:hidden;border:4px solid var(--sand);background:#fff;display:grid;place-items:center;box-shadow:0 10px 26px #0005}
+.pav2 .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.pav2 .ph b{font:800 2.4rem "Noto Sans",sans-serif;color:var(--deep)}
+.pcam{position:absolute;right:0;bottom:0;width:50px;height:50px;border-radius:50%;background:var(--coral);border:3px solid #fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 12px #0004}
+.phead h2{font-size:clamp(1.5rem,5.6vw,1.9rem);margin:0 0 2px}
+.phead .pm{opacity:.92;font-size:.95rem;min-height:1.4em}
+.pbadge{display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:#ffffff1f;border:1px solid #ffffff44;border-radius:999px;padding:5px 14px;font-size:.82rem;font-weight:700}
+.pbadge i{width:9px;height:9px;border-radius:50%;background:#9be3a8;flex:none}
+.pfacts{display:grid;grid-template-columns:repeat(3,1fr);margin:-16px 18px 0;background:var(--card);border-radius:20px;padding:14px 6px;box-shadow:0 10px 28px #0b3d471f;position:relative;z-index:2}
+.pfacts div{text-align:center;padding:0 4px}
+.pfacts div+div{border-left:2px solid var(--line)}
+.pfacts b{font:800 1.02rem "Noto Serif",serif;color:var(--deep);line-height:1.2;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
+.pfacts small{color:var(--soft);font-size:.72rem;display:block;line-height:1.2}
+.pbox{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px 18px;margin:16px 0}
+.pbox>h3{font-size:1.1rem;margin:0 0 6px}
+.psub{color:var(--soft);font-size:.85rem;margin:0 0 14px;line-height:1.4}
+.pfld{display:block;margin:0 0 14px}
+.pfld>span{display:block;font-weight:700;font-size:.85rem;color:var(--soft);margin-bottom:6px}
+.pfld input,.pfld select,.psel{width:100%;min-height:56px;border:2px solid var(--line);border-radius:14px;background:var(--bg);padding:8px 14px;font-size:1.02rem;font-weight:600}
+.pfld input:focus,.pfld select:focus,.psel:focus{border-color:var(--deep);outline:none}
+.p2{display:grid;gap:0 14px}
+@media(min-width:560px){.p2{grid-template-columns:1fr 1fr}}
+.prow{display:flex;align-items:center;gap:12px;min-height:60px;border-bottom:2px solid var(--line);padding:8px 0}
+.prow:last-of-type{border-bottom:0}
+.ptx{flex:1;font-weight:700;min-width:0}
+.ptx small{display:block;font-weight:400;color:var(--soft);font-size:.78rem;line-height:1.3}
+.pval{color:var(--soft);font-weight:600;flex:none;font-size:.92rem}
+.sw2{position:relative;width:62px;height:34px;flex:none}
+.sw2 input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer;z-index:2}
+.sw2 i{position:absolute;inset:0;background:#c3d1cf;border-radius:999px;transition:background .2s}
+.sw2 i::after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 6px #0003;transition:transform .2s}
+.sw2 input:checked+i{background:#1f8a5b}
+.sw2 input:checked+i::after{transform:translateX(28px)}
+.seg2{display:flex;gap:8px;flex:none}
+.seg2 button{min-height:48px;min-width:50px;border-radius:12px;border:2px solid var(--line);background:var(--tint);font-weight:800;cursor:pointer;color:var(--ink)}
+.seg2 button[data-pfs="15"]{font-size:14px}.seg2 button[data-pfs="17"]{font-size:17px}.seg2 button[data-pfs="22"]{font-size:22px}
+.seg2 button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.pleave{width:100%;min-height:58px;margin-top:14px;border-radius:16px;border:2px solid var(--coral);background:transparent;color:var(--coral);font-weight:800;font-size:1rem;cursor:pointer}
+.psave{position:sticky;bottom:0;background:var(--bg);padding:12px 0 18px;margin-top:8px;border-top:2px solid var(--line);z-index:6}
+.psave button{width:100%;min-height:66px;border-radius:18px;border:0;background:var(--coral);color:#fff;font:800 1.15rem "Noto Sans",sans-serif;cursor:pointer;box-shadow:0 6px 0 #a3321f}
+.psave button:active{transform:translateY(3px);box-shadow:0 3px 0 #a3321f}
+.psave button[disabled]{background:#b9c7c5;box-shadow:none;color:#fff;cursor:not-allowed}
+</style>
+<main id="v-profile" class="view" hidden>
+  <div class="phead">
+    <div class="pav2">
+      <div class="ph" id="meAv"><b>?</b></div>
+      <label class="pcam" for="meFile" aria-label="Зураг солих" role="button" tabindex="0">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" stroke="#fff" stroke-width="2"/><circle cx="12" cy="13" r="3.6" stroke="#fff" stroke-width="2"/></svg>
+      </label>
+    </div>
+    <h2 id="meHead">Гишүүн</h2>
+    <div class="pm" id="mePhoneTx"></div>
+    <div class="pbadge"><i aria-hidden="true"></i><span id="meSince">Гишүүн</span></div>
+  </div>
+  <div class="wrap page">
+    <div class="pfacts">
+      <div><b id="meDays">—</b><small>Ирц</small></div>
+      <div><b id="meTeamTx">—</b><small>Миний баг</small></div>
+      <div><b id="mePray">—</b><small>Залбирал</small></div>
+    </div>
+    <section class="pbox">
+      <h3>Миний мэдээлэл</h3>
+      <p class="psub">Чуулганы гишүүдийн бүртгэлд харагдах мэдээлэл. Зөв бичээрэй.</p>
+      <label class="pfld"><span>Нэр, овог</span><input id="fPName" autocomplete="name" maxlength="60"></label>
+      <div class="p2">
+        <label class="pfld"><span>Утасны дугаар</span><input id="fPPhone" type="tel" inputmode="tel" maxlength="20"></label>
+        <label class="pfld"><span>Төрсөн өдөр</span><input id="fPBirth" type="date"></label>
+      </div>
+      <label class="pfld"><span>Имэйл (заавал биш)</span><input id="fPMail" type="email" autocomplete="email" maxlength="80"></label>
+      <label class="pfld"><span>Гэрийн хаяг</span><input id="fPAddr" maxlength="120"></label>
+    </section>
+    <section class="pbox">
+      <h3>Чуулганд хэрэгтэй мэдээлэл</h3>
+      <label class="pfld"><span>Баг / үйлчлэл</span><select id="fPTeam"></select></label>
+      <div class="prow">
+        <div class="ptx">Баптисм хүртсэн<small>Хүртсэн бол асаана уу.</small></div>
+        <span class="sw2"><input type="checkbox" id="swBap" aria-label="Баптисм хүртсэн"><i aria-hidden="true"></i></span>
+      </div>
+      <label class="pfld" style="margin-top:12px"><span>Ажил / мэргэжил / сургууль</span><input id="fPJob" maxlength="120" placeholder="Жишээ: Багш — Багшийн дээд сургууль"></label>
+    </section>
+    <section class="pbox">
+      <h3>Хувийн тохиргоо</h3>
+      <div class="prow">
+        <div class="ptx">Утасны дугаараа бусад гишүүдэд харуулах<small>Унтраалттай үед зөвхөн админ харна.</small></div>
+        <span class="sw2"><input type="checkbox" id="swPhone" aria-label="Утасны дугаараа бусад гишүүдэд харуулах"><i aria-hidden="true"></i></span>
+      </div>
+      <div class="prow">
+        <div class="ptx">Хэл<small>Аппын хэл</small></div>
+        <select id="pLang" class="psel" style="width:auto;min-width:150px"><option value="mn">Монгол</option><option value="en">English</option><option value="ko">한국어</option></select>
+      </div>
+      <div class="prow">
+        <div class="ptx">Үсгийн хэмжээ</div>
+        <div class="seg2" id="pFs"><button type="button" data-pfs="15" aria-label="Жижиг">Аа</button><button type="button" data-pfs="17" aria-label="Дунд">Аа</button><button type="button" data-pfs="22" aria-label="Том">Аа</button></div>
+      </div>
+      <p class="psub" style="margin:12px 0 0">Админ таны бүх мэдээллийг үргэлж харна. Бусад гишүүн утасны дугаарыг та зөвшөөрсөн үед л харна.</p>
+    </section>
+    <section class="pbox">
+      <h3>Аюулгүй байдал</h3>
+      <div class="prow"><div class="ptx">Гишүүнчлэлийн огноо<small>Энэ утас бүртгэгдсэн</small></div><div class="pval" id="meSince2">—</div></div>
+      <div class="prow"><div class="ptx">Холбогдсон төхөөрөмж<small>Android</small></div><div class="pval">Энэ утас</div></div>
+      <div class="prow"><div class="ptx">Аппын хувилбар</div><div class="pval" id="meVer">—</div></div>
+      <button class="pleave" id="pLeave" type="button">Энэ утсаас гарах</button>
+      <p class="psub" style="margin:10px 0 0">Гарсны дараа дахин орохдоо админаас зөвшөөрөл хүлээнэ.</p>
+    </section>
+    <div class="psave"><button id="meSave" type="button" disabled>Хадгалах</button></div>
+  </div>
+  <input type="file" id="meFile" accept="image/*" hidden>
+</main>
 
 <style>
 .adm h3{font-size:1.2rem;margin:0 0 4px}
@@ -535,6 +711,15 @@ details.sec[open]{padding:0 20px 20px}details.sec[open]>summary{padding:18px 0}
 .mem{display:grid;gap:4px 10px;grid-template-columns:minmax(0,1fr) auto;padding:12px 14px;border-radius:16px;background:var(--tint);margin-bottom:8px}
 .mem b{font-size:1.05rem}.mem small{color:var(--soft)}.mem .st{font-weight:800;font-size:.8rem;align-self:start;padding:3px 10px;border-radius:99px;background:var(--card)}
 .mem .acts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.mem .acts button{min-height:46px;padding:0 14px;border-radius:12px;border:0;font-weight:800;cursor:pointer}
+.mem .mp{grid-column:1/-1;margin-top:6px;border-top:1px dashed #c9d8d5;padding-top:6px}
+.mem .mp summary{cursor:pointer;font-weight:800;font-size:.88rem;color:var(--deep)}
+.mem .mpb{display:grid;gap:6px;margin-top:8px}
+.mem .mpb div{display:flex;gap:10px;font-size:.9rem;line-height:1.35}
+.mem .mpb small{color:var(--soft);min-width:112px;flex:none}
+.mem .mpb b{font-weight:600}
+.mem .mav{width:46px;height:46px;border-radius:50%;overflow:hidden;flex:none;background:var(--spring);display:grid;place-items:center;font-weight:800;color:var(--deep)}
+.mem .mav img{width:100%;height:100%;object-fit:cover;display:block}
+.mem .who{display:flex;align-items:center;gap:10px;min-width:0}
 .ok{background:#1f8a5b;color:#fff}.no{background:var(--coral);color:#fff}.rm{background:var(--card);color:var(--ink)}
 .gth{width:100%;max-height:180px;object-fit:cover;border-radius:12px;grid-column:1/-1}
 </style>
@@ -615,6 +800,8 @@ const DEFAULT={
     {day:0,time:"09:50",name:"Эзэний өдрийн мөргөл",note:"Ням гарагийн нийт мөргөл",len:120}],
   give:{bank:"",acct:"",owner:"",note:"Өргөл",qr:""},
   bg:{home:"",verse:"",study:"",news:"",give:"",gallery:""}, gallery:[], teams:[], events:[], prayers:[], songs:[], books:[],
+  games:[],
+  challenges:[],
   verse:{year:"2026 оны үг",text:"Бүх зүрхээрээ ЭЗЭНд найд. Өөрийн ухаанаараа бүү түш.",ref:"Сургаалт үгс 3:5",note:""},
   studyTitle:"Шүүгчид ном", studyLead:"Лхагва гарагийн мөргөлийн дараа",
   study:[
@@ -642,7 +829,7 @@ const pad=n=>String(n).padStart(2,"0");
 const okUrl=u=>typeof u==="string"&&/^https:\/\//.test(u.trim());
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const norm=c=>{const o=Object.assign(clone(DEFAULT),c||{});
-  ["services","study","news","gallery","teams","events","prayers","songs","books","videos"].forEach(k=>{if(!Array.isArray(o[k]))o[k]=[]});
+  ["services","study","news","gallery","teams","events","prayers","songs","books","videos","games","challenges"].forEach(k=>{if(!Array.isArray(o[k]))o[k]=[]});
   o.verse=Object.assign({},DEFAULT.verse,o.verse||{});o.give=Object.assign({},DEFAULT.give,o.give||{});o.bg=Object.assign({},DEFAULT.bg,o.bg||{});o.teams.forEach(t=>{if(!Array.isArray(t.plans))t.plans=[]});return o};
 
 let dirty=false;
@@ -656,6 +843,7 @@ const I={
   study:'<rect x="6" y="4" width="20" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M16 9v10M12 13h8" stroke="#e5533d" stroke-width="2.6" stroke-linecap="round"/>',
   news:'<path d="M5 13v6l4 1 3 7h4l-2-6 12 4V7L9 12z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>',
   help:'<circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M12.5 12.5a3.5 3.5 0 1 1 5 3.2c-1 .5-1.5 1.2-1.5 2.3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="22.5" r="1.7" fill="currentColor"/>',
+  games:'<rect x="3" y="10" width="26" height="14" rx="7" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="11" cy="17" r="1.9" fill="currentColor"/><circle cx="21" cy="17" r="1.9" fill="#e5533d"/><path d="M16 3l1.8 4h-3.6z" fill="#e5533d"/>',
   give:'<path d="M16 27s-11-6.6-11-14a6 6 0 0 1 11-3.3A6 6 0 0 1 27 13c0 7.4-11 14-11 14z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>',
   gallery:'<rect x="4" y="7" width="24" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="11" cy="13" r="2.4" fill="#e5533d"/><path d="M6 24l7-7 5 5 3-3 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>',
   calendar:'<rect x="4" y="6" width="24" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M4 12h24M10 3v6M22 3v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M9 17h3M15 17h3M21 17h2M9 22h3M15 22h3" stroke="#0aa06e" stroke-width="2.6" stroke-linecap="round"/>',
@@ -668,7 +856,7 @@ const I={
   admin:'<rect x="7" y="14" width="18" height="14" rx="3" fill="currentColor"/><path d="M11 14v-3a5 5 0 0 1 10 0v3" stroke="currentColor" stroke-width="2.6" fill="none"/>'
 };
 const svg=k=>`<svg viewBox="0 0 32 32" aria-hidden="true">${I[k]}</svg>`;
-const MENU=[["home","Нүүр"],["schedule","Мөргөлийн хуваарь"],["videos","Мөргөлүүд"],["verse","Энэ жилийн үг"],["calendar","Чуулганы календарь"],["study","Библийн хичээл"],["teams","Сайнмэдээний багууд"],["prayer","Залбирлын хүсэлт"],["songs","Магтан дуу"],["bible","Жилийн Библи унших"],["library","Номын сан"],["news","Мэдээ, зарлал"],["give","Өргөл өргөх"],["gallery","Зургийн цомог"],["help","Тусламж"]];
+const MENU=[["home","Нүүр"],["schedule","Мөргөлийн хуваарь"],["videos","Мөргөлүүд"],["verse","Энэ жилийн үг"],["calendar","Чуулганы календарь"],["study","Библийн хичээл"],["teams","Сайнмэдээний багууд"],["prayer","Залбирлын хүсэлт"],["games","Тоглоом, challenge"],["songs","Магтан дуу"],["bible","Жилийн Библи унших"],["library","Номын сан"],["news","Мэдээ, зарлал"],["give","Өргөл өргөх"],["gallery","Зургийн цомог"],["help","Тусламж, санал"]];
 $("nav").innerHTML=MENU.map(([k,t])=>`<a href="#${k}" data-k="${k}">${svg(k)}${t}</a>`).join("")+`<hr><a href="#admin" data-k="admin">${svg("admin")}Админ</a>`;
 
 // цэс
@@ -689,11 +877,13 @@ $("fsMenu").addEventListener("click",e=>{const b=e.target.closest("[data-fs]");i
 document.addEventListener("click",e=>{if(!e.target.closest("#fsMenu"))$("fsMenu").hidden=true});
 
 // хуудас солих
-const VIEWS=["home","schedule","videos","verse","calendar","study","teams","prayer","songs","bible","library","news","give","gallery","help","admin"];
+const VIEWS=["home","schedule","videos","verse","calendar","study","teams","prayer","songs","bible","library","news","give","gallery","games","help","profile","admin"];
 function route(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v="home";
   VIEWS.forEach(k=>$("v-"+k).hidden=k!==v);
   document.querySelectorAll("#nav a").forEach(a=>{if(a.dataset.k===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   if(v==="admin")showAdmin();
+  if(v==="profile")renderProfile();
+  if(v==="games")renderGames();
   window.scrollTo(0,0)}
 addEventListener("hashchange",route);
 
@@ -754,6 +944,7 @@ function render(){
     ["calendar","Чуулганы календарь","Бүх үйл явдал нэг дор"],
     ["teams","Сайнмэдээний багууд",cfg.teams.length?cfg.teams.length+" баг":"Удахгүй"],
     ["prayer","Залбирлын хүсэлт","Хүсэлтээ илгээх"],
+    ["games","Тоглоом, challenge",(cfg.games&&cfg.games.length)?cfg.games.length+" тоглоом":"Гэр бүлээрээ тоглох"],
     ["videos","Мөргөлүүд",ytLv()&&ytLv().on?"Одоо шууд дамжуулж байна":cfg.videos.length?cfg.videos.length+" бичлэг":"Удахгүй"],
     ["songs","Магтан дуу",cfg.songs.length?cfg.songs.length+" дуу":"Удахгүй"],
     ["bible","Жилийн Библи унших",bibleSummary()],
@@ -762,7 +953,7 @@ function render(){
     ["news","Мэдээ, зарлал",cfg.news.length?cfg.news.length+" мэдээ":"Шинэ мэдээ алга"],
     ["give","Өргөл өргөх","QR, данс, банкны app"],
     ["gallery","Зургийн цомог",cfg.gallery.length?cfg.gallery.length+" зураг":"Удахгүй"],
-    ["help","Тусламж","Утсанд байрлуулах, залгах"]];
+    ["help","Тусламж, санал","Санал илгээх, залгах"]];
   renderGive();renderBg();renderGallery();renderCal();renderSoon();renderTeams();renderPrayers();renderSongs();renderBible();renderLib();renderVideos();
   $("tiles").innerHTML=`<a class="tile wide" href="#verse">${svg("verse")}<span><small>${esc(cfg.verse.year)}</small><blockquote>«${esc(cfg.verse.text)}»</blockquote><small>${esc(cfg.verse.ref)}</small></span></a>`+
     T.map(([k,t,s])=>`<a class="tile" href="#${k}">${svg(k)}<b>${t}</b><small>${esc(s)}</small></a>`).join("");
@@ -997,13 +1188,13 @@ function lockApp(status){
   if(status==="Татгалзсан"){$("gwTitle").textContent="Хүсэлт зөвшөөрөгдсөнгүй";$("gwTx").textContent="Асуух зүйл байвал чуулганы үйлчлэгчтэй холбогдоно уу."}
   else{$("gwTitle").textContent="Хүсэлт илгээгдлээ";$("gwTx").textContent="Чуулганы админ зөвшөөрсний дараа app нээгдэнэ. Түр хүлээнэ үү."}}
 function unlockApp(){ls.set("elimOk","1");$("gate").hidden=true;document.body.style.overflow=""}
-function applyCfg(c){cfg=norm(c);ls.set("elimCfg",JSON.stringify(cfg));ls.set("elimSync",String(Date.now()));render()}
+function applyCfg(c){cfg=norm(c);ls.set("elimCfg",JSON.stringify(cfg));ls.set("elimSync",String(Date.now()));render();if(location.hash==="#games")renderGames()}
 let syncing=false;
 async function doSync(manual){if(syncing)return;syncing=true;let msg="";
   try{
     if(!API())throw "noapi";
     const j=JSON.parse(await http("GET",API()+"?t="+token()));
-    if(j.ok){unlockApp();applyCfg(j.cfg);msg="Шинэчиллээ ✓"}
+    if(j.ok){unlockApp();applyCfg(j.cfg);if(j.me)setMe(j.me);renderAvatar();msg="Шинэчиллээ ✓"}
     else{lockApp(j.status||"none");msg=""}}
   catch(e){msg="Шинэчилж чадсангүй. Интернэтээ шалгана уу.";
     if(!approved()){lockApp(ls.get("elimAsked")==="1"?"Хүлээгдэж":"none");$("gMsg").textContent=$("gMsg2").textContent="Интернэтэд холбогдоогүй байна."}}
@@ -1098,6 +1289,10 @@ const LISTS={
     f:(x,i)=>F("Номын нэр",`books.${i}.title`,x.title)+F("Зохиогч",`books.${i}.author`,x.author)+F("Ангилал",`books.${i}.cat`,x.cat,"text",'list="bookcats" placeholder="Жишээ: Сургаал, Залбирал"')+F("Товч тайлбар",`books.${i}.desc`,x.desc,"textarea")+`<div class="fld bdesc"><span>PDF файл</span><div class="imgf">${x.file?`<a href="${esc(x.file)}" target="_blank" style="font-weight:700;color:var(--deep)">Файл орсон ✓</a>`:'<i>Файл алга</i>'}<label class="btn sec up">PDF сонгох<input type="file" accept="application/pdf" data-upf="books.${i}.file" hidden></label></div><input type="url" data-p="books.${i}.file" value="${esc(x.file)}" placeholder="эсвэл Google Drive холбоос" style="margin-top:8px"></div>`},
   songs:{blank:()=>({title:"",url:""}),
     f:(x,i)=>F("Дууны нэр",`songs.${i}.title`,x.title)+F("YouTube холбоос",`songs.${i}.url`,x.url,"url",'placeholder="https://youtu.be/…"')},
+  games:{blank:()=>({name:"",desc:"",link:""}),
+    f:(x,i)=>F("Тоглоомын нэр",`games.${i}.name`,x.name)+F("Тайлбар",`games.${i}.desc`,x.desc||"","textarea")+F("Линк (заавал биш)",`games.${i}.link`,x.link||"","url",'placeholder="https://…"')},
+  challenges:{blank:()=>({title:"",desc:""}),
+    f:(x,i)=>F("Challenge нэр",`challenges.${i}.title`,x.title)+F("Тайлбар",`challenges.${i}.desc`,x.desc||"","textarea")},
   teams:{blank:()=>({name:"",leader:"",desc:"",plans:[]}),
     f:(x,i)=>F("Багийн нэр",`teams.${i}.name`,x.name)+F("Ахлагч",`teams.${i}.leader`,x.leader)+F("Үйл ажиллагаа, тайлбар",`teams.${i}.desc`,x.desc,"textarea")+`<div class="sub2l"><b>Төлөвлөгөө</b>${(x.plans||[]).map((p,j)=>`<div class="row">${F("Огноо",`teams.${i}.plans.${j}.date`,p.date,"date")+F("Цаг",`teams.${i}.plans.${j}.time`,p.time,"time")+F("Юу хийх",`teams.${i}.plans.${j}.title`,p.title)+F("Тайлбар",`teams.${i}.plans.${j}.note`,p.note)}<button type="button" class="del" data-del="teams.${i}.plans.${j}" aria-label="Устгах">✕</button></div>`).join("")}<button type="button" class="add" data-add="teams.${i}.plans">+ Төлөвлөгөө нэмэх</button></div>`},
   plans:{blank:()=>({date:todayStr(),time:"",title:"",note:""})},
@@ -1119,10 +1314,14 @@ const list=(k,addLabel)=>`${draft[k].map((x,i)=>`<div class="row">${LISTS[k].f(x
 const SEC=(id,title,body,open)=>`<details class="box sec" data-sec="${id}" ${open||openSecs.has(id)?"open":""}><summary>${title}</summary>${body}</details>`;
 let openSecs=new Set();
 let prayers=[],prayNew=0;
+let ideas=[],ideaNew=0;
 function prayHtml(){if(!prayers.length)return '<p class="sub">Одоогоор хүсэлт алга.</p>';
   return prayers.map(p=>`<div class="pr"><small>${esc(p.name)} · ${esc(p.date)} · ${p.share?"Нийтэд":"Нууц"}</small><p>${esc(p.text)}</p><div class="pa">${["Шинэ","Залбирсан","Хариулагдсан"].map(s=>`<button type="button" class="${p.status===s?"on":""}" data-pid="${esc(p.id)}" data-pst="${s}">${s}</button>`).join("")}<button type="button" data-pid="${esc(p.id)}" data-psh="${p.share?0:1}">${p.share?"Нууцлах":"Нийтэд харуулах"}</button><button type="button" data-pid="${esc(p.id)}" data-pst="delete">Устгах</button></div></div>`).join("")}
 async function loadPrayers(){try{const j=await api({pin:pin(),action:"prayers"});if(j.ok){prayers=j.prayers;prayNew=prayers.filter(p=>p.status==="Шинэ").length;buildForm()}}catch(e){}}
-let members=[],pendingN=0;
+function ideaHtml(){if(!ideas.length)return '<p class="sub">Одоогоор санал алга.</p>';
+  return ideas.map(x=>`<div class="pr"><small>${esc(x.name||"Гишүүн")} · ${esc(x.phone)} · ${esc(x.date)} · ${esc(x.status)}</small><p>${esc(x.text)}</p><div class="pa">${["Шинэ","Харсан","Хариулсан"].map(s=>`<button type="button" class="${x.status===s?"on":""}" data-iid="${esc(x.id)}" data-ist="${s}">${s}</button>`).join("")}<button type="button" data-iid="${esc(x.id)}" data-ist="delete">Устгах</button></div></div>`).join("")}
+async function loadIdeas(){try{const j=await api({pin:pin(),action:"ideas"});if(j.ok){ideas=j.ideas;ideaNew=ideas.filter(x=>x.status==="Шинэ").length;buildForm()}}catch(e){}}
+let members=[],pendingN=0,profiles={};
 var stats=null,wkOff=0,studyPinSet=null;
 function wkRange(off){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7+off*7);const e=new Date(d);e.setDate(d.getDate()+6);
   const f=x=>`${x.getFullYear()}-${pad(x.getMonth()+1)}-${pad(x.getDate())}`;return [f(d),f(e),d]}
@@ -1147,8 +1346,12 @@ function statsHtml(){const [f,t,d0]=wkRange(wkOff);
 const ST={"Зөвшөөрсөн":"#1f8a5b","Хүлээгдэж":"#b7791f","Татгалзсан":"#e5533d"};
 function memHtml(){if(!members.length)return '<p class="sub">Одоогоор бүртгэл алга.</p>';
   const order={"Хүлээгдэж":0,"Зөвшөөрсөн":1,"Татгалзсан":2};
-  return [...members].sort((a,b)=>(order[a.status]??3)-(order[b.status]??3)).map(m=>`<div class="mem"><div><b>${esc(m.name)}</b><br><small>${esc(m.phone)} · ${esc(m.date)}</small></div><span class="st" style="color:${ST[m.status]||"inherit"}">${esc(m.status)}</span><div class="acts">${m.status!=="Зөвшөөрсөн"?`<button type="button" class="ok" data-ms="Зөвшөөрсөн" data-t="${esc(m.token)}">Зөвшөөрөх</button>`:""}${m.status!=="Татгалзсан"?`<button type="button" class="no" data-ms="Татгалзсан" data-t="${esc(m.token)}">${m.status==="Зөвшөөрсөн"?"Хаах":"Татгалзах"}</button>`:""}<button type="button" class="rm" data-ms="delete" data-t="${esc(m.token)}">Устгах</button></div></div>`).join("")}
-async function loadMembers(){try{const j=await api({pin:pin(),action:"members"});if(j.ok){members=j.members;pendingN=members.filter(m=>m.status==="Хүлээгдэж").length;buildForm()}}catch(e){}}
+  const PF=[["Төрсөн өдөр","birth"],["Имэйл","email"],["Гэрийн хаяг","addr"],["Баг / үйлчлэл","team"],["Баптисм хүртсэн","baptism"],["Ажил, сургууль","job"]];
+  return [...members].sort((a,b)=>(order[a.status]??3)-(order[b.status]??3)).map(m=>{const pr=profiles[m.token];
+    const det=pr?`<details class="mp"><summary>Профайлын мэдээлэл</summary><div class="mpb">${PF.map(x=>{const v=x[1]==="baptism"?(pr.baptism?"Тийм":"Үгүй"):pr[x[1]];return v?`<div><small>${x[0]}</small><b>${esc(v)}</b></div>`:""}).join("")||'<div><small>Бөглөсөн мэдээлэл алга</small></div>'}<div><small>Утас харуулах</small><b>${pr.hidePhone?"Үгүй (зөвхөн админ)":"Тийм"}</b></div></div></details>`:"";
+    const av=pr&&pr.photo?`<span class="mav"><img src="${esc(imgUrl(pr.photo))}" alt=""></span>`:`<span class="mav">${esc(initials(m.name))}</span>`;
+    return `<div class="mem"><div class="who">${av}<div><b>${esc(m.name)}</b><br><small>${esc(m.phone)} · ${esc(m.date)}</small></div></div><span class="st" style="color:${ST[m.status]||"inherit"}">${esc(m.status)}</span><div class="acts">${m.status!=="Зөвшөөрсөн"?`<button type="button" class="ok" data-ms="Зөвшөөрсөн" data-t="${esc(m.token)}">Зөвшөөрөх</button>`:""}${m.status!=="Татгалзсан"?`<button type="button" class="no" data-ms="Татгалзсан" data-t="${esc(m.token)}">${m.status==="Зөвшөөрсөн"?"Хаах":"Татгалзах"}</button>`:""}<button type="button" class="rm" data-ms="delete" data-t="${esc(m.token)}">Устгах</button></div>${det}</div>`}).join("")}
+async function loadMembers(){try{const j=await api({pin:pin(),action:"members"});if(j.ok){members=j.members;profiles=j.profiles||{};pendingN=members.filter(m=>m.status==="Хүлээгдэж").length;buildForm()}}catch(e){}}
 function buildForm(){
   if(!draft||!dirty)draft=clone(cfg);
   const d=draft;
@@ -1157,6 +1360,7 @@ function buildForm(){
    SEC("stats","Ирц, идэвх (7 хоногоор)",statsHtml())+
    SEC("members",`Гишүүд${pendingN?` <span class="tag">${pendingN} хүлээгдэж</span>`:""}`,`<p class="sub">Шинэ хүн app-д бүртгүүлэхэд энд гарна. Зөвшөөрсөн хүн л app-ын мэдээллийг харна.</p><div id="memList">${memHtml()}</div><button type="button" class="btn sec" id="memLoad">Жагсаалт шинэчлэх</button>`,pendingN>0)+
    SEC("prayers",`Залбирлын хүсэлт${prayNew?` <span class="tag">${prayNew} шинэ</span>`:""}`,`<p class="sub">Гишүүдийн илгээсэн бүх хүсэлт. «Нийтэд» гэсэн нь app-д бүх гишүүнд харагдана.</p><div id="prList">${prayHtml()}</div><button type="button" class="btn sec" id="prLoad">Жагсаалт шинэчлэх</button>`,prayNew>0)+
+    SEC("ideas",`Санал хүсэлт${ideaNew?` <span class="tag">${ideaNew} шинэ</span>`:""}`,`<p class="sub">Гишүүдийн «Тусламж, санал» хуудаснаас илгээсэн санал. Зөвхөн админ харна.</p><div id="ideaList">${ideaHtml()}</div><button type="button" class="btn sec" id="ideaLoad">Жагсаалт шинэчлэх</button>`,ideaNew>0)+
    SEC("links","Мөргөлийн холбоос",`<p class="sub">https:// -ээр эхэлсэн бүтэн холбоос.</p>
      ${F("Facebook Live холбоос","fb",d.fb,"url",'placeholder="https://www.facebook.com/…/live"')}
      ${F("Google Meet холбоос","meet",d.meet,"url",'placeholder="https://meet.google.com/…"')}
@@ -1180,6 +1384,7 @@ function buildForm(){
    SEC("gallery","Зургийн цомог",`<div class="fld"><span>Шинэ зургийг аль цомогт нэмэх вэ?</span><input id="galAlbum" list="albs" placeholder="Жишээ: Зул сар 2026" value="${esc(albums[0]||"")}"><datalist id="albs">${albums.map(a=>`<option value="${esc(a)}">`).join("")}</datalist></div>
      <label class="btn pri up" style="display:inline-flex;align-items:center">+ Зураг нэмэх<input type="file" accept="image/*" multiple data-gal="1" hidden></label>
      <p class="sub" id="galMsg" style="margin-top:10px"></p>`+IMG("Цомгийн арын зураг","bg.gallery",d.bg.gallery)+list("gallery",""))+
+    SEC("games","Тоглоом, challenge",`<p class="sub">Гишүүд цэсний «Тоглоом, challenge» хэсэгт харна. Challenge-ийг гишүүн өөрөө тэмдэглэх ба зөвхөн өөрийн утсан дээр хадгалагдана.</p><h3 style="margin:6px 0 8px;font-size:1rem">Гэр бүлийн тоглоом</h3>`+list("games","Тоглоом нэмэх")+`<h3 style="margin:20px 0 8px;font-size:1rem">Challenge</h3>`+list("challenges","Challenge нэмэх"))+
    SEC("pin","ПИН код солих",`<label class="fld"><span>Шинэ ПИН (4–8 оронтой тоо)</span><input id="newPin" type="password" inputmode="numeric"></label><button class="btn sec" type="button" id="savePin">Солих</button>`)+
    SEC("studypin","Библийн хичээлийн багшийн ПИН",`<p class="sub">Энэ ПИН-ээр нэвтэрсэн хүн зөвхөн Библийн хичээлийг нэмж, засна. Бусад тохиргоонд хандахгүй. Багш «Библийн хичээл» хуудасны доод талын «Багш: хичээл оруулах»-аар (эсвэл эхний дэлгэцийн «Админ / багш нэвтрэх»-ээр) нэвтэрнэ.</p>${studyPinSet==null?"":`<p class="sub"><b>${studyPinSet?"Багшийн ПИН тохируулсан ✓":"Багшийн ПИН тохируулаагүй байна"}</b></p>`}<label class="fld"><span>Багшийн шинэ ПИН (4–8 оронтой тоо, админы ПИН-ээс өөр)</span><input id="newStPin" type="password" inputmode="numeric"></label><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sec" type="button" id="saveStPin">Тохируулах</button>${studyPinSet?'<button class="btn sec" type="button" id="delStPin">Багшийн ПИН-ийг хаах</button>':""}</div>`);
   $("saveBtn").disabled=$("revertBtn").disabled=!dirty;
@@ -1214,6 +1419,13 @@ $("admForm").addEventListener("click",async e=>{const a=e.target.closest("[data-
   if(a){const path=a.dataset.add,k=path.split(".").pop();gp(path).push(LISTS[k].blank());markDirty();buildForm()}
   if(r){const parts=r.dataset.del.split("."),i=Number(parts.pop());gp(parts.join(".")).splice(i,1);markDirty();buildForm()}
   if(e.target.id==="prLoad"){openSecs.add("prayers");loadPrayers()}
+  if(e.target.id==="ideaLoad"){openSecs.add("ideas");loadIdeas()}
+  const ib=e.target.closest("[data-iid]");
+  if(ib){ib.disabled=true;
+    try{const j=await api({pin:pin(),action:"ideaSet",id:ib.dataset.iid,status:ib.dataset.ist});
+      if(j.ok){ideas=j.ideas;ideaNew=ideas.filter(x=>x.status==="Шинэ").length;openSecs.add("ideas");buildForm();admMsg("Шинэчлэгдлээ ✓",true)}
+      else admMsg("Чадсангүй",false)}
+    catch(err){admMsg("Сервертэй холбогдсонгүй",false)}}
   const pb=e.target.closest("[data-pid]");
   if(pb){const body={pin:pin(),action:"prayer",id:pb.dataset.pid};
     if(pb.dataset.pst)body.status=pb.dataset.pst;if(pb.dataset.psh)body.share=pb.dataset.psh==="1";
@@ -1415,6 +1627,94 @@ $("langBtn").addEventListener("click",e=>{e.stopPropagation();$("fsMenu").hidden
 document.addEventListener("click",e=>{const b=e.target.closest("[data-lang]");if(b){setLang(b.dataset.lang);return}
   if(!e.target.closest("#langMenu"))$("langMenu").hidden=true});
 applyLang();
+
+/* ===== Миний профайл ===== */
+var ME=ME||null;
+function initials(n){const w=String(n||"").trim().split(/\s+/).filter(Boolean).slice(0,2);return (w.map(x=>x[0]).join("")||"?").toUpperCase()}
+function avHtml(m){const x=m||{};return x.photo?`<img src="${esc(imgUrl(x.photo))}" alt="">`:`<b>${esc(initials(x.name))}</b>`}
+(function(){try{const m=JSON.parse(ls.get("elimMe")||"null");if(m)ME=m}catch(e){}
+  if(!ME)ME={};if(!ME.name)ME.name=ls.get("elimName")||""})();
+function setMe(m){ME=Object.assign({},ME||{},m||{});try{ls.set("elimMe",JSON.stringify(ME))}catch(e){}renderAvatar();renderProfile()}
+function renderAvatar(){const m=ME||{};
+  const b=$("avBtn");if(b)b.innerHTML=m.photo?`<img src="${esc(imgUrl(m.photo))}" alt="">`:`<span>${esc(initials(m.name))}</span>`;
+  const pa=$("pAv2");if(pa)pa.innerHTML=avHtml(m);
+  const pn=$("pName2");if(pn)pn.textContent=m.name||"Гишүүн"}
+function renderProfile(){if(!$("v-profile"))return;const m=ME||{};
+  $("meVer").textContent=(window.Native&&Native.version)?("Апп "+String(Native.version())):"Chrome (вэб)";
+  $("meAv").innerHTML=avHtml(m);
+  $("meHead").textContent=m.name||"Гишүүн";
+  $("mePhoneTx").textContent=m.phone||"";
+  $("meSince").textContent="Гишүүн"+(m.since?" · "+String(m.since).slice(0,4)+" оноос":"");
+  $("meSince2").textContent=m.since||"—";
+  $("meDays").textContent=(m.days==null?"—":m.days);
+  $("meTeamTx").textContent=m.team||"—";
+  $("mePray").textContent=(m.prayers==null?"—":m.prayers);
+  $("fPName").value=m.name||"";
+  $("fPPhone").value=m.phone||"";
+  $("fPBirth").value=(m.birth||"").slice(0,10);
+  $("fPMail").value=m.email||"";
+  $("fPAddr").value=m.addr||"";
+  const teams=((cfg&&cfg.teams)||[]).map(t=>t.name).filter(Boolean);
+  if(m.team&&teams.indexOf(m.team)<0)teams.unshift(m.team);
+  $("fPTeam").innerHTML='<option value="">Сонгоогүй</option>'+teams.map(n=>`<option${n===m.team?" selected":""}>${esc(n)}</option>`).join("");
+  $("swBap").checked=!!m.baptism;
+  $("fPJob").value=m.job||"";
+  $("swPhone").checked=m.hidePhone===undefined?false:!m.hidePhone;
+  $("pLang").value=LANG;
+  const fs=String(document.documentElement.style.getPropertyValue("--fs")||"17px").replace("px","");
+  $("pFs").querySelectorAll("[data-pfs]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.pfs===fs));
+  $("meSave").disabled=true;
+  $("meSave").textContent="Хадгалах"}
+function meForm(){return{name:$("fPName").value.trim(),phone:$("fPPhone").value.trim(),birth:$("fPBirth").value,email:$("fPMail").value.trim(),addr:$("fPAddr").value.trim(),team:$("fPTeam").value,baptism:$("swBap").checked,job:$("fPJob").value.trim(),hidePhone:!$("swPhone").checked}}
+const meDirty=()=>{const b=$("meSave");if(b)b.disabled=false};
+document.querySelectorAll("#v-profile input,#v-profile select").forEach(el=>{el.addEventListener("input",meDirty);el.addEventListener("change",meDirty)});
+$("pFs").addEventListener("click",e=>{const b=e.target.closest("[data-pfs]");if(!b)return;setFs(b.dataset.pfs);
+  $("pFs").querySelectorAll("[data-pfs]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+$("pLang").addEventListener("change",e=>setLang(e.target.value));
+$("meSave").addEventListener("click",async()=>{const m=meForm(),b=$("meSave");
+  if(m.name.length<2){alert("Нэрээ бүтэн бичнэ үү.");$("fPName").focus();return}
+  if(m.phone.replace(/\D/g,"").length<8){alert("Утасны дугаараа бүтэн бичнэ үү.");$("fPPhone").focus();return}
+  b.disabled=true;b.textContent="Хадгалж байна…";
+  try{const j=await api({action:"profile",token:token(),me:m});
+    if(j.ok){setMe(j.me||m);ls.set("elimName",m.name);
+      b.textContent="Хадгалагдлаа ✓";setTimeout(()=>{b.textContent="Хадгалах";b.disabled=true},1800)}
+    else{b.textContent="Хадгалах";b.disabled=false;alert(j.error==="member"?"Таны гишүүнчлэл баталгаажаагүй байна.":"Хадгалж чадсангүй. Дахин оролдоно уу.")}}
+  catch(e){b.textContent="Хадгалах";b.disabled=false;alert("Интернэтэд холбогдоогүй байна.")}});
+$("meFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;
+  const ph=$("meAv"),old=ph.innerHTML;ph.innerHTML="<b>…</b>";
+  try{const data=await shrink(f,420);
+    const j=await api({action:"photo",token:token(),mime:"image/jpeg",data});
+    if(j.ok){setMe({photo:j.url})}
+    else{ph.innerHTML=old;alert(j.error==="many"?"Өнөөдөр хэт олон оролдлоо. Маргааш дахин оролдоно уу.":"Зургийг илгээж чадсангүй.")}}
+  catch(err){ph.innerHTML=old;alert("Зургийг илгээж чадсангүй. Интернэтээ шалгана уу.")}
+  e.target.value=""});
+$("pLeave").addEventListener("click",()=>{if(!confirm("Энэ утсаас гарах уу?\n\nДараа нь админаас дахин зөвшөөрөл авна."))return;
+  try{["elimTok","elimCfg","elimMe","elimOk","elimAsked"].forEach(k=>localStorage.removeItem(k))}catch(e){}
+  location.reload()});
+$("avBtn").addEventListener("click",()=>{location.hash="profile"});
+renderAvatar();
+
+/* ===== Тоглоом, challenge ===== */
+function chState(){try{return JSON.parse(ls.get("elimCh")||"{}")||{}}catch(e){return{}}}
+function chSet(t,v){const o=chState();if(v)o[t]=1;else delete o[t];ls.set("elimCh",JSON.stringify(o))}
+function renderGames(){const gl=$("gameList"),cl=$("chList");if(!gl||!cl)return;
+  const G=cfg.games||[],C=cfg.challenges||[],st=chState();
+  gl.innerHTML=G.map(g=>`<div class="game"><h4>${esc(g.name)}</h4>${g.desc?`<p>${esc(g.desc)}</p>`:""}${g.link?`<button type="button" class="glink" data-gl="${esc(g.link)}">Тоглох ›</button>`:""}</div>`).join("")||'<p class="glead">Одоогоор тоглоом нэмэгдээгүй. Удахгүй нэмнэ.</p>';
+  cl.innerHTML=C.map(c=>`<label class="chl${st[c.title]?" done":""}"><input type="checkbox" data-ch="${esc(c.title)}" ${st[c.title]?"checked":""}><span><b>${esc(c.title)}</b><small>${esc(c.desc||"")}</small></span></label>`).join("")||'<p class="glead">Одоогоор challenge алга.</p>';
+  const n=C.filter(c=>st[c.title]).length,pc=C.length;
+  $("chBar").style.width=(pc?Math.round(n/pc*100):0)+"%";$("chNum").textContent=n+"/"+pc}
+$("chList").addEventListener("change",e=>{const i=e.target.closest("[data-ch]");if(!i)return;chSet(i.dataset.ch,i.checked);renderGames()});
+$("gameList").addEventListener("click",e=>{const b=e.target.closest("[data-gl]");if(b)openOut(b.dataset.gl)});
+
+/* ===== Санал, хүсэлт ===== */
+$("ideaSend").addEventListener("click",async()=>{const t=$("ideaTx").value.trim(),m=$("ideaMsg"),b=$("ideaSend");
+  if(t.length<3){m.textContent="Саналаа бичнэ үү.";$("ideaTx").focus();return}
+  b.disabled=true;m.textContent="Илгээж байна…";
+  try{const j=await api({action:"idea",token:token(),text:t,name:(ME&&ME.name)||"",phone:(ME&&ME.phone)||""});
+    if(j.ok){$("ideaTx").value="";m.textContent="Илгээгдлээ ✓ Баярлалаа."}
+    else m.textContent=j.error==="many"?"Өнөөдөр хэт олон санал илгээлээ. Маргааш дахин бичнэ үү.":"Илгээж чадсангүй. Дахин оролдоно уу."}
+  catch(e){m.textContent="Интернэтэд холбогдоогүй байна."}
+  b.disabled=false});
 
 route();
 }
