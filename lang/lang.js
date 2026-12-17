@@ -11,8 +11,25 @@ var META={
  zh:{name:"Хятад хэл",native:"中文",flag:"🇨🇳",voice:"zh-CN",exam:"HSK",intro:"Хятад хэлэнд 4 аялгуу байдаг: аялгуу өөр бол утга өөр болно. Пиньинь дээрх тэмдэг аялгууг заана: ā á ǎ à. Кирилл дуудлага ойролцоо тул 🔊 дарж сонсоорой."}};
 var ORDER=["en","ko","zh"];
 var LEVELS=[[1,"Анхан шат","~600 үг · A1–A2 · TOPIK 1 · HSK 1–2"],[2,"Дунд шат","~1,500 үг · B1 · TOPIK 2–3 · HSK 3"],[3,"Ахисан шат","~2,500 үг · B2 · TOPIK 4 · HSK 4"],[4,"Шалгалтанд бэлдэх","~3,500 үг · {exam}"]];
+
+/* YouTube ба видео хичээл (2026-12-17 шалгасан үнэгүй сувгууд). Интернэт хэрэгтэй. [нэр, холбоос, тайлбар] */
+var YT={
+ en:{1:[["Super Simple Songs","https://www.youtube.com/@SuperSimpleSongs","👧 Хүүхдэд: дуу, хүүхэлдэйгээр үг сурах"],["English Singsing","https://www.youtube.com/@EnglishSingsing","👧 Хүүхдэд: дуу, богино яриа, авиа зүй"],["EnglishClass101","https://www.youtube.com/@EnglishClass101","Том хүнд: анхан шатны хичээл"]],
+     2:[["VOA Learning English","https://www.youtube.com/@VOALearningEnglish","Удаан, тод ярьдаг мэдээ, хичээл"],["BBC Learning English","https://www.youtube.com/@bbclearningenglish","Өдөр тутмын англи, дүрэм, дуудлага"]],
+     3:[["TED-Ed","https://www.youtube.com/@TEDEd","Шинжлэх ухаан, түүхийн богино хүүхэлдэйн лекц"],["BibleProject","https://www.youtube.com/@bibleproject","Библийн ном бүрийг тайлбарласан видео (англи)"]],
+     4:[["IELTS Liz","https://www.youtube.com/@ieltsliz","IELTS бэлтгэл: стратеги, жишээ"],["E2 IELTS","https://www.youtube.com/@E2IELTS","IELTS-ийн 4 хэсгийн бэлтгэл"]]},
+ ko:{1:[["Talk To Me In Korean","https://www.youtube.com/@talktomeinkorean","Анхан шатны хичээл, өдөр тутмын яриа"],["GO! Billy Korean","https://www.youtube.com/@GoBillyKorean","Дүрэм, үгийг энгийнээр тайлбарладаг"]],
+     2:[["KoreanClass101","https://www.youtube.com/@KoreanClass101","Сэдэв бүрийн богино хичээл"],["Korean Unnie","https://www.youtube.com/@KoreanUnnie","Хэллэг, соёл, түүх"]],
+     3:[["KBS WORLD TV","https://www.youtube.com/@kbsworldtv","Солонгос нэвтрүүлэг, драм (хадмалтай)"],["BibleProject 한국어","https://bibleproject.com/Korean/","Библийн тайлбар видео солонгосоор"]],
+     4:[["Talk To Me In Korean","https://www.youtube.com/@talktomeinkorean","TOPIK бэлтгэлийн хичээл"],["TOPIK албан ёсны сайт","https://www.topik.go.kr/","Өмнөх оны шалгалтын асуулт (기출문제)"]]},
+ zh:{1:[["Little Fox Chinese","https://www.youtube.com/@LittleFoxChinese","👧 Хүүхдэд: үлгэр, дуу"],["Yoyo Chinese","https://www.youtube.com/@YoyoChinese","Пиньинь, аялгуу, анхан шат"],["ChineseClass101","https://www.youtube.com/@ChineseClass101","Сэдэв бүрийн богино хичээл"]],
+     2:[["Mandarin Corner","https://www.youtube.com/@MandarinCorner2","Ярилцлага, HSK үгсийн видео"]],
+     3:[["Lazy Chinese","https://www.youtube.com/@lazychinese","Удаан хятад яриа (подкаст)"],["BibleProject 中文","https://bibleproject.com/Mandarin/","Библийн тайлбар видео хятадаар"]],
+     4:[["Chinese Zero to Hero","https://www.youtube.com/@ChineseZeroToHero","HSK түвшин бүрийн хичээл"],["Mandarin Corner","https://www.youtube.com/@MandarinCorner2","HSK 1–6 үгсийн видео"]]}
+};
+function openOut(u){if(!/^https:\/\//.test(u||""))return;if(window.Native&&Native.openExternal)Native.openExternal(u);else if(!window.open(u,"_blank"))location.href=u}
 /* Бэлэн болсон түвшингүүд — шинэ багц нэмэх бүрт энд нэмнэ */
-var READY={en:[1,2],ko:[1,2],zh:[1,2]};
+var READY={en:[1,2,3,4],ko:[1,2,3,4],zh:[1,2,3,4]};
 
 var CSS=
 ".lg-h{margin:0 0 6px;font-size:1.6em}.lg-h3{margin:22px 0 10px;font-size:1.25em}.lg-sub{color:var(--soft);margin:0 0 18px}"+
@@ -51,6 +68,8 @@ var CSS=
 ".lg-pres .pp{font-size:min(5.5vw,4.5vh);opacity:.85}.lg-pres .pm{font-size:min(7vw,6vh);font-weight:700;color:#7fd6d6;margin-top:12px;min-height:1.3em;cursor:pointer}"+
 ".lg-pres .pn{position:absolute;bottom:16px;left:0;right:0;display:flex;gap:10px;justify-content:center}.lg-pres .pn button{min-width:70px;min-height:60px;border-radius:14px;border:0;font:inherit;font-size:1.2em;font-weight:800;background:rgba(255,255,255,.15);color:#fff;cursor:pointer}"+
 ".lg-pres .pc{position:absolute;top:14px;left:16px;opacity:.7}.lg-pres .px{position:absolute;top:10px;right:12px;width:56px;height:56px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:1.5em;cursor:pointer}"+
+".lg-story{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;margin:0 0 16px}.lg-st{display:flex;align-items:center;gap:10px;font-size:1.2em}"+
+".lg-yt{display:grid;gap:8px;margin:0 0 18px}.lg-yt button{display:flex;gap:12px;align-items:center;text-align:left;min-height:60px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}.lg-yt b{display:block}.lg-yt small{color:var(--soft)}"+
 ".lg-c{text-align:center}.lg-note{color:var(--soft);font-size:.9em;margin-top:18px;line-height:1.5}";
 if(!document.getElementById("lgCss")){var st=document.createElement("style");st.id="lgCss";st.textContent=CSS;document.head.appendChild(st)}
 
@@ -105,6 +124,7 @@ window.renderLang=function(){if(S.k&&history.state&&history.state.lgA)return;S={
 
 function draw(){stopSpeak();var pz=document.getElementById("lgPres");if(pz)pz.remove();var hb=document.querySelector("#v-lang .back");if(hb)hb.style.display=S.k?"none":"";
   scrollTo(0,0);
+  if(S.gd)return guide();
   if(!S.k)return home();
   var m=META[S.k];curVoice=m.voice;curName=m.name;
   if(!S.v)return levels(m);
@@ -114,7 +134,32 @@ function home(){
   app.innerHTML='<h2 class="lg-h">Хэл сурах</h2><p class="lg-sub">Англи, солонгос, хятад хэлийг эхнээс нь, багшгүйгээр сурна. Хичээл бүрт цээжлэх үг, харилцан яриа, дүрэм, сонсох · унших · бичих · ярих дасгал бий.</p><ul class="lg-list">'+
   ORDER.map(function(k){var m=META[k],n=done(k);return '<li><button class="lg-btn" data-k="'+k+'"><span class="lg-flag">'+m.flag+'</span><span class="lg-gr"><b>'+m.name+'</b><small>'+m.native+(n?' · ✓ '+n+' хичээл дууссан':' · 4 түвшин')+'</small></span><span class="lg-pct">›</span></button></li>'}).join("")+
   '</ul><p class="lg-note">Таны явц энэ утсан дээр хадгалагдана.</p>';
+  var last=P._last,top='<div class="lg-act" style="margin-top:0"><button id="lgGd">🧭 Яаж сурах вэ? (Эхлээд үүнийг уншаарай)</button>'+
+   (last&&META[last.k]?'<button class="lg-2" id="lgCt">▶ Үргэлжлүүлэх: '+META[last.k].flag+' '+e(META[last.k].name)+' · '+e(LEVELS[last.v-1][1])+' · '+(last.l+1)+'-р хичээл</button>':'')+'</div>';
+  app.querySelector(".lg-list").insertAdjacentHTML("beforebegin",top);
+  $1("lgGd").onclick=function(){go({gd:1})};
+  var ct=$1("lgCt");if(ct)ct.onclick=function(){go({k:last.k,v:last.v,l:last.l})};
   $$("[data-k]").forEach(function(b){b.onclick=function(){go({k:b.dataset.k})}})}
+
+/* Бие даан сурах заавар — юу ч мэдэхгүй хүнд */
+function guide(){
+  var G=[
+   ["1","Хэлээ сонго","Англи, солонгос, хятад гурвын нэгийг сонго. Эхлээд нэг хэл дээр төвлөр. Нэг дор олон хэл сурвал андуурна."],
+   ["2","Анхан шатны 1-р хичээлээс эхэл","Солонгос, хятад хэлэнд эхний хичээлүүд нь үсэг, аялгуу. Тэднийг алгасаж болохгүй. Англи хэлэнд цагаан толгойноос эхэлнэ."],
+   ["3","Хичээл бүрийг алхам алхмаар үз","📘 Үгс → 💬 Харилцан яриа → 📝 Дүрэм → 📚 Хамт уншъя → ✍ Дасгал. Хичээлийн дээд хэсэгт «Одоо юу хийх вэ?» гэж бичсэн байгаа. Доод талын «Дараагийн алхам ›» товчийг дараад л яв."],
+   ["4","Сонсоод чанга давт","Үг, өгүүлбэр бүрийг 🔊 дарж сонсоод 3 удаа чанга давтаарай. 🐢 товч удаан уншина. Кирилл дуудлага бол ойролцоо туслах. Жинхэнэ дуудлагыг сонсож сур."],
+   ["5","Өөрийгөө шалга","«🙈 Утгыг нууж» товчоор утгыг нуугаад санаж байгаа эсэхээ шалга. Дасгалын 4 төрлийг хий: сонсох, унших, бичих, ярих."],
+   ["6","Шалгалтаа өг","Хичээлийн шалгалтад 70%-иас дээш авбал хичээл дуусна (✓). Бага авбал дахин давтаад өг. Яарах хэрэггүй."],
+   ["7","Өдөр бүр бага багаар","Өдөрт 20–30 минут. Нэг хичээлийг 2–3 өдөр үзэж болно. Долоо хоногт 2–3 хичээл. Шинэ хичээл эхлэхийн өмнө өмнөх хичээлийн үгсийг 5 минут давт."],
+   ["8","Ярих хүн ол","Гэр бүл, найзтайгаа харилцан яриаг дүр бүрээр нь тогло. Хэл мэддэг хүн, гадаад зочинтой айлгүй ярь. Алдаа гаргах нь сурч байгаагийн тэмдэг."],
+   ["9","Хүүхдүүдэд заах бол","«📺 Ангид үзүүлэх» товчоор үгийг том дэлгэцэнд нэг нэгээр харуул. «Хамт уншъя» үлгэрийг хамт чанга унш. Шат бүрийн «▶ YouTube» хэсэгт хүүхдийн дуу, хүүхэлдэй бий."],
+   ["10","Дуу гарахгүй бол","Утасны Тохиргоо → «Текстээс яриа» (Text-to-speech) → Google хэлний өгөгдлөөс англи, солонгос, хятад дуу хоолойг татаж аваарай. Интернэт нэг удаа хэрэгтэй."]];
+  var lv=LEVELS.map(function(L){return '<p><b>'+L[0]+'. '+e(L[1])+'</b> — '+e(L[2].replace("{exam}","IELTS/TOEIC, TOPIK, HSK"))+'</p>'}).join("");
+  app.innerHTML='<button class="lg-bk" id="lgB">‹ Хэл сурах</button><h2 class="lg-h">🧭 Яаж сурах вэ?</h2><p class="lg-sub">Багшгүйгээр, хэл огт мэдэхгүй хүн ч эндээс өөрөө сурч болно. Доорх дарааллыг дагаарай.</p>'+
+   G.map(function(g){return '<div class="lg-story"><div class="lg-st"><span class="lg-num">'+g[0]+'</span><b>'+e(g[1])+'</b></div><p style="margin:10px 0 0;line-height:1.6">'+e(g[2])+'</p></div>'}).join("")+
+   '<h3 class="lg-h3">🪜 4 шат</h3><div class="lg-tip">'+lv+'<p>Анхан шатыг дуусгавал энгийн яриа ойлгоно. Дунд шатыг дуусгавал өдөр тутмын ихэнх яриа хийнэ. Ахисан шат дуусвал орчуулга, хэлмэрчлэл хийж эхэлнэ.</p></div>'+
+   '<div class="lg-act"><button id="lgGo">Ойлголоо, хэлээ сонгоё ›</button></div>';
+  $1("lgB").onclick=up;$1("lgGo").onclick=function(){S={};draw()}}
 
 function levels(m){var k=S.k;
   app.innerHTML='<button class="lg-bk" id="lgB">‹ Бүх хэл</button><h2 class="lg-h">'+m.flag+' '+e(m.name)+'</h2><p class="lg-tip">'+e(m.intro)+'</p><ul class="lg-list">'+
@@ -124,28 +169,38 @@ function levels(m){var k=S.k;
 
 function lessons(d){var k=S.k,v=S.v,LV=LEVELS[v-1],m=META[k],nw=0;d.lessons.forEach(function(L){nw+=L.w.length});
   app.innerHTML='<button class="lg-bk" id="lgB">‹ '+e(m.name)+'</button><h2 class="lg-h">'+m.flag+' '+e(LV[1])+'</h2><p class="lg-sub">'+d.lessons.length+' хичээл · '+nw+' үг · ✓ '+done(k,v)+' дууссан</p><ul class="lg-list">'+
-  d.lessons.map(function(L,i){var p=got(k,v,i),b=p?p.b:0;return '<li><button class="lg-btn" data-i="'+i+'"><span class="lg-num'+(b>=70?' ok':'')+'">'+(b>=70?'✓':(i+1))+'</span><span class="lg-gr"><b>'+e(L.t)+'</b><small>'+L.w.length+' үг'+(L.d.length?' · яриа':'')+(p&&p.b?' · шалгалт '+b+'%':'')+'</small></span><span class="lg-pct">›</span></button></li>'}).join("")+'</ul>';
+  d.lessons.map(function(L,i){var p=got(k,v,i),b=p?p.b:0,nxt=i===firstTodo(k,v,d);return '<li><button class="lg-btn" data-i="'+i+'"'+(nxt?' style="border-color:var(--coral)"':'')+'><span class="lg-num'+(b>=70?' ok':'')+'">'+(b>=70?'✓':(i+1))+'</span><span class="lg-gr"><b>'+e(L.t)+'</b><small>'+(nxt?'👉 Одоо үзэх хичээл · ':'')+L.w.length+' үг'+(L.d.length?' · яриа':'')+(L.s?' · үлгэр':'')+(p&&p.b?' · шалгалт '+b+'%':'')+'</small></span><span class="lg-pct">›</span></button></li>'}).join("")+'</ul>';
+  var ys=(YT[k]||{})[v]||[];if(ys.length){var yh='<h3 class="lg-h3">▶ YouTube, видео хичээл</h3><div class="lg-yt">'+ys.map(function(y,j){return '<button data-yt="'+j+'"><span style="font-size:1.8em">▶️</span><span><b>'+e(y[0])+'</b><small>'+e(y[2])+'</small></span></button>'}).join("")+'</div><p class="lg-note" style="margin-top:0">Интернэт хэрэгтэй. Хүүхдүүд эцэг эх, багштайгаа хамт үзээрэй.</p>';app.querySelector(".lg-list").insertAdjacentHTML("beforebegin",yh+'<h3 class="lg-h3">📘 Хичээлүүд</h3>');
+    $$("[data-yt]").forEach(function(b){b.onclick=function(){openOut(ys[+b.dataset.yt][1])}})}
   $1("lgB").onclick=up;
   $$("[data-i]").forEach(function(b){b.onclick=function(){go({k:k,v:v,l:+b.dataset.i})}})}
 
+function firstTodo(k,v,d){for(var i=0;i<d.lessons.length;i++){var p=got(k,v,i);if(!p||p.b<70)return i}return -1}
 function isLong(t){return String(t).length>(S.k==="en"?28:12)}
 function row(it,j,kind){var long=isLong(it[0]);return '<div class="lg-row" data-'+kind+'="'+j+'">'+(kind==="dl"?'<span class="lg-spk">'+e(it.spk)+'</span>':'')+(it[5]?'<span class="lg-img">'+it[5]+'</span>':'')+'<div class="lg-gr"><div class="lg-f'+(long?' lg-long':'')+'" lang="'+META[S.k].voice+'">'+e(it[0])+'</div>'+(it[1]?'<div class="lg-r">'+e(it[1])+'</div>':'')+
   '<div class="lg-p"><span>Дуудлага:</span> '+e(it[2])+'</div><div class="lg-m">'+e(it[3])+'</div>'+(it[4]?'<div class="lg-ref">'+e(it[4])+'</div>':'')+'</div><button class="lg-ic" aria-label="Сонсох">🔊</button></div>'}
+function qOrder(q){var a=[];for(var i=1;i<q.length;i++)a.push(i);return shuf(a)}
 function dl(L){return L.d.map(function(x){var o=[x[1],x[2],x[3],x[4]];o.spk=x[0];return o})}
 
 function lesson(d){var k=S.k,v=S.v,i=S.l,L=d.lessons[i];if(!L){S={k:k,v:v};return draw()}
-  var tab=S.t||"w",hide=!!S.h,p=prog(k,v,i);p.s=1;save();var x=p.x||{},D=dl(L);
-  var tabs=[["w","📘 Үгс ("+L.w.length+")"],["d","💬 Харилцан яриа"],["g","📝 Дүрэм"],["e","✍ Дасгал"]].filter(function(t){return t[0]!=="d"||D.length}).filter(function(t){return t[0]!=="g"||L.g.length});
+  var tab=S.t||"w",hide=!!S.h,p=prog(k,v,i);p.s=1;P._last={k:k,v:v,l:i};save();var x=p.x||{},D=dl(L);
+  var tabs=[["w","📘 Үгс ("+L.w.length+")"],["d","💬 Харилцан яриа"],["g","📝 Дүрэм"],["s","📚 Хамт уншъя"],["e","✍ Дасгал"]].filter(function(t){return t[0]!=="d"||D.length}).filter(function(t){return t[0]!=="g"||L.g.length}).filter(function(t){return t[0]!=="s"||(L.s&&L.s.length)});
   var body="";
   if(tab==="w")body='<div id="lgItems"'+(hide?' class="lg-hide"':'')+'>'+L.w.map(function(it,j){return row(it,j,"wi")}).join("")+'</div><div class="lg-act"><button class="lg-2" id="lgH">'+(hide?'👁 Утгыг харуулах':'🙈 Утгыг нууж өөрийгөө шалгах')+'</button><button class="lg-2" id="lgPr">📺 Ангид үзүүлэх (том дэлгэц)</button></div>';
   if(tab==="d")body='<div class="lg-act"><button id="lgPA">▶ Яриаг бүхэлд нь сонсох</button></div><div id="lgItems"'+(hide?' class="lg-hide"':'')+'>'+D.map(function(it,j){return row(it,j,"dl")}).join("")+'</div><div class="lg-act"><button class="lg-2" id="lgH">'+(hide?'👁 Утгыг харуулах':'🙈 Утгыг нууж өөрийгөө шалгах')+'</button></div>';
+  if(tab==="s")body=(L.s||[]).map(function(st,si){return '<div class="lg-story"><div class="lg-st"><span class="lg-img">'+e(st.i)+'</span><b>'+e(st.t)+'</b></div>'+
+    '<div class="lg-say"><button data-sa="'+si+'">▶ Бүгдийг сонсох</button><button class="lg-slow" data-sz="'+si+'">🐢 Удаан</button><button class="lg-slow" data-sp="'+si+'">📺 Ангид</button></div>'+
+    '<div'+(hide?' class="lg-hide"':'')+' style="margin-top:12px">'+st.l.map(function(it,j){return row(it,si+'-'+j,"sl")}).join("")+'</div>'+
+    (st.q&&st.q.length?'<h3 class="lg-h3">❓ Ойлгосон уу?</h3>'+st.q.map(function(q,qi){var o=qOrder(q);return '<div class="lg-q" style="text-align:left"><div style="font-weight:700;margin-bottom:10px">'+(qi+1)+'. '+e(q[0])+'</div><div class="lg-opts">'+o.map(function(a){return '<button class="lg-opt" data-qa="'+(a===1?1:0)+'">'+e(q[a])+'</button>'}).join("")+'</div></div>'}).join(""):'')+'</div>'}).join("")+
+    '<div class="lg-act"><button class="lg-2" id="lgH">'+(hide?'👁 Утгыг харуулах':'🙈 Утгыг нууж өөрийгөө шалгах')+'</button></div><p class="lg-note">Өгүүлбэр бүрийг дарж сонсоорой. Эхлээд утгыг нь харж уншаад, дараа нь нууж дахин уншаарай. Хүүхдүүдтэй хамт чанга дуудаж уншаарай.</p>';
   if(tab==="g")body='<div class="lg-tip">'+L.g.map(function(g){return '<p>'+e(g)+'</p>'}).join("")+'</div>';
   if(tab==="e"){var ex=[["l","🎧 Сонсох","Дуу сонсоод утгыг ол"],["r","📖 Унших","Уншаад утгыг ол"],["wr","✍ Бичих","Монгол утгаар нь бич"],["s","🗣 Ярих","Сонсоод чанга давт"]];
     body='<div class="lg-ex">'+ex.map(function(z){var s=x[z[0]];return '<button data-x="'+z[0]+'">'+z[1]+'<small>'+z[2]+(s!=null?' · '+(z[0]==="s"?'✓':s+'%'):'')+'</small></button>'}).join("")+'</div>'+
     '<div class="lg-act"><button id="lgT">✎ Хичээлийн шалгалт'+(p.b?' ('+p.b+'%)':'')+'</button></div><p class="lg-note">Шалгалтад 70%-иас дээш авбал хичээл дууссанд тооцогдоно. Дасгалуудыг хэдэн ч удаа давтаж болно.</p>'}
   app.innerHTML='<button class="lg-bk" id="lgB">‹ '+e(LEVELS[v-1][1])+'</button><h2 class="lg-h">'+(i+1)+'. '+e(L.t)+'</h2>'+
    '<div class="lg-tabs">'+tabs.map(function(t){return '<button data-t="'+t[0]+'" aria-pressed="'+(t[0]===tab)+'">'+t[1]+'</button>'}).join("")+'</div>'+
-   '<p class="lg-tip" id="lgHint" hidden></p>'+body+
+   '<p class="lg-tip" id="lgHint" hidden></p>'+stepTip(tab,tabs)+body+
+   (nextTab(tab,tabs)?'<div class="lg-act"><button id="lgNS">Дараагийн алхам: '+nextTab(tab,tabs)[1]+' ›</button></div>':'')+
    (i+1<d.lessons.length?'<div class="lg-act"><button class="lg-2" id="lgN">Дараагийн хичээл ›</button></div>':'')+
    '<p class="lg-note">Кирилл дуудлага ойролцоо. Жинхэнэ дуудлагыг 🔊 товчоор сонсоорой.</p>';
   $1("lgB").onclick=up;
@@ -154,10 +209,25 @@ function lesson(d){var k=S.k,v=S.v,i=S.l,L=d.lessons[i];if(!L){S={k:k,v:v};retur
   $$("[data-dl]").forEach(function(b){b.onclick=function(){speak(D[+b.dataset.dl][0])}});
   var h=$1("lgH");if(h)h.onclick=function(){S.h=!hide;draw()};
   var pr=$1("lgPr");if(pr)pr.onclick=function(){present(L.w,0)};
+  $$("[data-sl]").forEach(function(b){b.onclick=function(){var z=b.dataset.sl.split("-");speak(L.s[+z[0]].l[+z[1]][0])}});
+  $$("[data-sa]").forEach(function(b){b.onclick=function(){playAll(L.s[+b.dataset.sa].l.map(function(z){return z[0]}))}});
+  $$("[data-sz]").forEach(function(b){b.onclick=function(){queue=L.s[+b.dataset.sz].l.map(function(z){return z[0]});(function nx(){if(!queue.length)return;speak(queue.shift(),true,nx)})()}});
+  $$("[data-sp]").forEach(function(b){b.onclick=function(){present(L.s[+b.dataset.sp].l,0)}});
+  $$("[data-qa]").forEach(function(b){b.onclick=function(){var box=b.parentNode;if(box.dataset.done)return;box.dataset.done=1;
+    box.querySelectorAll("[data-qa]").forEach(function(x){if(x.dataset.qa==="1")x.classList.add("ok")});if(b.dataset.qa!=="1")b.classList.add("bad")}});
   var pa=$1("lgPA");if(pa)pa.onclick=function(){playAll(D.map(function(z){return z[0]}))};
   $$("[data-x]").forEach(function(b){b.onclick=function(){go({k:k,v:v,l:i,x:b.dataset.x})}});
   var t=$1("lgT");if(t)t.onclick=function(){go({k:k,v:v,l:i,x:"t"})};
+  var ns=$1("lgNS");if(ns)ns.onclick=function(){S.t=nextTab(tab,tabs)[0];S.h=false;draw()};
   var nx=$1("lgN");if(nx)nx.onclick=function(){S={k:k,v:v,l:i+1};draw()}}
+
+var STEP={w:"Үг бүрийн 🔊 товчийг дарж сонсоод 3 удаа чанга давт. Том үсгээр бичсэн нь тухайн хэлээр, «Дуудлага» нь кирилл үсгээр, доод мөр нь монгол утга. Бүгдийг давтсаны дараа «🙈 Утгыг нууж» өөрийгөө шалга.",
+ d:"«▶ Яриаг бүхэлд нь сонсох» товчийг дар. Дараа нь мөр бүрийг дарж сонсоод дуурайж хэл. Гэр бүл, найзтайгаа дүр бүрээр нь тоглоорой.",
+ g:"Дүрмийн тайлбарыг уншаад, үгс болон харилцан ярианаас жишээг нь олоорой. Бүгдийг цээжлэх шаардлагагүй, ойлгоход л болно.",
+ s:"Үлгэрийг эхлээд сонс, дараа нь өгүүлбэр бүрийг чанга унш. Эцэст нь асуултад хариулж ойлгосноо шалга.",
+ e:"Сонсох, унших, бичих, ярих 4 дасгалыг дарааллаар нь хий. Дараа нь «Хичээлийн шалгалт» өг. 70%-иас дээш авбал хичээл дуусна."};
+function stepTip(tab,tabs){var n=0;tabs.forEach(function(t,j){if(t[0]===tab)n=j+1});return '<p class="lg-tip"><b>Одоо юу хийх вэ? ('+n+'/'+tabs.length+'-р алхам)</b><br>'+STEP[tab]+'</p>'}
+function nextTab(tab,tabs){for(var j=0;j<tabs.length-1;j++)if(tabs[j][0]===tab)return tabs[j+1];return null}
 
 /* Ангид үзүүлэх: том дэлгэц, нэг үг нэг хуудас. Утгыг дарж нээнэ. */
 function present(list,ix){var o=document.getElementById("lgPres");if(!o){o=document.createElement("div");o.id="lgPres";o.className="lg-pres";o.setAttribute("data-notr","");document.body.appendChild(o)}
