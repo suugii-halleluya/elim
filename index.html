@@ -484,7 +484,9 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 .book .bi{padding:10px 12px 14px}.book .bi strong{display:block;font-size:.95rem;line-height:1.3}.book .bi small{color:var(--soft);font-size:.8rem}
 .book .rd{display:inline-block;margin-top:8px;padding:6px 14px;border-radius:99px;background:var(--coral);color:#fff;font-weight:800;font-size:.8rem}
 .bdesc{grid-column:1/-1}
-.sbcover{background:linear-gradient(160deg,#5a1f14,var(--coral))}#libSongs{margin-bottom:14px}
+.sbcover{background:linear-gradient(160deg,#5a1f14,var(--coral))}#libSongs,#libTr{margin-bottom:14px}
+.tbtext h3{margin:26px 0 10px;font-size:1.25rem}.tbtext h4{margin:20px 0 8px;font-size:1.1rem}.tbtext p{margin:0 0 12px;line-height:1.7}.tbtext .q{font-weight:800;margin-top:18px}.tbtext .li{padding-left:16px}.tbtext .r{color:var(--ink);opacity:.7;font-size:.85rem}
+.tbtoc{margin:12px 0}.tbtoc summary{cursor:pointer;font-weight:800;min-height:44px}.tbtoc button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);padding:12px 4px;font-size:1rem;cursor:pointer}
 @media(min-width:620px){.lib{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 <main id="v-library" class="view" hidden><div class="wrap page">
@@ -492,9 +494,11 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
   <h2 style="margin-bottom:14px">Номын сан</h2>
   <input class="lsearch" id="lq" type="search" placeholder="Ном хайх…">
   <div class="chips" id="lcats"></div>
+  <div class="lib" id="libTr" data-notr></div>
   <div class="lib" id="libSongs" data-notr></div>
   <div class="lib" id="lib"></div>
 </div></main>
+<main id="v-tbook" class="view" hidden><div class="wrap page" id="tbBox" data-notr></div></main>
 <main id="v-study" class="view" hidden><div class="wrap page">
   <a class="back" href="#home">‹ Нүүр</a>
   <div class="banner" data-bg="study" hidden></div>
@@ -958,7 +962,7 @@ $("fsMenu").addEventListener("click",e=>{const b=e.target.closest("[data-fs]");i
 document.addEventListener("click",e=>{if(!e.target.closest("#fsMenu"))$("fsMenu").hidden=true});
 
 // хуудас солих
-const VIEWS=["home","schedule","videos","verse","calendar","study","teams","prayer","songs","read","lang","bible","library","news","give","gallery","games","help","profile","admin"];
+const VIEWS=["home","schedule","videos","verse","calendar","study","teams","prayer","songs","read","lang","bible","library","tbook","news","give","gallery","games","help","profile","admin"];
 function route(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v="home";
   VIEWS.forEach(k=>$("v-"+k).hidden=k!==v);
   document.querySelectorAll("#nav a").forEach(a=>{if(a.dataset.k===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
@@ -966,6 +970,7 @@ function route(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v="home";
   if(v==="profile")renderProfile();
   if(v==="games")renderGames();
   if(v==="read")renderReader();
+  if(v==="tbook")renderTBook();
   if(v==="lang"){if(window.renderLang)renderLang();else{const s=document.createElement("script");s.src="lang/lang.js";document.head.appendChild(s)}}
   window.scrollTo(0,0)}
 addEventListener("hashchange",route);
@@ -1352,13 +1357,31 @@ $("bAll").addEventListener("click",()=>{const r=readGet(),[a,b]=dayRange(bDay);f
 /* ===== Номын сан ===== */
 function driveId(u){const m=String(u||"").match(/(?:\/d\/|[?&]id=)([\w-]{20,})/);return m?m[1]:""}
 var libCat="";
-function renderLib(){const q=($("lq").value||"").trim().toLowerCase();
+function renderLib(){renderLibTr();const q=($("lq").value||"").trim().toLowerCase();
   const cats=[...new Set(cfg.books.map(b=>b.cat).filter(Boolean))];
   if(libCat&&!cats.includes(libCat))libCat="";
   $("lcats").innerHTML=cats.length?`<button data-cat="" aria-pressed="${!libCat}">Бүгд</button>`+cats.map(c=>`<button data-cat="${esc(c)}" aria-pressed="${c===libCat}">${esc(c)}</button>`).join(""):"";
   const list=cfg.books.map((b,i)=>({...b,i})).filter(b=>(!libCat||b.cat===libCat)&&(!q||[b.title,b.author,b.desc,b.cat].join(" ").toLowerCase().includes(q)));
   $("lib").innerHTML=list.length?list.map(b=>{const id=driveId(b.file);
     return `<button class="book" data-book="${b.i}"><div class="cover"><b>${esc(b.title)}</b>${id?`<img src="https://drive.google.com/thumbnail?id=${esc(id)}&sz=w400" alt="" loading="lazy" onerror="this.remove()">`:""}</div><div class="bi"><strong>${esc(b.title)}</strong>${b.author?`<small>${esc(b.author)}</small>`:""}<br><span class="rd">Унших</span></div></button>`}).join(""):`<div class="empty bdesc">${cfg.books.length?"Олдсонгүй":"Одоогоор ном нэмэгдээгүй байна"}</div>`}
+/* ===== Орчуулсан номууд: books/*.js (tools/books-convert.py) ===== */
+var TBOOKS={heidelberg:["Хайделбергийн катехизм","129 асуулт, хариулт · 1563"],belgic:["Белжигийн итгэлийн өчил","37 зүйл · 1561"],dort:["Дортын тогтоол","Сургаалын 5 бүлэг · 1619"],wsc:["Вестминстерийн бага катехизм","107 асуулт, хариулт · 1647"],wlc:["Вестминстерийн их катехизм","196 асуулт, хариулт · 1648"]},TB=ls.get("elimBook")||"",TBD={};
+window.BOOK_CB=function(k,a){TBD[k]=a};
+function renderLibTr(){const el=$("libTr");if(!el||typeof TBOOKS!=="object")return;
+  el.innerHTML=Object.keys(TBOOKS).map(k=>`<button class="book" data-tbook="${k}"><div class="cover"><b>${esc(TBOOKS[k][0])}</b></div><div class="bi"><strong>${esc(TBOOKS[k][0])}</strong><small>${esc(TBOOKS[k][1])}</small><br><span class="rd">Унших</span></div></button>`).join("")}
+function renderTBook(){const box=$("tbBox"),k=TB;if(!TBOOKS[k]){location.hash="#library";return}
+  const head=`<a class="back" href="#library">‹ Номын сан</a><h2>${esc(TBOOKS[k][0])}</h2>`;
+  const a=TBD[k];
+  if(!a){box.innerHTML=head+`<p class="lead">Ачаалж байна…</p>`;const s=document.createElement("script");s.src="books/"+k+".js";
+    s.onload=()=>{s.remove();if(TB===k&&TBD[k])renderTBook()};s.onerror=()=>{s.remove();box.innerHTML=head+`<div class="empty">Ном нээгдсэнгүй. Дахин оролдоно уу.</div>`};document.head.appendChild(s);return}
+  const toc=[],tag={h1:"h3",h2:"h4"};
+  const body=a.map(([y,x],i)=>{const id=` id="tb${i}"`;
+    if(tag[y]){toc.push([i,x]);return `<${tag[y]}${id}>${esc(x)}</${tag[y]}>`}
+    if(y==="q"&&(k==="wsc"||k==="wlc")){const n=parseInt(x,10);if(n%10===1)toc.push([i,n+"-р асуултаас"])}
+    return `<p${y==="p"?"":` class="${y}"`}${id}>${esc(x)}</p>`}).join("");
+  box.innerHTML=head+`<p class="sub">Ноорог орчуулга. Алдаа харвал пасторт хэлээрэй.</p><details class="tbtoc"><summary>Агуулга</summary>${toc.map(([i,x])=>`<button data-tbgo="${i}">${esc(x)}</button>`).join("")}</details><div class="tbtext">${body}</div>`}
+$("libTr").addEventListener("click",e=>{const b=e.target.closest("[data-tbook]");if(!b)return;TB=b.dataset.tbook;ls.set("elimBook",TB);location.hash="#tbook"});
+$("tbBox").addEventListener("click",e=>{const b=e.target.closest("[data-tbgo]");if(!b)return;b.closest("details").open=false;const t=$("tb"+b.dataset.tbgo);if(t){t.style.scrollMarginTop="90px";t.scrollIntoView()}});
 function renderLibSongs(){const el=$("libSongs");if(!el||typeof SBOOKS!=="object")return;
   el.innerHTML=Object.keys(SBOOKS).map(k=>`<button class="book" data-sbook="${k}"><div class="cover sbcover"><b>♫<br>${esc(T3(...SBOOKS[k]))}</b></div><div class="bi"><strong>${esc(T3(...SBOOKS[k]))}</strong><small>${k==="hymn"?470:450} ${T3("дуу · үг, аккорд","songs · lyrics, chords","곡 · 가사, 코드")}</small><br><span class="rd">${T3("Нээх","Open","열기")}</span></div></button>`).join("")}
 $("libSongs").addEventListener("click",e=>{const b=e.target.closest("[data-sbook]");if(!b)return;SB.tab=b.dataset.sbook;ls.set("elimSongTab",SB.tab);SB.cur=-1;SB.q="";renderSB();location.hash="#songs"});
