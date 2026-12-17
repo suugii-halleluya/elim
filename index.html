@@ -345,6 +345,26 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 .pctl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 6px}.pctl button{min-height:58px;border-radius:16px;border:0;background:var(--tint);color:var(--ink);font-weight:800;font-size:1rem;cursor:pointer}
 .yt{width:100%;min-height:52px;border-radius:14px;border:2px solid var(--line);background:transparent;color:var(--soft);font-weight:700;cursor:pointer;margin-bottom:16px}
 .songs{display:grid;gap:8px}
+.stabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.stabs button{flex:none;min-height:50px;padding:0 16px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:1rem;cursor:pointer}
+.stabs button[aria-pressed=true],.sbh button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.rdbtn{min-height:50px;padding:0 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:1rem;cursor:pointer}
+.sbl{display:grid;gap:6px;margin-top:10px}
+.sbi{display:flex;gap:12px;align-items:center;text-align:left;min-height:58px;padding:8px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:1.05rem;font-weight:700;cursor:pointer}
+.sbi>span{flex:none;min-width:42px;color:var(--coral);font-weight:800}
+.sbi small{display:block;color:var(--soft);font-weight:600;font-size:.85rem}
+.sbh{display:flex;gap:8px;flex-wrap:wrap}
+.sbt{margin:16px 0 2px;font:700 1.4rem/1.3 "Noto Serif",serif}.sbt span{color:var(--coral)}
+.sbt2{color:var(--soft);margin:0}
+.lyr{white-space:pre-wrap;font:1.2rem/1.7 "Noto Sans",sans-serif;margin:16px 0;color:var(--ink);tab-size:4}
+.lyr.chd{white-space:pre;overflow-x:auto;font:1rem/1.45 ui-monospace,Consolas,"Courier New",monospace;padding:12px;background:var(--tint);border-radius:14px}
+.lyr .cl{color:var(--coral);font-weight:800}
+.pres{position:fixed;inset:0;z-index:100;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;user-select:none;cursor:pointer;touch-action:pan-y}
+.pres[hidden]{display:none}
+.pslide{width:94vw;height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;white-space:pre-line;font:700 6vmin/1.45 "Noto Sans",sans-serif;overflow:hidden}
+.pslide.pt{font-family:"Noto Serif",serif}.pslide .pn{color:#f3e2bf;font-size:.6em;margin-bottom:.4em}
+.pinfo{position:absolute;bottom:12px;left:0;right:0;text-align:center;color:#ffffff66;font:600 14px "Noto Sans",sans-serif}
+.px{position:absolute;top:12px;right:12px;width:52px;height:52px;border-radius:50%;border:0;background:#ffffff1a;color:#ffffffaa;font-size:20px;cursor:pointer}
 .song{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px;border-radius:16px;background:var(--card);border:2px solid var(--line);cursor:pointer;text-align:left;color:var(--ink)}
 .song img{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:var(--tint)}
 .song b{font-size:1rem;line-height:1.3}.song i{font-style:normal;color:var(--coral);font-size:1.4rem;padding-right:6px}
@@ -357,8 +377,46 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 .dayh button{width:52px;height:52px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-size:1.3rem;cursor:pointer;color:var(--ink)}
 .chap{display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:0 14px;margin-top:8px;border-radius:16px;border:2px solid var(--line);background:var(--bg);font:700 1.15rem "Noto Sans",sans-serif;color:var(--ink);cursor:pointer;text-align:left}
 .chap .bx{width:30px;height:30px;border-radius:9px;border:3px solid var(--deep);display:grid;place-items:center;flex:none;color:#fff;font-size:1rem}
+.crow{display:flex;gap:8px;align-items:stretch}.crow .chap{flex:1;min-width:0}
+.rdb{flex:none;margin-top:8px;min-width:84px;padding:0 12px;border-radius:16px;border:2px solid var(--coral);background:var(--card);color:var(--coral);font-weight:800;font-size:1rem;cursor:pointer}
 .chap[aria-pressed=true]{background:#e6f4ec;border-color:#1f8a5b}.chap[aria-pressed=true] .bx{background:#1f8a5b;border-color:#1f8a5b}
 :root[data-theme=dark] .chap[aria-pressed=true]{background:#123a2a}
+#v-read .wrap{padding-bottom:280px}
+#rdTop h2{margin:4px 0 10px}
+.rdtools,.rdnav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.rdcur{flex:1;background:var(--deep)!important;border-color:var(--deep)!important;color:#fff!important}
+.rdl2{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--soft);margin-bottom:8px}
+.rdl2 select{min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:1rem;padding:0 8px}
+.rsec{margin:18px 0 8px;font-size:1.1rem}
+.rbooks{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.rbk{min-height:54px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:1rem;cursor:pointer;text-align:left;padding:0 12px}
+#rdBody .rv{white-space:pre-line;font:1.2rem/1.75 "Noto Serif",serif;margin:0 0 8px;padding:4px 8px;border-radius:10px;cursor:pointer}
+.rv sup{font:800 .7em "Noto Sans",sans-serif;color:var(--coral);margin-right:6px}
+.rv.sel{outline:2px dashed var(--coral)}
+.rv2{display:block;font:1rem/1.6 "Noto Sans",sans-serif;color:var(--soft);margin-top:2px}
+.rnote{display:block;font:italic .95rem/1.5 "Noto Sans",sans-serif;color:var(--coral);margin-top:4px}
+.rhd{font:800 1.05rem "Noto Sans",sans-serif;margin:18px 8px 8px;color:var(--ink)}.rhd span,.rhd small{display:block}.rhd small{font-weight:700;color:var(--soft);font-size:.85em}
+.rintro{background:var(--tint);border-radius:16px;padding:14px 16px;margin-bottom:14px;font:italic 1rem/1.6 "Noto Sans",sans-serif;color:var(--soft)}
+.rv .xr{font-size:.85em;line-height:1.3}.rv .fm{display:inline-block;min-width:1.6em;padding:0 .3em;margin-left:2px;border-radius:6px;background:var(--tint);color:var(--coral);font:800 .7em/1.6 "Noto Sans",sans-serif;text-align:center;cursor:pointer;vertical-align:super}
+.rdscrim{position:fixed;inset:0;z-index:34;background:#0006}.rdbar.rdpop{z-index:35;max-height:70vh;overflow-y:auto}
+.rpt{font:1.1rem/1.6 "Noto Serif",serif;margin:10px 0}.rpt b{color:var(--coral);font-family:"Noto Sans",sans-serif}
+.rpr{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);padding:12px 2px;cursor:pointer;font:1.05rem/1.55 "Noto Serif",serif}
+.rpr b{display:block;font:800 .95rem "Noto Sans",sans-serif;color:var(--coral);margin-bottom:2px}
+.rfn,.rxr{display:block;font:.9rem/1.5 "Noto Sans",sans-serif;color:var(--soft);margin-top:2px;white-space:normal}.rfn b{color:var(--coral)}.rhd2{color:var(--soft);font-weight:700}
+.rdgo{min-height:76px;font-size:1.2rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--coral)!important}.rdgo small{font-size:.8rem;font-weight:600;opacity:.9}
+.rdnl{display:block;margin-top:18px;font-weight:800}.rdnl textarea{display:block;width:100%;box-sizing:border-box;margin-top:8px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:1.05rem/1.5 "Noto Sans",sans-serif;padding:12px}
+.rcopy{color:var(--soft);font-size:.85rem;text-align:center;margin-top:16px}
+.rmk{display:block;width:100%;text-align:left;padding:12px 14px;margin-top:8px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:1rem}
+.rmk small{display:block;color:var(--soft);margin-top:4px;font-size:.95rem}
+.hl-y{background:light-dark(#fff3a6,#5c5218)!important}.hl-g{background:light-dark(#c9f0d3,#1d4a2c)!important}.hl-b{background:light-dark(#cfe6ff,#1d3a5c)!important}
+.rdbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:2px solid var(--line);box-shadow:0 -8px 24px #0003;padding:12px 16px calc(14px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto;border-radius:20px 20px 0 0}
+.rbh{display:flex;justify-content:space-between;align-items:center;gap:8px}.rbh b{font-size:1.1rem}
+.rbh button{width:48px;height:48px;border:0;background:var(--tint);border-radius:12px;font-size:1.1rem;color:var(--ink);cursor:pointer}
+.rbr{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
+.rbr button{min-height:48px;min-width:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:800;font-size:1rem;cursor:pointer;padding:0 12px}
+.rbr button[aria-pressed=true]{border:3px solid var(--coral)}
+.rdbar textarea{width:100%;box-sizing:border-box;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:1rem;padding:10px;font-family:inherit}
+.rdbar .allbtn{margin-top:8px}
 .bsec{margin:14px 2px 2px;font-weight:800;color:var(--soft);font-size:.85rem}
 .allbtn{width:100%;min-height:56px;margin-top:12px;border-radius:16px;border:0;background:var(--deep);color:#fff;font-weight:800;font-size:1rem;cursor:pointer}
 .books{display:grid;gap:8px;margin-top:10px}
@@ -381,11 +439,23 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 <main id="v-songs" class="view" hidden><div class="wrap page">
   <a class="back" href="#home">‹ Нүүр</a>
   <h2 style="margin-bottom:16px">Магтан дуу</h2>
+  <div class="stabs" id="sTabs" data-notr></div>
+  <div id="sBook" data-notr hidden></div>
+  <div id="sVid">
   <div class="player" id="player"><div class="ph">Дуу сонгоно уу</div></div>
   <div class="now" data-notr><b id="nowT"></b></div>
   <div class="pctl"><button id="sPrev">‹ Өмнөх</button><button id="sNext">Дараах ›</button></div>
   <button class="yt" id="sYt">YouTube-ээр нээх</button>
   <div class="songs" id="songs"></div>
+  </div>
+</div></main>
+<div class="pres" id="pres" hidden data-notr><div class="pslide" id="pSlide"></div><div class="pinfo" id="pInfo"></div><button class="px" id="pX" aria-label="Хаах">✕</button></div>
+<main id="v-read" class="view" hidden><div class="wrap page">
+  <a class="back" href="#home">‹ Нүүр</a>
+  <div id="rdTop" data-notr></div>
+  <div id="rdBody" data-notr></div>
+  <div class="rdbar" id="rdBar" hidden data-notr></div>
+  <div class="rdscrim" id="rdScrim" hidden></div><div class="rdbar rdpop" id="rdPop" hidden data-notr></div>
 </div></main>
 <main id="v-bible" class="view" hidden><div class="wrap page">
   <a class="back" href="#home">‹ Нүүр</a>
@@ -410,6 +480,7 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 .book .bi{padding:10px 12px 14px}.book .bi strong{display:block;font-size:.95rem;line-height:1.3}.book .bi small{color:var(--soft);font-size:.8rem}
 .book .rd{display:inline-block;margin-top:8px;padding:6px 14px;border-radius:99px;background:var(--coral);color:#fff;font-weight:800;font-size:.8rem}
 .bdesc{grid-column:1/-1}
+.sbcover{background:linear-gradient(160deg,#5a1f14,var(--coral))}#libSongs{margin-bottom:14px}
 @media(min-width:620px){.lib{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 <main id="v-library" class="view" hidden><div class="wrap page">
@@ -417,6 +488,7 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
   <h2 style="margin-bottom:14px">Номын сан</h2>
   <input class="lsearch" id="lq" type="search" placeholder="Ном хайх…">
   <div class="chips" id="lcats"></div>
+  <div class="lib" id="libSongs" data-notr></div>
   <div class="lib" id="lib"></div>
 </div></main>
 <main id="v-study" class="view" hidden><div class="wrap page">
@@ -815,6 +887,9 @@ const DEFAULT={
 };
 const DAYS=["Ням","Даваа","Мягмар","Лхагва","Пүрэв","Баасан","Бямба"];
 const BOOKS=[["Эхлэл","Genesis","창세기",50],["Гэтлэл","Exodus","출애굽기",40],["Левит","Leviticus","레위기",27],["Тооллого","Numbers","민수기",36],["Дэд хууль","Deuteronomy","신명기",34],["Иошуа","Joshua","여호수아",24],["Шүүгчид","Judges","사사기",21],["Рут","Ruth","룻기",4],["1 Самуел","1 Samuel","사무엘상",31],["2 Самуел","2 Samuel","사무엘하",24],["1 Хаад","1 Kings","열왕기상",22],["2 Хаад","2 Kings","열왕기하",25],["1 Шастир","1 Chronicles","역대상",29],["2 Шастир","2 Chronicles","역대하",36],["Езра","Ezra","에스라",10],["Нехемиа","Nehemiah","느헤미야",13],["Естер","Esther","에스더",10],["Иов","Job","욥기",42],["Дуулал","Psalms","시편",150],["Сургаалт үгс","Proverbs","잠언",31],["Номлогчийн","Ecclesiastes","전도서",12],["Соломоны дуу","Song of Songs","아가",8],["Исаиа","Isaiah","이사야",66],["Иеремиа","Jeremiah","예레미야",52],["Гашуудал","Lamentations","예레미야애가",5],["Езекиел","Ezekiel","에스겔",48],["Даниел","Daniel","다니엘",12],["Хосеа","Hosea","호세아",14],["Иоел","Joel","요엘",3],["Амос","Amos","아모스",9],["Обадиа","Obadiah","오바댜",1],["Иона","Jonah","요나",4],["Мика","Micah","미가",7],["Нахум","Nahum","나훔",3],["Хабаккук","Habakkuk","하박국",3],["Зефаниа","Zephaniah","스바냐",3],["Хаггаи","Haggai","학개",2],["Зехариа","Zechariah","스가랴",14],["Малахи","Malachi","말라기",4],["Матай","Matthew","마태복음",28],["Марк","Mark","마가복음",16],["Лук","Luke","누가복음",24],["Иохан","John","요한복음",21],["Үйлс","Acts","사도행전",28],["Ром","Romans","로마서",16],["1 Коринт","1 Corinthians","고린도전서",16],["2 Коринт","2 Corinthians","고린도후서",13],["Галат","Galatians","갈라디아서",6],["Ефес","Ephesians","에베소서",6],["Филиппой","Philippians","빌립보서",4],["Колоссай","Colossians","골로새서",4],["1 Тесалоник","1 Thessalonians","데살로니가전서",5],["2 Тесалоник","2 Thessalonians","데살로니가후서",3],["1 Тимот","1 Timothy","디모데전서",6],["2 Тимот","2 Timothy","디모데후서",4],["Тит","Titus","디도서",3],["Филемон","Philemon","빌레몬서",1],["Еврей","Hebrews","히브리서",13],["Иаков","James","야고보서",5],["1 Петр","1 Peter","베드로전서",5],["2 Петр","2 Peter","베드로후서",3],["1 Иохан","1 John","요한일서",5],["2 Иохан","2 John","요한이서",1],["3 Иохан","3 John","요한삼서",1],["Иуда","Jude","유다서",1],["Илчлэл","Revelation","요한계시록",22]];
+var BSLUG="genesis exodus leviticus numbers deuteronomy joshua judges ruth 1-samuel 2-samuel 1-kings 2-kings 1-chronicles 2-chronicles ezra nehemiah esther job psalm proverbs ecclesiastes song-of-songs isaiah jeremiah lamentations ezekiel daniel hosea joel amos obadiah jonah micah nahum habakkuk zephaniah haggai zechariah malachi matthew mark luke john acts romans 1-corinthians 2-corinthians galatians ephesians philippians colossians 1-thessalonians 2-thessalonians 1-timothy 2-timothy titus philemon hebrews james 1-peter 2-peter 1-john 2-john 3-john jude revelation".split(" ");
+/* Ариун Библи (АБ2019) — mongol.bible дээрх бүлгийн хаяг */
+function bibleUrl(bi,c){return "https://mongol.bible/ab2019/"+BSLUG[bi]+"/"+(c>1?c+"/":"")}
 const CH=[];BOOKS.forEach((b,bi)=>{for(let c=1;c<=b[3];c++)CH.push([bi,c])});
 const NCH=CH.length;
 const PS_BI=18,PR_BI=19;
@@ -850,13 +925,14 @@ const I={
   teams:'<circle cx="11" cy="11" r="4" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="22" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M3 27c0-5 3.6-8 8-8s8 3 8 8M18 20c4 0 9 2 9 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',
   prayer:'<path d="M16 4c-2 4-6 9-6 14v8h12v-8c0-5-4-10-6-14z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M16 9v15" stroke="#e5533d" stroke-width="2.4" stroke-linecap="round"/>',
   songs:'<path d="M12 23V7l14-3v16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><circle cx="8.5" cy="23.5" r="3.5" fill="currentColor"/><circle cx="22.5" cy="20.5" r="3.5" fill="#e5533d"/>',
+  read:'<path d="M7 4h16a2 2 0 0 1 2 2v22H9a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M16 9v12M12 13h8" stroke="#e5533d" stroke-width="2.6" stroke-linecap="round"/>',
   bible:'<path d="M7 4h16a2 2 0 0 1 2 2v22H9a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M11 13l3 3 6-6" fill="none" stroke="#1f8a5b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>',
   videos:'<rect x="3" y="7" width="26" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M13 11.5l8 4.5-8 4.5z" fill="#e5533d"/>',
   library:'<rect x="4" y="5" width="6" height="22" rx="1.5" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="12" y="5" width="6" height="22" rx="1.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M21 7l5-1.5 4 20-5 1.5z" fill="none" stroke="#e5533d" stroke-width="2.4" stroke-linejoin="round"/>',
   admin:'<rect x="7" y="14" width="18" height="14" rx="3" fill="currentColor"/><path d="M11 14v-3a5 5 0 0 1 10 0v3" stroke="currentColor" stroke-width="2.6" fill="none"/>'
 };
 const svg=k=>`<svg viewBox="0 0 32 32" aria-hidden="true">${I[k]}</svg>`;
-const MENU=[["home","Нүүр"],["schedule","Мөргөлийн хуваарь"],["videos","Мөргөлүүд"],["verse","Энэ жилийн үг"],["calendar","Чуулганы календарь"],["study","Библийн хичээл"],["teams","Сайнмэдээний багууд"],["prayer","Залбирлын хүсэлт"],["games","Тоглоом, challenge"],["songs","Магтан дуу"],["bible","Жилийн Библи унших"],["library","Номын сан"],["news","Мэдээ, зарлал"],["give","Өргөл өргөх"],["gallery","Зургийн цомог"],["help","Тусламж, санал"]];
+const MENU=[["home","Нүүр"],["schedule","Мөргөлийн хуваарь"],["videos","Мөргөлүүд"],["verse","Энэ жилийн үг"],["calendar","Чуулганы календарь"],["study","Библийн хичээл"],["teams","Сайнмэдээний багууд"],["prayer","Залбирлын хүсэлт"],["games","Тоглоом, challenge"],["songs","Магтан дуу"],["read","Ариун Библи"],["bible","Жилийн Библи унших"],["library","Номын сан"],["news","Мэдээ, зарлал"],["give","Өргөл өргөх"],["gallery","Зургийн цомог"],["help","Тусламж, санал"]];
 $("nav").innerHTML=MENU.map(([k,t])=>`<a href="#${k}" data-k="${k}">${svg(k)}${t}</a>`).join("")+`<hr><a href="#admin" data-k="admin">${svg("admin")}Админ</a>`;
 
 // цэс
@@ -877,13 +953,14 @@ $("fsMenu").addEventListener("click",e=>{const b=e.target.closest("[data-fs]");i
 document.addEventListener("click",e=>{if(!e.target.closest("#fsMenu"))$("fsMenu").hidden=true});
 
 // хуудас солих
-const VIEWS=["home","schedule","videos","verse","calendar","study","teams","prayer","songs","bible","library","news","give","gallery","games","help","profile","admin"];
+const VIEWS=["home","schedule","videos","verse","calendar","study","teams","prayer","songs","read","bible","library","news","give","gallery","games","help","profile","admin"];
 function route(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v="home";
   VIEWS.forEach(k=>$("v-"+k).hidden=k!==v);
   document.querySelectorAll("#nav a").forEach(a=>{if(a.dataset.k===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   if(v==="admin")showAdmin();
   if(v==="profile")renderProfile();
   if(v==="games")renderGames();
+  if(v==="read")renderReader();
   window.scrollTo(0,0)}
 addEventListener("hashchange",route);
 
@@ -1049,6 +1126,167 @@ $("sYt").addEventListener("click",()=>{const L=songList();const s=L[Math.max(son
   const u=s.yt.id?`https://www.youtube.com/watch?v=${s.yt.id}${s.yt.list?"&list="+s.yt.list:""}`:`https://www.youtube.com/playlist?list=${s.yt.list}`;
   if(window.Native&&Native.openExternal)Native.openExternal(u);else location.href=u});
 
+/* ===== Дууны ном: songs/hymn.js, songs/ywam.js (tools/songs-convert.py) ===== */
+var SB={tab:ls.get("elimSongTab")||"",q:"",cur:-1,chord:ls.get("elimChord")==="1",fav:false},SBD={},SBW={};
+var SBOOKS={hymn:["Магтаалын дуу","Hymns","찬송가"],ywam:["Түүний Ариун","His Holy","예수전도단"]};
+window.SONGS_CB=function(k,a){SBD[k]=a;(SBW[k]||[]).forEach(f=>f[0](a));delete SBW[k]};
+function sbLoad(k){if(SBD[k])return Promise.resolve(SBD[k]);
+  return new Promise((ok,no)=>{if(SBW[k]){SBW[k].push([ok,no]);return}SBW[k]=[[ok,no]];const s=document.createElement("script");s.src="songs/"+k+".js";
+    s.onload=()=>s.remove();s.onerror=()=>{(SBW[k]||[]).forEach(f=>f[1](new Error("nodata")));delete SBW[k];s.remove()};document.head.appendChild(s)})}
+function sbFav(){try{return JSON.parse(ls.get("elimSongFav")||"[]")||[]}catch(e){return []}}
+var CHORD_RE=/^\(?[A-G](#|b|♭|♯)?(m|maj|min|M|sus|dim|aug|add)*\d*(sus\d*|add\d*|maj\d*|\+|-)*(\/[A-G](#|b|♭|♯)?)?\)?$/;
+function isChordLine(l){const t=l.trim().split(/\s+/).filter(Boolean);if(!t.length)return false;let n=0;
+  for(const x of t){if(CHORD_RE.test(x))n++;else if(!/^(x\d+|\|+|\(|\)|-+|N\.?C\.?|\d+\.?)$/i.test(x))return false}return n>0}
+function sbLyr(s){if(SB.chord&&s.c)return `<pre class="lyr chd">${s.c.split("\n").map(l=>isChordLine(l)?`<b class="cl">${esc(l)}</b>`:esc(l)).join("\n")}</pre>`;
+  return `<pre class="lyr">${esc(s.l)}</pre>`}
+function sbList(){const t=SB.tab,a=SBD[t],el=$("sbL");if(!a||!el)return;const q=SB.q.trim().toLowerCase(),fav=sbFav();
+  const L=a.map((s,i)=>[s,i]).filter(([s])=>(!SB.fav||fav.includes(t+":"+s.n))&&(!q||String(s.n)===q||(s.t+" "+(s.t2||"")+" "+s.l).toLowerCase().includes(q)));
+  el.innerHTML=L.length?L.map(([s,i])=>`<button class="sbi" data-si="${i}"><span>${s.n}</span><div>${esc(s.t)}${s.t2?`<small>${esc(s.t2)}</small>`:""}</div></button>`).join(""):`<div class="empty">${SB.fav?T3("Хадгалсан дуу алга. Дууны дээд талын ☆ дээр дарж хадгална.","No saved songs yet. Tap ☆ on a song to save it.","저장한 찬양이 없습니다. 찬양 위의 ☆를 누르세요."):T3("Олдсонгүй","Nothing found","찾을 수 없습니다")}</div>`}
+function renderSB(){if(typeof SB!=="object"||!SB)return;
+  if(!SB.tab)SB.tab=(typeof songList==="function"&&songList().length)?"vid":"hymn";const t=SB.tab;
+  $("sTabs").innerHTML=`<button data-stab="vid" aria-pressed="${t==="vid"}">▶ ${T3("Бичлэг","Videos","영상")}</button>`+Object.keys(SBOOKS).map(k=>`<button data-stab="${k}" aria-pressed="${t===k}">♫ ${esc(T3(...SBOOKS[k]))}</button>`).join("");
+  $("sVid").hidden=t!=="vid";const box=$("sBook");box.hidden=t==="vid";if(t==="vid")return;
+  if(!SBD[t])box.innerHTML=`<p class="lead">${T3("Ачаалж байна…","Loading…","불러오는 중…")}</p>`;
+  sbLoad(t).then(a=>{if(SB.tab!==t)return;
+    if(SB.cur>=0&&a[SB.cur]){const s=a[SB.cur],fv=sbFav().includes(t+":"+s.n);
+      box.innerHTML=`<div class="sbh"><button class="rdbtn" data-sb="list">‹ ${T3("Жагсаалт","List","목록")}</button>${s.c?`<button class="rdbtn" data-sb="chord" aria-pressed="${SB.chord}">${T3("Аккорд","Chords","코드")}</button>`:""}<button class="rdbtn" data-sb="pres">▶ ${T3("Үзүүлэх","Present","프레젠테이션")}</button><button class="rdbtn" data-sb="fav" aria-pressed="${fv}" aria-label="${T3("Хадгалах","Save","저장")}">${fv?"★":"☆"}</button></div>
+        <h3 class="sbt"><span>${s.n}</span> ${esc(s.t)}</h3>${s.t2?`<p class="sbt2">${esc(s.t2)}</p>`:""}${sbLyr(s)}
+        <div class="pctl"><button data-sb="prev"${SB.cur<=0?" disabled":""}>‹ ${T3("Өмнөх","Previous","이전")}</button><button data-sb="next"${SB.cur>=a.length-1?" disabled":""}>${T3("Дараах","Next","다음")} ›</button></div>`;return}
+    box.innerHTML=`<input class="lsearch" id="sbQ" type="search" placeholder="${T3("Нэр, дугаар, үгээр хайх…","Search title, number or words…","제목, 번호, 가사로 검색…")}" value="${esc(SB.q)}">
+      <div class="chips"><button data-sb="all" aria-pressed="${!SB.fav}">${T3("Бүгд","All","전체")} (${a.length})</button><button data-sb="favs" aria-pressed="${SB.fav}">★ ${T3("Хадгалсан","Saved","저장됨")}</button></div><div class="sbl" id="sbL"></div>`;
+    sbList()}).catch(()=>{if(SB.tab===t)box.innerHTML=`<div class="empty">${T3("Дууны үг зөвхөн утасны аппад байна.","Song lyrics are available in the phone app.","찬양 가사는 휴대폰 앱에서 볼 수 있습니다.")}</div>`})}
+$("sTabs").addEventListener("click",e=>{const b=e.target.closest("[data-stab]");if(!b)return;SB.tab=b.dataset.stab;ls.set("elimSongTab",SB.tab);SB.cur=-1;SB.q="";renderSB()});
+$("sBook").addEventListener("input",e=>{if(e.target.id==="sbQ"){SB.q=e.target.value;sbList()}});
+$("sBook").addEventListener("click",e=>{const i=e.target.closest("[data-si]");const top=()=>$("sTabs").scrollIntoView({block:"start"});
+  if(i){SB.cur=+i.dataset.si;renderSB();top();return}
+  const b=e.target.closest("[data-sb]");if(!b)return;const a=b.dataset.sb,L=SBD[SB.tab]||[];
+  if(a==="list"){SB.cur=-1;renderSB()}
+  else if(a==="chord"){SB.chord=!SB.chord;ls.set("elimChord",SB.chord?"1":"0");renderSB()}
+  else if(a==="fav"){const s=L[SB.cur];if(!s)return;const k=SB.tab+":"+s.n,f=sbFav(),j=f.indexOf(k);if(j>=0)f.splice(j,1);else f.push(k);ls.set("elimSongFav",JSON.stringify(f));renderSB()}
+  else if(a==="prev"||a==="next"){SB.cur=Math.max(0,Math.min(L.length-1,SB.cur+(a==="next"?1:-1)));renderSB();top()}
+  else if(a==="all"||a==="favs"){SB.fav=a==="favs";renderSB()}
+  else if(a==="pres"){const s2=L[SB.cur];if(s2)presOpen(s2)}});
+/* ===== Үзүүлэх: дууг хар дэлгэц дээр бадаг бадгаар (PPT шиг) ===== */
+var PR={sl:[],i:0,wl:null};
+function presOpen(s){const st=(s.l||"").split(/\n[ \t]*\n+/).map(x=>x.split("\n").map(l=>l.trim()).filter(Boolean)).filter(x=>x.length).flatMap(x=>{if(x.length<=6)return [x.join("\n")];const o=[];for(let k=0;k<x.length;k+=4)o.push(x.slice(k,k+4).join("\n"));return o});
+  PR.sl=[{t:1,n:s.n,h:s.t,h2:s.t2||""}].concat(st.map(x=>({x})));PR.i=0;$("pres").hidden=false;document.body.style.overflow="hidden";
+  if(!(window.Native)&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});
+  try{navigator.wakeLock&&navigator.wakeLock.request("screen").then(w=>PR.wl=w).catch(()=>{})}catch(e){}
+  presShow()}
+function presClose(){$("pres").hidden=true;document.body.style.overflow="";if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});if(PR.wl){PR.wl.release().catch(()=>{});PR.wl=null}}
+function presShow(){const el=$("pSlide"),o=PR.sl[PR.i];if(!o)return;
+  el.className="pslide"+(o.t?" pt":"");el.innerHTML=o.t?`<div class="pn">${o.n}</div><div>${esc(o.h)}</div>${o.h2?`<div style="font-size:.55em;opacity:.7;margin-top:.5em">${esc(o.h2)}</div>`:""}`:esc(o.x);
+  let f=Math.min(innerWidth,innerHeight)*(o.t?.09:.075);el.style.fontSize=f+"px";
+  for(let k=0;k<40&&(el.scrollHeight>el.clientHeight+2||el.scrollWidth>el.clientWidth+2)&&f>12;k++){f*=.92;el.style.fontSize=f+"px"}
+  $("pInfo").textContent=`${PR.i+1} / ${PR.sl.length}`}
+function presGo(d){const n=PR.i+d;if(n<0||n>=PR.sl.length)return;PR.i=n;presShow()}
+$("pX").addEventListener("click",e=>{e.stopPropagation();presClose()});
+$("pres").addEventListener("click",e=>{presGo(e.clientX<innerWidth/3?-1:1)});
+document.addEventListener("keydown",e=>{if($("pres").hidden)return;
+  if(["ArrowRight","ArrowDown","PageDown"," ","Enter"].includes(e.key)){e.preventDefault();presGo(1)}
+  else if(["ArrowLeft","ArrowUp","PageUp","Backspace"].includes(e.key)){e.preventDefault();presGo(-1)}
+  else if(e.key==="Escape")presClose()});
+document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&!$("pres").hidden)presShow()});
+addEventListener("resize",()=>{if(!$("pres").hidden)presShow()});
+renderSB();renderLibSongs();
+
+/* ===== Ариун Библи уншигч: bible/<хэл>/<ном>.js (tools/bible-convert.py). Текст байхгүй бол mongol.bible руу ===== */
+var RD={bi:0,c:1,mode:"books",sel:null,jump:0},BIB={},BIBW={},BIBNO=false;
+window.BIBLE_CB=function(l,b,d){const k=l+(b-1);BIB[k]=d;(BIBW[k]||[]).forEach(f=>f[0](d));delete BIBW[k]};
+function bibLoad(l,bi){const k=l+bi;if(BIB[k])return Promise.resolve(BIB[k]);
+  return new Promise((ok,no)=>{if(BIBW[k]){BIBW[k].push([ok,no]);return}BIBW[k]=[[ok,no]];const s=document.createElement("script");s.src=`bible/${l}/${bi+1}.js`;
+    s.onload=()=>s.remove();s.onerror=()=>{BIBNO=true;(BIBW[k]||[]).forEach(f=>f[1](new Error("nodata")));delete BIBW[k];s.remove()};document.head.appendChild(s)})}
+function rdL2(){return ls.get("elimL2")||""}
+function rdMarks(){try{return JSON.parse(ls.get("elimMarks")||"{}")||{}}catch(e){return {}}}
+function rdMark(key,fn){const o=rdMarks(),x=o[key]||{};fn(x);if(!x.h&&!x.b&&!x.n)delete o[key];else{x.t=Date.now();o[key]=x}ls.set("elimMarks",JSON.stringify(o))}
+function chIdx(bi,c){let i=0;for(let k=0;k<bi;k++)i+=BOOKS[k][3];return i+c-1}
+/* fromPlan: текст байхгүй бол шууд mongol.bible нээнэ */
+function openReader(bi,c,fromPlan){const go=()=>{RD.bi=bi;RD.c=c||1;RD.mode=c?"text":"chaps";RD.sel=null;if(location.hash!=="#read")location.hash="#read";else{renderReader();scrollTo(0,0)}};
+  go()}
+function rdBarShow(){const b=$("rdBar");if(!b)return;if(RD.mode!=="text"||!RD.sel){b.hidden=true;return}const o=rdMarks()[`${RD.bi}:${RD.c}:${RD.sel}`]||{};
+  b.innerHTML=`<div class="rbh"><b>${esc(bname(RD.bi))} ${RD.c}:${RD.sel}</b><button data-ra="x" aria-label="${T3("Хаах","Close","닫기")}">✕</button></div>
+  <div class="rbr">${["y","g","b"].map(k=>`<button class="hl-${k}" data-ra="h:${k}" aria-pressed="${o.h===k}" aria-label="${T3("Тодруулах","Highlight","형광펜")}"></button>`).join("")}<button data-ra="h:">${T3("Арилгах","Clear","지우기")}</button><button data-ra="b" aria-pressed="${!!o.b}">🔖</button><button data-ra="c">${T3("Хуулах","Copy","복사")}</button></div>
+  <textarea id="rdNote" rows="2" placeholder="${T3("Тэмдэглэл бичих…","Write a note…","메모 쓰기…")}">${esc(o.n||"")}</textarea><button class="allbtn" data-ra="n">${T3("Тэмдэглэл хадгалах","Save note","메모 저장")}</button>`;b.hidden=false}
+function renderReader(){if(typeof RD!=="object"||!RD||!$("rdTop"))return;const top=$("rdTop"),body=$("rdBody");if(RD.mode!=="text")$("rdBar").hidden=true;
+  const L2=rdL2(),l2sel=`<label class="rdl2">${T3("Хоёр дахь хэл","Second language","제2 언어")} <select id="rdL2"><option value="">—</option><option value="en"${L2==="en"?" selected":""}>English</option><option value="ko"${L2==="ko"?" selected":""}>한국어</option></select></label>`;
+  const bk=`<button class="rdbtn" data-rm="books">‹ ${T3("Номууд","Books","목록")}</button>`;
+  if(RD.mode==="books"){
+    top.innerHTML=`<h2>${T3("Ариун Библи","Holy Bible","성경")}</h2><div class="rdtools"><button class="rdbtn" data-rm="marks">✎ ${T3("Миний тэмдэглэлүүд","My notes","내 메모")}</button></div>`;
+    const g=(a,b)=>BOOKS.slice(a,b).map((x,j)=>`<button class="rbk" data-rb="${a+j}">${esc(bname(a+j))}</button>`).join("");
+    body.innerHTML=`<h3 class="rsec">${T3("Хуучин гэрээ","Old Testament","구약")}</h3><div class="rbooks">${g(0,39)}</div><h3 class="rsec">${T3("Шинэ гэрээ","New Testament","신약")}</h3><div class="rbooks">${g(39,66)}</div>`;return}
+  if(RD.mode==="chaps"){const r=readGet(),st=chIdx(RD.bi,1);
+    top.innerHTML=`<div class="rdnav">${bk}</div><h2>${esc(bname(RD.bi))}</h2>`;
+    body.innerHTML=`<div class="cgr">${Array.from({length:BOOKS[RD.bi][3]},(_,k)=>`<button data-rc="${k+1}" aria-pressed="${r[st+k]==="1"}">${k+1}</button>`).join("")}</div>`;return}
+  if(RD.mode==="marks"){const mk=rdMarks(),ks=Object.keys(mk).sort((a,b)=>{const x=a.split(":").map(Number),y=b.split(":").map(Number);return x[0]-y[0]||x[1]-y[1]||x[2]-y[2]});
+    top.innerHTML=`<div class="rdnav">${bk}</div><h2>${T3("Миний тэмдэглэлүүд","My notes","내 메모")}</h2>`;
+    body.innerHTML=ks.length?ks.map(k=>{const [bi,c,v]=k.split(":").map(Number),o=mk[k];return `<button class="rmk${o.h?" hl-"+o.h:""}" data-rmk="${k}"><b>${esc(bname(bi))} ${c}${v?":"+v:""}</b>${o.b?" 🔖":""}${o.n?`<small>✎ ${esc(o.n)}</small>`:""}</button>`}).join(""):`<p class="lead">${T3("Одоогоор тэмдэглэл алга. Бүлэг нээгээд «Миний тэмдэглэл» хэсэгт бичнэ.","No notes yet. Open a chapter and write under “My notes”.","아직 메모가 없습니다. 장을 열고 «내 메모»에 쓰세요.")}</p>`;return}
+  const bi=RD.bi,c=RD.c,nch=BOOKS[bi][3];
+  top.innerHTML=`<div class="rdnav">${bk}<button class="rdbtn rdcur" data-rm="chaps">${esc(bname(bi))} ${c} ▾</button></div>${BIBNO?"":l2sel}`;
+  if(!BIB["mn"+bi]&&!BIBNO)body.innerHTML=`<p class="lead">${T3("Ачаалж байна…","Loading…","불러오는 중…")}</p>`;
+  Promise.all([bibLoad("mn",bi),L2?bibLoad(L2,bi).catch(()=>null):null]).then(([m,s2])=>{if(RD.bi!==bi||RD.c!==c||RD.mode!=="text")return;
+    const vs=m.c[c-1]||[],sv=(s2&&s2.c[c-1])||[],mk=rdMarks(),h1=m.h||{},h2=(s2&&s2.h)||{},fn=m.f||{},xr=m.x||{};let h="";
+    if(c===1&&m.i)h+=`<div class="rintro">${esc(m.i)}</div>`;
+    vs.forEach((t,i)=>{const v=i+1,o=mk[`${bi}:${c}:${v}`]||{},hk=c+":"+v;
+      if(h1[hk]){const ln=h1[hk].split("\n");h+=`<h4 class="rhd">${ln.map(x=>/[.:]$|^\(/.test(x.trim())?`<small>${esc(x)}</small>`:`<span>${esc(x)}</span>`).join("")}</h4>`}else if(h2[hk])h+=`<h4 class="rhd rhd2">${esc(h2[hk])}</h4>`;
+      h+=`<p class="rv${o.h?" hl-"+o.h:""}${RD.sel===v?" sel":""}" data-rv="${v}"><sup>${v}</sup>${rdTxt(t,xr[hk]?hk:"")}${(fn[hk]||[]).map((f,j)=>`<sup class="fm" data-fn="${hk}|${j}">${esc(f[0])}</sup>`).join("")}${o.b?" 🔖":""}${sv[i]?`<span class="rv2">${esc(sv[i])}</span>`:""}${o.n?`<span class="rnote">✎ ${esc(o.n)}</span>`:""}</p>`});
+    const ci=chIdx(bi,c),done=readGet()[ci]==="1";
+    const cnt=(mk[`${bi}:${c}:0`]||{}).n||"";
+    h+=`<button class="chap" data-rdone="${ci}" aria-pressed="${done}" style="margin-top:18px">${box(done)}${T3("Энэ бүлгийг уншсан","I read this chapter","이 장을 읽었어요")}</button>
+      <label class="rdnl">${T3("Миний тэмдэглэл","My notes","내 메모")}<textarea id="rdChNote" rows="4" placeholder="${T3("Энэ бүлгээс юу ойлгосон, юуны төлөө залбирах вэ…","What did you learn? What will you pray for…","무엇을 깨달았나요? 무엇을 위해 기도할까요…")}">${esc(cnt)}</textarea></label>
+      <button class="allbtn" data-rcn="1">${T3("Тэмдэглэл хадгалах","Save note","메모 저장")}</button>
+      <div class="pctl"><button data-rgo="-1"${bi===0&&c===1?" disabled":""}>‹ ${T3("Өмнөх бүлэг","Previous","이전 장")}</button><button data-rgo="1"${bi===65&&c===nch?" disabled":""}>${T3("Дараах бүлэг","Next","다음 장")} ›</button></div>
+      <p class="rcopy">${m.cp?esc(m.cp)+" · ":""}<a href="#" data-rext="1">mongol.bible</a></p>`;
+    body.innerHTML=h;rdBarShow();
+    if(RD.jump&&RD.sel){const pv=body.querySelector(`[data-rv="${RD.sel}"]`);if(pv)pv.scrollIntoView({block:"center"});RD.jump=0}
+  }).catch(()=>{if(RD.mode!=="text"||RD.bi!==bi||RD.c!==c)return;const l2=top.querySelector(".rdl2");if(l2)l2.remove();
+    const ci=chIdx(bi,c),done=readGet()[ci]==="1",nt=(rdMarks()[`${bi}:${c}:0`]||{}).n||"";
+    body.innerHTML=`<button class="allbtn rdgo" data-rext="1">📖 ${T3("Унших","Read","읽기")} — ${esc(bname(bi))} ${c}<small>mongol.bible · Ариун Библи (АБ2019)</small></button>
+      <button class="chap" data-rdone="${ci}" aria-pressed="${done}" style="margin-top:14px">${box(done)}${T3("Энэ бүлгийг уншсан","I read this chapter","이 장을 읽었어요")}</button>
+      <label class="rdnl">${T3("Миний тэмдэглэл","My notes","내 메모")}<textarea id="rdChNote" rows="5" placeholder="${T3("Энэ бүлгээс юу ойлгосон, юуны төлөө залбирах вэ…","What did you learn? What will you pray for…","무엇을 깨달았나요? 무엇을 위해 기도할까요…")}">${esc(nt)}</textarea></label>
+      <button class="allbtn" data-rcn="1">${T3("Тэмдэглэл хадгалах","Save note","메모 저장")}</button>
+      <div class="pctl" style="margin-top:16px"><button data-rgo="-1"${bi===0&&c===1?" disabled":""}>‹ ${T3("Өмнөх бүлэг","Previous","이전 장")}</button><button data-rgo="1"${bi===65&&c===nch?" disabled":""}>${T3("Дараах бүлэг","Next","다음 장")} ›</button></div>`})}
+var BABR="Эх Гэт Лев Тоо Дх Иош Шүү Рут 1См 2См 1Ха 2Ха 1Шс 2Шс Езр Нех Ест Иов Дуу Сур Ном Сд Иса Иер Гаш Езк Дан Хос Иое Амо Оба Ион Мик Нах Хаб Зеф Хаг Зех Мал Мт Мк Лк Иох Үйл Ром 1Ко 2Ко Гал Еф Флп Кол 1Тс 2Тс 1Тм 2Тм Тит Флм Евр Иак 1Пт 2Пт 1Ио 2Ио 3Ио Иуд Илч".split(" ");
+/* "2Ха 24:14–15; 2Шс 36:10; Иер 27:20" -> [{bi,c,v,v2}] */
+function parseRefs(t,bi0){const out=[];let bi=bi0,c=0;
+  String(t).split(/[;,]/).forEach(part=>{const m=part.trim().match(/^([1-3]?\s?[А-ЯӨҮЁ][а-яөүё]+)?\.?\s*(?:(\d+):)?(\d+)(?:[–-](?:(\d+):)?(\d+))?/);if(!m)return;
+    if(m[1]){const k=BABR.indexOf(m[1].replace(/\s/g,""));if(k<0)return;bi=k}
+    if(m[2])c=+m[2];if(!c)return;const v=+m[3];let v2=m[5]?+m[5]:v;if(m[4]&&+m[4]!==c)v2=v+9;
+    out.push({bi,c,v,v2:Math.min(v2,v+9)})});return out}
+/* текст доторх «*» = эшлэлийн од: эшлэлтэй бол дардаг од, үгүй бол арилгана; од байхгүй бол төгсгөлд нэмнэ */
+function rdTxt(t,hk){const star=`<sup class="fm xr" data-xr="${hk}">*</sup>`;const e=esc(t);
+  if(!hk)return e.replace(/\*/g,"");return e.includes("*")?e.replace(/\*/g,star):e+star}
+function rdPopClose(){$("rdPop").hidden=true;$("rdScrim").hidden=true}
+function rdPopOpen(html){$("rdPop").innerHTML=html;$("rdPop").hidden=false;$("rdScrim").hidden=false;$("rdPop").scrollTop=0}
+function rdFn(key){const [hk,j]=key.split("|"),m=BIB["mn"+RD.bi],f=m&&m.f&&m.f[hk]&&m.f[hk][+j];if(!f)return;
+  rdPopOpen(`<div class="rbh"><b>${esc(bname(RD.bi))} ${hk} · ${T3("Зүүлт","Footnote","각주")} ${esc(f[0])}</b><button data-rpx="1" aria-label="${T3("Хаах","Close","닫기")}">✕</button></div><p class="rpt"><b>${esc(f[0])}</b> ${esc(f[1])}</p>`)}
+function rdXr(hk){const m=BIB["mn"+RD.bi],t=m&&m.x&&m.x[hk];if(!t)return;const R=parseRefs(t,RD.bi);
+  const lab=r=>`${bname(r.bi)} ${r.c}:${r.v}${r.v2>r.v?"–"+r.v2:""}`;
+  rdPopOpen(`<div class="rbh"><b>${esc(bname(RD.bi))} ${hk} · ${T3("Эшлэл","Cross-references","관주")}</b><button data-rpx="1" aria-label="${T3("Хаах","Close","닫기")}">✕</button></div>`+
+    (R.length?R.map((r,i)=>`<button class="rpr" data-rpg="${r.bi}:${r.c}:${r.v}"><b>${esc(lab(r))}</b><span id="rpx${i}">…</span></button>`).join(""):`<p class="rpt">${esc(t)}</p>`));
+  R.forEach((r,i)=>bibLoad("mn",r.bi).then(d=>{const el=$("rpx"+i);if(!el)return;const vs=(d.c[r.c-1]||[]).slice(r.v-1,r.v2);
+    el.textContent=vs.length?vs.map((x,k)=>(vs.length>1?(r.v+k)+" ":"")+x.replace(/\n/g," ").replace(/\*/g,"")).join(" "):"—"}).catch(()=>{const el=$("rpx"+i);if(el)el.textContent=""}))}
+$("rdScrim").addEventListener("click",rdPopClose);
+$("rdPop").addEventListener("click",e=>{if(e.target.closest("[data-rpx]")){rdPopClose();return}
+  const g=e.target.closest("[data-rpg]");if(g){const [bi,c,v]=g.dataset.rpg.split(":").map(Number);rdPopClose();RD.bi=bi;RD.c=c;RD.sel=v;RD.jump=1;RD.mode="text";renderReader()}});
+$("v-read").addEventListener("click",e=>{const fz=e.target.closest("#rdBody [data-fn],#rdBody [data-xr]");if(fz){e.stopPropagation();if(fz.dataset.fn)rdFn(fz.dataset.fn);else rdXr(fz.dataset.xr);return}
+  const t=e.target.closest("[data-rm],[data-rb],[data-rc],[data-rv],[data-rgo],[data-rdone],[data-rext],[data-ra],[data-rmk],[data-rcn]");if(!t)return;const d=t.dataset,up=()=>{renderReader();scrollTo(0,0)};
+  if(d.rm){RD.mode=d.rm;RD.sel=null;rdPopClose();up()}
+  else if(d.rb){RD.bi=+d.rb;RD.mode="chaps";up()}
+  else if(d.rc){RD.c=+d.rc;RD.mode="text";RD.sel=null;up()}
+  else if(d.rv){const v=+d.rv;RD.sel=RD.sel===v?null:v;document.querySelectorAll("#rdBody .rv.sel").forEach(x=>x.classList.remove("sel"));if(RD.sel)t.classList.add("sel");rdBarShow()}
+  else if(d.rgo){let bi=RD.bi,c=RD.c+ +d.rgo;if(c<1){bi--;if(bi<0)return;c=BOOKS[bi][3]}else if(c>BOOKS[bi][3]){bi++;if(bi>65)return;c=1}RD.bi=bi;RD.c=c;RD.sel=null;up()}
+  else if(d.rdone){const r=readGet(),i=+d.rdone;r[i]=r[i]==="1"?"0":"1";readSet(r);renderBible();renderReader();const tl=$("tiles")&&$("tiles").querySelector('a[href="#bible"] small');if(tl)tl.textContent=bibleSummary()}
+  else if(d.rext){e.preventDefault();openOut(bibleUrl(RD.bi,RD.c))}
+  else if(d.rcn){const v=($("rdChNote").value||"").trim();rdMark(`${RD.bi}:${RD.c}:0`,x=>{x.n=v});t.textContent="✓ "+T3("Хадгаллаа","Saved","저장됨");setTimeout(()=>{if(t.isConnected)t.textContent=T3("Тэмдэглэл хадгалах","Save note","메모 저장")},1800)}
+  else if(d.rmk){const [bi,c,v]=d.rmk.split(":").map(Number);RD.bi=bi;RD.c=c;RD.sel=v||null;RD.jump=v?1:0;RD.mode="text";renderReader()}
+  else if(d.ra){const a=d.ra,key=`${RD.bi}:${RD.c}:${RD.sel}`;
+    if(a==="x"){RD.sel=null;document.querySelectorAll("#rdBody .rv.sel").forEach(x=>x.classList.remove("sel"));rdBarShow();return}
+    if(a==="c"){const m=BIB["mn"+RD.bi],tx=m&&m.c[RD.c-1]&&m.c[RD.c-1][RD.sel-1];if(tx)copyText(`${tx.replace(/\*/g,"")} (${bname(RD.bi)} ${RD.c}:${RD.sel})`,T3("Ишлэл","Verse","구절"));return}
+    rdMark(key,x=>{if(a.startsWith("h:"))x.h=a.slice(2);else if(a==="b")x.b=x.b?0:1;else if(a==="n")x.n=($("rdNote").value||"").trim()});
+    if(a==="n")toast(T3("Хадгаллаа","Saved","저장됨"));renderReader()}});
+$("v-read").addEventListener("change",e=>{if(e.target.id==="rdL2"){ls.set("elimL2",e.target.value);renderReader()}});
+if(location.hash==="#read")renderReader();
+
 /* ===== Жилийн Библи унших ===== */
 
 function bname(bi){return BOOKS[bi][{mn:0,en:1,ko:2}[typeof LANG==="string"?LANG:"mn"]]}
@@ -1071,6 +1309,7 @@ function fmtDate(d){const m=d.getMonth()+1,dd=d.getDate(),L=typeof LANG==="strin
   return L==="en"?`${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m-1]} ${dd}`:L==="ko"?`${m}월 ${dd}일`:`${m}-р сарын ${dd}`}
 function T3(mn,en,ko){const L=typeof LANG==="string"?LANG:"mn";return L==="en"?en:L==="ko"?ko:mn}
 function box(on){return `<span class="bx">${on?"✓":""}</span>`}
+function rdb(bi,c){return `<button class="rdb" data-rd="${bi}:${parseInt(c,10)||1}">📖 ${T3("Унших","Read","읽기")}</button>`}
 function renderBible(){if(bDay===null)bDay=todayIdx();const r=readGet(),dl=dailyGet();
   const done=PLAN.filter(i=>r[i]==="1").length,pct=Math.round(done*100/NPL);
   const ti=todayIdx(),b0=dayRange(ti)[1];let behind=0;for(let k=0;k<b0;k++)if(r[PLAN[k]]!=="1")behind++;
@@ -1079,15 +1318,17 @@ function renderBible(){if(bDay===null)bDay=todayIdx();const r=readGet(),dl=daily
   const wd=T3(DAYS[dt.getDay()],["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][dt.getDay()],["일요일","월요일","화요일","수요일","목요일","금요일","토요일"][dt.getDay()]);
   $("bDayT").innerHTML=`<b>${T3(`${bDay+1}-р өдөр`,`Day ${bDay+1}`,`${bDay+1}일째`)}</b><small>${esc(fmtDate(dt))} · ${esc(wd)}${bDay===ti?" · "+T3("Өнөөдөр","Today","오늘"):""}</small>`;
   let html=`<div class="bsec">${T3("Жилийн төлөвлөгөө","Year plan","1년 계획")}</div>`;
-  for(let k=a;k<b;k++){const i=PLAN[k],[bi,c]=CH[i];html+=`<button class="chap" data-ch="${i}" aria-pressed="${r[i]==="1"}">${box(r[i]==="1")}${esc(bname(bi))} ${c}</button>`}
+  for(let k=a;k<b;k++){const i=PLAN[k],[bi,c]=CH[i];html+=`<div class="crow"><button class="chap" data-ch="${i}" aria-pressed="${r[i]==="1"}">${box(r[i]==="1")}${esc(bname(bi))} ${c}</button>${rdb(bi,c)}</div>`}
   const pv=provFor(dt),pk="pv:"+dk;
-  html+=`<div class="bsec">${T3("Өдөр бүрийн Сургаалт үгс","Daily Proverbs","매일 잠언")}</div><button class="chap" data-dl="${pk}" aria-pressed="${!!dl[pk]}">${box(dl[pk])}${esc(bname(PR_BI))} ${rng(pv)}</button>`;
-  const ps=psalmLabel(dt);if(ps){const sk="ps:"+dk;html+=`<div class="bsec">${T3("Үүрийн залбирал — Дуулал","Morning prayer — Psalms","새벽 기도 — 시편")}</div><button class="chap" data-dl="${sk}" aria-pressed="${!!dl[sk]}">${box(dl[sk])}${esc(bname(PS_BI))} ${esc(ps)}</button>`}
+  html+=`<div class="bsec">${T3("Өдөр бүрийн Сургаалт үгс","Daily Proverbs","매일 잠언")}</div><div class="crow"><button class="chap" data-dl="${pk}" aria-pressed="${!!dl[pk]}">${box(dl[pk])}${esc(bname(PR_BI))} ${rng(pv)}</button>${rdb(PR_BI,pv[0])}</div>`;
+  const ps=psalmLabel(dt);if(ps){const sk="ps:"+dk;html+=`<div class="bsec">${T3("Үүрийн залбирал — Дуулал","Morning prayer — Psalms","새벽 기도 — 시편")}</div><div class="crow"><button class="chap" data-dl="${sk}" aria-pressed="${!!dl[sk]}">${box(dl[sk])}${esc(bname(PS_BI))} ${esc(ps)}</button>${rdb(PS_BI,ps)}</div>`}
   $("bDay").innerHTML=html;$("bDay").dataset.date=dk;$("bToday").hidden=bDay===ti;
   let bk="",gi=0;BOOKS.forEach((bb,bi)=>{const st=gi;gi+=bb[3];if(bi===PS_BI||bi===PR_BI)return;let cnt=0;for(let i=st;i<gi;i++)if(r[i]==="1")cnt++;
     bk+=`<details data-bk="${bi}" ${openBooks.has(bi)?"open":""}><summary><span>${esc(bname(bi))}</span><small class="${cnt===bb[3]?"done":""}">${cnt}/${bb[3]}${cnt===bb[3]?" ✓":""}</small></summary><div class="cgr">${Array.from({length:bb[3]},(_,k)=>`<button data-ch="${st+k}" aria-pressed="${r[st+k]==="1"}">${k+1}</button>`).join("")}</div></details>`});
   $("bBooks").innerHTML=bk}
-document.addEventListener("click",e=>{const d=e.target.closest("#v-bible [data-dl]");
+document.addEventListener("click",e=>{const rd=e.target.closest("#v-bible [data-rd]");
+  if(rd){const [bi,c]=rd.dataset.rd.split(":").map(Number);openReader(bi,c,true);return}
+  const d=e.target.closest("#v-bible [data-dl]");
   if(d){const o=dailyGet(),k=d.dataset.dl;if(o[k])delete o[k];else o[k]=1;dailySet(o);renderBible();return}
   const b=e.target.closest("#v-bible [data-ch]");if(!b)return;const r=readGet(),i=+b.dataset.ch;r[i]=r[i]==="1"?"0":"1";readSet(r);renderBible();
   const t=$("tiles").querySelector('a[href="#bible"] small');if(t)t.textContent=bibleSummary()});
@@ -1108,6 +1349,9 @@ function renderLib(){const q=($("lq").value||"").trim().toLowerCase();
   const list=cfg.books.map((b,i)=>({...b,i})).filter(b=>(!libCat||b.cat===libCat)&&(!q||[b.title,b.author,b.desc,b.cat].join(" ").toLowerCase().includes(q)));
   $("lib").innerHTML=list.length?list.map(b=>{const id=driveId(b.file);
     return `<button class="book" data-book="${b.i}"><div class="cover"><b>${esc(b.title)}</b>${id?`<img src="https://drive.google.com/thumbnail?id=${esc(id)}&sz=w400" alt="" loading="lazy" onerror="this.remove()">`:""}</div><div class="bi"><strong>${esc(b.title)}</strong>${b.author?`<small>${esc(b.author)}</small>`:""}<br><span class="rd">Унших</span></div></button>`}).join(""):`<div class="empty bdesc">${cfg.books.length?"Олдсонгүй":"Одоогоор ном нэмэгдээгүй байна"}</div>`}
+function renderLibSongs(){const el=$("libSongs");if(!el||typeof SBOOKS!=="object")return;
+  el.innerHTML=Object.keys(SBOOKS).map(k=>`<button class="book" data-sbook="${k}"><div class="cover sbcover"><b>♫<br>${esc(T3(...SBOOKS[k]))}</b></div><div class="bi"><strong>${esc(T3(...SBOOKS[k]))}</strong><small>${k==="hymn"?470:450} ${T3("дуу · үг, аккорд","songs · lyrics, chords","곡 · 가사, 코드")}</small><br><span class="rd">${T3("Нээх","Open","열기")}</span></div></button>`).join("")}
+$("libSongs").addEventListener("click",e=>{const b=e.target.closest("[data-sbook]");if(!b)return;SB.tab=b.dataset.sbook;ls.set("elimSongTab",SB.tab);SB.cur=-1;SB.q="";renderSB();location.hash="#songs"});
 $("lq").addEventListener("input",renderLib);
 $("lcats").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(b){libCat=b.dataset.cat;renderLib()}});
 $("lib").addEventListener("click",e=>{const b=e.target.closest("[data-book]");if(!b)return;const bk=cfg.books[+b.dataset.book];if(!bk)return;
@@ -1520,7 +1764,7 @@ $("saveBtn").addEventListener("click",async()=>{
 $("syncNow").addEventListener("click",()=>{admMsg("Шинэчилж байна…",true);doSync(true)});
 /* ===== Хэл: Монгол / English / 한국어 ===== */
 const I18N={
-en:{"Номын сан":"Library","Ном хайх…":"Search books…","Бүгд":"All","Унших":"Read","Олдсонгүй":"Nothing found","Одоогоор ном нэмэгдээгүй байна":"No books added yet","Сургаалт үгс":"Proverbs","Үүрийн залбирал":"Morning prayer","Өдөр бүрийн уншлага":"Daily reading","Магтан дуу":"Worship songs","Жилийн Библи унших":"Bible in a year","Дуу сонгоно уу":"Choose a song","YouTube-ээр нээх":"Open in YouTube","Одоогоор дуу нэмэгдээгүй байна":"No songs added yet","Өдөр бүр 2–3 бүлэг уншаад нэг жилд Библийг уншина. Сургаалт үгсийг сар бүр, Дуулалыг мягмар гарагийн үүрийн залбиралд уншина. Эхэлсэн өдрөөсөө тоологдоно.":"Read 2–3 chapters a day to read the Bible in a year. Proverbs is read every month and Psalms at Tuesday morning prayer. It counts from the day you start.","Өмнөх өдөр":"Previous day","Дараах өдөр":"Next day","Энэ өдрийнхийг бүгдийг уншсан":"Mark this day as read","Өнөөдөр рүү буцах":"Back to today","Ном бүрээр":"By book","Удахгүй болох":"Coming up","Календарь ›":"Calendar ›","Чуулганы календарь":"Church calendar","Сайнмэдээний багууд":"Evangelism teams","Залбирлын хүсэлт":"Prayer requests","Бүх үйл явдал нэг дор":"All events in one place","Хүсэлтээ илгээх":"Send your request","Өмнөх сар":"Previous month","Дараах сар":"Next month","Энэ сарын үйл явдлууд":"This month’s events","Энэ өдөр үйл явдал алга":"Nothing on this day","Энэ сард тусгай үйл явдал алга":"No special events this month","Үйл явдал":"Event","Сайнмэдээний баг":"Evangelism team","Мэдээ":"News","Мөргөл":"Service","Да":"Mo","Мя":"Tu","Лх":"We","Пү":"Th","Ба":"Fr","Бя":"Sa","Ня":"Su","Баг бүрийн үйл ажиллагаа, төлөвлөгөө":"Each team’s activities and plans","Ахлагч":"Leader","Төлөвлөгөө удахгүй":"Plans coming soon","Багуудын мэдээлэл удахгүй":"Team details coming soon","«Аливаа юмны төлөө залбирал, гуйлтаар Бурханд хүсэлтээ илэрхийл» — Филиппой 4:6":"“In every thing by prayer and supplication with thanksgiving let your requests be made known unto God” — Philippians 4:6","Юуны төлөө залбируулах вэ?":"What should we pray for?","Нэрээ нууцлах":"Keep my name private","Чуулганы гишүүдтэй хуваалцах":"Share with church members","Хуваалцахгүй бол зөвхөн удирдагчид харна.":"If not shared, only the leaders will see it.","Хамтдаа залбирцгаая":"Let’s pray together","Хариулагдсан":"Answered","Одоогоор хуваалцсан хүсэлт алга":"No shared requests yet","Хүсэлтээ бичнэ үү.":"Please write your request.","Таны хүсэлтийг хүлээж авлаа. Бид тантай хамт залбирна.":"We received your request. We will pray with you.","Илгээж чадсангүй.":"Could not send.","Нэрээ нууцалсан":"Anonymous","Цэс":"Menu","Үсэг томруулах":"Larger text","Нүүр хуудас":"Home","Нүүр":"Home","‹ Нүүр":"‹ Home","Хэл сонгох":"Language","Мөргөлүүд":"Past services","Групп рүү орох":"Go to group","Мөргөлөө сонгоно уу":"Choose a service","Одоогоор бичлэг алга":"No recordings yet","Одоо шууд дамжуулж байна":"Live now","Удахгүй шууд дамжуулна":"Live soon","Шууд үзэх":"Watch live","Хичээлийг нээх":"Open lesson","Материал нээх":"Open material","Видео үзэх":"Watch video","Админ / багш нэвтрэх":"Admin / teacher login","Үсгийн хэмжээ":"Text size","Жижиг":"Small","Дунд":"Medium","Том":"Large","Илүү том":"Larger","Хамгийн том":"Largest",
+en:{"Номын сан":"Library","Ном хайх…":"Search books…","Бүгд":"All","Унших":"Read","Олдсонгүй":"Nothing found","Одоогоор ном нэмэгдээгүй байна":"No books added yet","Сургаалт үгс":"Proverbs","Үүрийн залбирал":"Morning prayer","Өдөр бүрийн уншлага":"Daily reading","Магтан дуу":"Worship songs","Жилийн Библи унших":"Bible in a year","Ариун Библи":"Holy Bible","Дуу сонгоно уу":"Choose a song","YouTube-ээр нээх":"Open in YouTube","Одоогоор дуу нэмэгдээгүй байна":"No songs added yet","Өдөр бүр 2–3 бүлэг уншаад нэг жилд Библийг уншина. Сургаалт үгсийг сар бүр, Дуулалыг мягмар гарагийн үүрийн залбиралд уншина. Эхэлсэн өдрөөсөө тоологдоно.":"Read 2–3 chapters a day to read the Bible in a year. Proverbs is read every month and Psalms at Tuesday morning prayer. It counts from the day you start.","Өмнөх өдөр":"Previous day","Дараах өдөр":"Next day","Энэ өдрийнхийг бүгдийг уншсан":"Mark this day as read","Өнөөдөр рүү буцах":"Back to today","Ном бүрээр":"By book","Удахгүй болох":"Coming up","Календарь ›":"Calendar ›","Чуулганы календарь":"Church calendar","Сайнмэдээний багууд":"Evangelism teams","Залбирлын хүсэлт":"Prayer requests","Бүх үйл явдал нэг дор":"All events in one place","Хүсэлтээ илгээх":"Send your request","Өмнөх сар":"Previous month","Дараах сар":"Next month","Энэ сарын үйл явдлууд":"This month’s events","Энэ өдөр үйл явдал алга":"Nothing on this day","Энэ сард тусгай үйл явдал алга":"No special events this month","Үйл явдал":"Event","Сайнмэдээний баг":"Evangelism team","Мэдээ":"News","Мөргөл":"Service","Да":"Mo","Мя":"Tu","Лх":"We","Пү":"Th","Ба":"Fr","Бя":"Sa","Ня":"Su","Баг бүрийн үйл ажиллагаа, төлөвлөгөө":"Each team’s activities and plans","Ахлагч":"Leader","Төлөвлөгөө удахгүй":"Plans coming soon","Багуудын мэдээлэл удахгүй":"Team details coming soon","«Аливаа юмны төлөө залбирал, гуйлтаар Бурханд хүсэлтээ илэрхийл» — Филиппой 4:6":"“In every thing by prayer and supplication with thanksgiving let your requests be made known unto God” — Philippians 4:6","Юуны төлөө залбируулах вэ?":"What should we pray for?","Нэрээ нууцлах":"Keep my name private","Чуулганы гишүүдтэй хуваалцах":"Share with church members","Хуваалцахгүй бол зөвхөн удирдагчид харна.":"If not shared, only the leaders will see it.","Хамтдаа залбирцгаая":"Let’s pray together","Хариулагдсан":"Answered","Одоогоор хуваалцсан хүсэлт алга":"No shared requests yet","Хүсэлтээ бичнэ үү.":"Please write your request.","Таны хүсэлтийг хүлээж авлаа. Бид тантай хамт залбирна.":"We received your request. We will pray with you.","Илгээж чадсангүй.":"Could not send.","Нэрээ нууцалсан":"Anonymous","Цэс":"Menu","Үсэг томруулах":"Larger text","Нүүр хуудас":"Home","Нүүр":"Home","‹ Нүүр":"‹ Home","Хэл сонгох":"Language","Мөргөлүүд":"Past services","Групп рүү орох":"Go to group","Мөргөлөө сонгоно уу":"Choose a service","Одоогоор бичлэг алга":"No recordings yet","Одоо шууд дамжуулж байна":"Live now","Удахгүй шууд дамжуулна":"Live soon","Шууд үзэх":"Watch live","Хичээлийг нээх":"Open lesson","Материал нээх":"Open material","Видео үзэх":"Watch video","Админ / багш нэвтрэх":"Admin / teacher login","Үсгийн хэмжээ":"Text size","Жижиг":"Small","Дунд":"Medium","Том":"Large","Илүү том":"Larger","Хамгийн том":"Largest",
 "Мөргөлийн хуваарь":"Service schedule","Энэ жилийн үг":"Word of the year","Библийн хичээл":"Bible study","Мэдээ, зарлал":"News","Өргөл өргөх":"Give offering","Зургийн цомог":"Photo albums","Тусламж":"Help","Админ":"Admin","Хаах":"Close",
 "Монголын Ахлагчдын Чиглэлийн Чуулган":"Mongolian Presbyterian Church",
 "«Тэд Елимд ирэхэд тэнд усны арван хоёр ундарга, далан далдуу мод байсан бөгөөд тэнд усны дэргэд тэд буудаллав.» — Гэтлэл 15:27":"“And they came to Elim, where were twelve wells of water, and threescore and ten palm trees: and they encamped there by the waters.” — Exodus 15:27",
@@ -1547,7 +1791,7 @@ en:{"Номын сан":"Library","Ном хайх…":"Search books…","Бүг
 "Чуулганы админ зөвшөөрсний дараа app нээгдэнэ. Түр хүлээнэ үү.":"The app will open once the church admin approves you. Please wait.","Хүсэлт зөвшөөрөгдсөнгүй":"Request not approved","Асуух зүйл байвал чуулганы үйлчлэгчтэй холбогдоно уу.":"If you have questions, please contact the church.",
 "Дахин шалгах":"Check again","Нэр, утсаа засах":"Edit name or phone","Админ нэвтрэх":"Admin login","Админы ПИН":"Admin PIN","Нэвтрэх":"Log in",
 "Нэрээ бичнэ үү.":"Please enter your name.","Утасны дугаараа бүтэн бичнэ үү.":"Please enter your full phone number.","Илгээж байна…":"Sending…","Шалгаж байна…":"Checking…","Одоохондоо зөвшөөрөгдөөгүй байна.":"Not approved yet.","Интернэтэд холбогдоогүй байна.":"No internet connection.","Түр хүлээгээд дахин оролдоно уу.":"Please wait and try again.","Нэр, утсаа шалгана уу.":"Please check your name and phone.","ПИН буруу.":"Wrong PIN.","Олон удаа буруу. 15 минутын дараа оролдоно уу.":"Too many attempts. Try again in 15 minutes."},
-ko:{"Номын сан":"도서관","Ном хайх…":"책 검색…","Бүгд":"전체","Унших":"읽기","Олдсонгүй":"찾을 수 없습니다","Одоогоор ном нэмэгдээгүй байна":"아직 책이 없습니다","Сургаалт үгс":"잠언","Үүрийн залбирал":"새벽 기도","Өдөр бүрийн уншлага":"매일 읽기","Магтан дуу":"찬양","Жилийн Библи унших":"1년 성경 읽기","Дуу сонгоно уу":"찬양을 고르세요","YouTube-ээр нээх":"유튜브에서 열기","Одоогоор дуу нэмэгдээгүй байна":"아직 찬양이 없습니다","Өдөр бүр 2–3 бүлэг уншаад нэг жилд Библийг уншина. Сургаалт үгсийг сар бүр, Дуулалыг мягмар гарагийн үүрийн залбиралд уншина. Эхэлсэн өдрөөсөө тоологдоно.":"하루 2–3장씩 읽어 1년에 성경을 읽습니다. 잠언은 매달, 시편은 화요일 새벽 기도에 읽습니다. 시작한 날부터 셉니다.","Өмнөх өдөр":"이전 날","Дараах өдөр":"다음 날","Энэ өдрийнхийг бүгдийг уншсан":"이 날 분량 모두 읽음","Өнөөдөр рүү буцах":"오늘로 돌아가기","Ном бүрээр":"권별 보기","Удахгүй болох":"다가오는 일정","Календарь ›":"달력 ›","Чуулганы календарь":"교회 달력","Сайнмэдээний багууд":"전도팀","Залбирлын хүсэлт":"기도 요청","Бүх үйл явдал нэг дор":"모든 일정을 한눈에","Хүсэлтээ илгээх":"기도 요청 보내기","Өмнөх сар":"이전 달","Дараах сар":"다음 달","Энэ сарын үйл явдлууд":"이번 달 일정","Энэ өдөр үйл явдал алга":"이 날은 일정이 없습니다","Энэ сард тусгай үйл явдал алга":"이번 달 특별 일정이 없습니다","Үйл явдал":"행사","Сайнмэдээний баг":"전도팀","Мэдээ":"소식","Мөргөл":"예배","Да":"월","Мя":"화","Лх":"수","Пү":"목","Ба":"금","Бя":"토","Ня":"일","Баг бүрийн үйл ажиллагаа, төлөвлөгөө":"팀별 활동과 계획","Ахлагч":"팀장","Төлөвлөгөө удахгүй":"계획 곧 추가","Багуудын мэдээлэл удахгүй":"팀 정보 곧 추가","«Аливаа юмны төлөө залбирал, гуйлтаар Бурханд хүсэлтээ илэрхийл» — Филиппой 4:6":"«모든 일에 기도와 간구로 너희 구할 것을 하나님께 아뢰라» — 빌립보서 4:6","Юуны төлөө залбируулах вэ?":"무엇을 위해 기도할까요?","Нэрээ нууцлах":"이름 숨기기","Чуулганы гишүүдтэй хуваалцах":"교인들과 나누기","Хуваалцахгүй бол зөвхөн удирдагчид харна.":"나누지 않으면 교역자만 봅니다.","Хамтдаа залбирцгаая":"함께 기도해요","Хариулагдсан":"응답됨","Одоогоор хуваалцсан хүсэлт алга":"아직 나눈 기도 요청이 없습니다","Хүсэлтээ бичнэ үү.":"기도 요청을 적어 주세요.","Таны хүсэлтийг хүлээж авлаа. Бид тантай хамт залбирна.":"요청을 받았습니다. 함께 기도하겠습니다.","Илгээж чадсангүй.":"보내지 못했습니다.","Нэрээ нууцалсан":"익명","Цэс":"메뉴","Үсэг томруулах":"글자 크게","Нүүр хуудас":"홈","Нүүр":"홈","‹ Нүүр":"‹ 홈","Хэл сонгох":"언어","Мөргөлүүд":"예배 영상","Групп рүү орох":"그룹으로 가기","Мөргөлөө сонгоно уу":"예배를 고르세요","Одоогоор бичлэг алга":"아직 영상이 없습니다","Одоо шууд дамжуулж байна":"지금 생방송 중","Удахгүй шууд дамжуулна":"곧 생방송","Шууд үзэх":"생방송 보기","Хичээлийг нээх":"수업 열기","Материал нээх":"자료 열기","Видео үзэх":"영상 보기","Админ / багш нэвтрэх":"관리자 / 교사 로그인","Үсгийн хэмжээ":"글자 크기","Жижиг":"작게","Дунд":"보통","Том":"크게","Илүү том":"더 크게","Хамгийн том":"가장 크게",
+ko:{"Номын сан":"도서관","Ном хайх…":"책 검색…","Бүгд":"전체","Унших":"읽기","Олдсонгүй":"찾을 수 없습니다","Одоогоор ном нэмэгдээгүй байна":"아직 책이 없습니다","Сургаалт үгс":"잠언","Үүрийн залбирал":"새벽 기도","Өдөр бүрийн уншлага":"매일 읽기","Магтан дуу":"찬양","Жилийн Библи унших":"1년 성경 읽기","Ариун Библи":"성경","Дуу сонгоно уу":"찬양을 고르세요","YouTube-ээр нээх":"유튜브에서 열기","Одоогоор дуу нэмэгдээгүй байна":"아직 찬양이 없습니다","Өдөр бүр 2–3 бүлэг уншаад нэг жилд Библийг уншина. Сургаалт үгсийг сар бүр, Дуулалыг мягмар гарагийн үүрийн залбиралд уншина. Эхэлсэн өдрөөсөө тоологдоно.":"하루 2–3장씩 읽어 1년에 성경을 읽습니다. 잠언은 매달, 시편은 화요일 새벽 기도에 읽습니다. 시작한 날부터 셉니다.","Өмнөх өдөр":"이전 날","Дараах өдөр":"다음 날","Энэ өдрийнхийг бүгдийг уншсан":"이 날 분량 모두 읽음","Өнөөдөр рүү буцах":"오늘로 돌아가기","Ном бүрээр":"권별 보기","Удахгүй болох":"다가오는 일정","Календарь ›":"달력 ›","Чуулганы календарь":"교회 달력","Сайнмэдээний багууд":"전도팀","Залбирлын хүсэлт":"기도 요청","Бүх үйл явдал нэг дор":"모든 일정을 한눈에","Хүсэлтээ илгээх":"기도 요청 보내기","Өмнөх сар":"이전 달","Дараах сар":"다음 달","Энэ сарын үйл явдлууд":"이번 달 일정","Энэ өдөр үйл явдал алга":"이 날은 일정이 없습니다","Энэ сард тусгай үйл явдал алга":"이번 달 특별 일정이 없습니다","Үйл явдал":"행사","Сайнмэдээний баг":"전도팀","Мэдээ":"소식","Мөргөл":"예배","Да":"월","Мя":"화","Лх":"수","Пү":"목","Ба":"금","Бя":"토","Ня":"일","Баг бүрийн үйл ажиллагаа, төлөвлөгөө":"팀별 활동과 계획","Ахлагч":"팀장","Төлөвлөгөө удахгүй":"계획 곧 추가","Багуудын мэдээлэл удахгүй":"팀 정보 곧 추가","«Аливаа юмны төлөө залбирал, гуйлтаар Бурханд хүсэлтээ илэрхийл» — Филиппой 4:6":"«모든 일에 기도와 간구로 너희 구할 것을 하나님께 아뢰라» — 빌립보서 4:6","Юуны төлөө залбируулах вэ?":"무엇을 위해 기도할까요?","Нэрээ нууцлах":"이름 숨기기","Чуулганы гишүүдтэй хуваалцах":"교인들과 나누기","Хуваалцахгүй бол зөвхөн удирдагчид харна.":"나누지 않으면 교역자만 봅니다.","Хамтдаа залбирцгаая":"함께 기도해요","Хариулагдсан":"응답됨","Одоогоор хуваалцсан хүсэлт алга":"아직 나눈 기도 요청이 없습니다","Хүсэлтээ бичнэ үү.":"기도 요청을 적어 주세요.","Таны хүсэлтийг хүлээж авлаа. Бид тантай хамт залбирна.":"요청을 받았습니다. 함께 기도하겠습니다.","Илгээж чадсангүй.":"보내지 못했습니다.","Нэрээ нууцалсан":"익명","Цэс":"메뉴","Үсэг томруулах":"글자 크게","Нүүр хуудас":"홈","Нүүр":"홈","‹ Нүүр":"‹ 홈","Хэл сонгох":"언어","Мөргөлүүд":"예배 영상","Групп рүү орох":"그룹으로 가기","Мөргөлөө сонгоно уу":"예배를 고르세요","Одоогоор бичлэг алга":"아직 영상이 없습니다","Одоо шууд дамжуулж байна":"지금 생방송 중","Удахгүй шууд дамжуулна":"곧 생방송","Шууд үзэх":"생방송 보기","Хичээлийг нээх":"수업 열기","Материал нээх":"자료 열기","Видео үзэх":"영상 보기","Админ / багш нэвтрэх":"관리자 / 교사 로그인","Үсгийн хэмжээ":"글자 크기","Жижиг":"작게","Дунд":"보통","Том":"크게","Илүү том":"더 크게","Хамгийн том":"가장 크게",
 "Мөргөлийн хуваарь":"예배 시간표","Энэ жилийн үг":"올해의 말씀","Библийн хичээл":"성경 공부","Мэдээ, зарлал":"소식·광고","Өргөл өргөх":"헌금하기","Зургийн цомог":"사진첩","Тусламж":"도움말","Админ":"관리자","Хаах":"닫기",
 "Монголын Ахлагчдын Чиглэлийн Чуулган":"몽골 장로교회",
 "«Тэд Елимд ирэхэд тэнд усны арван хоёр ундарга, далан далдуу мод байсан бөгөөд тэнд усны дэргэд тэд буудаллав.» — Гэтлэл 15:27":"«그들이 엘림에 이르니 거기 물샘 열둘과 종려 칠십 주가 있는지라 거기서 그들이 물 곁에 장막을 치니라» — 출애굽기 15:27",
@@ -1619,7 +1863,7 @@ function applyLang(){if(trBusy)return;trBusy=true;
   document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===LANG));
   $("langBtn").firstChild.nodeValue={mn:"МН",en:"EN",ko:"한"}[LANG];
   trBusy=false}
-function setLang(l){LANG=l;ls.set("elimLang",l);$("langMenu").hidden=true;renderBible();renderCal();applyLang()}
+function setLang(l){LANG=l;ls.set("elimLang",l);$("langMenu").hidden=true;renderBible();renderSB();renderReader();renderLibSongs();renderCal();applyLang()}
 let trQueued=false;
 new MutationObserver(()=>{if(trBusy||trQueued)return;trQueued=true;requestAnimationFrame(()=>{trQueued=false;applyLang()})})
   .observe(document.body,{childList:true,subtree:true,characterData:true});
