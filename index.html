@@ -1208,7 +1208,7 @@ function rdBarShow(){const b=$("rdBar");if(!b)return;if(RD.mode!=="text"||!RD.se
   <div class="rbr">${["y","g","b"].map(k=>`<button class="hl-${k}" data-ra="h:${k}" aria-pressed="${o.h===k}" aria-label="${T3("Тодруулах","Highlight","형광펜")}"></button>`).join("")}<button data-ra="h:">${T3("Арилгах","Clear","지우기")}</button><button data-ra="b" aria-pressed="${!!o.b}">🔖</button><button data-ra="c">${T3("Хуулах","Copy","복사")}</button></div>
   <textarea id="rdNote" rows="2" placeholder="${T3("Тэмдэглэл бичих…","Write a note…","메모 쓰기…")}">${esc(o.n||"")}</textarea><button class="allbtn" data-ra="n">${T3("Тэмдэглэл хадгалах","Save note","메모 저장")}</button>`;b.hidden=false}
 function renderReader(){if(typeof RD!=="object"||!RD||!$("rdTop"))return;const top=$("rdTop"),body=$("rdBody");if(RD.mode!=="text")$("rdBar").hidden=true;
-  const L2=rdL2(),l2sel=`<label class="rdl2">${T3("Хоёр дахь хэл","Second language","제2 언어")} <select id="rdL2"><option value="">—</option><option value="en"${L2==="en"?" selected":""}>English</option><option value="ko"${L2==="ko"?" selected":""}>한국어</option></select></label>`;
+  const L2=rdL2(),l2sel=`<label class="rdl2">${T3("Хоёр дахь хэл","Second language","제2 언어")} <select id="rdL2"><option value="">—</option><option value="en"${L2==="en"?" selected":""}>English (BSB)</option><option value="ko"${L2==="ko"?" selected":""}>한국어 (개역한글)</option></select></label>`;
   const bk=`<button class="rdbtn" data-rm="books">‹ ${T3("Номууд","Books","목록")}</button>`;
   if(RD.mode==="books"){
     top.innerHTML=`<h2>${T3("Ариун Библи","Holy Bible","성경")}</h2><div class="rdtools"><button class="rdbtn" data-rm="marks">✎ ${T3("Миний тэмдэглэлүүд","My notes","내 메모")}</button></div>`;
@@ -1244,7 +1244,10 @@ function renderReader(){if(typeof RD!=="object"||!RD||!$("rdTop"))return;const t
       <button class="chap" data-rdone="${ci}" aria-pressed="${done}" style="margin-top:14px">${box(done)}${T3("Энэ бүлгийг уншсан","I read this chapter","이 장을 읽었어요")}</button>
       <label class="rdnl">${T3("Миний тэмдэглэл","My notes","내 메모")}<textarea id="rdChNote" rows="5" placeholder="${T3("Энэ бүлгээс юу ойлгосон, юуны төлөө залбирах вэ…","What did you learn? What will you pray for…","무엇을 깨달았나요? 무엇을 위해 기도할까요…")}">${esc(nt)}</textarea></label>
       <button class="allbtn" data-rcn="1">${T3("Тэмдэглэл хадгалах","Save note","메모 저장")}</button>
-      <div class="pctl" style="margin-top:16px"><button data-rgo="-1"${bi===0&&c===1?" disabled":""}>‹ ${T3("Өмнөх бүлэг","Previous","이전 장")}</button><button data-rgo="1"${bi===65&&c===nch?" disabled":""}>${T3("Дараах бүлэг","Next","다음 장")} ›</button></div>`})}
+      <div class="pctl" style="margin-top:16px"><button data-rgo="-1"${bi===0&&c===1?" disabled":""}>‹ ${T3("Өмнөх бүлэг","Previous","이전 장")}</button><button data-rgo="1"${bi===65&&c===nch?" disabled":""}>${T3("Дараах бүлэг","Next","다음 장")} ›</button></div>
+      <h3 class="rsec">${T3("Англи, солонгосоор унших","Read in English / Korean","영어·한국어로 읽기")}</h3>${l2sel}<div id="rdAlt"></div>`;
+    if(L2)bibLoad(L2,bi).then(d=>{const el=$("rdAlt");if(!el||RD.bi!==bi||RD.c!==c)return;
+      el.innerHTML=(d.c[c-1]||[]).map((t,i)=>t?`<p class="rv"><sup>${i+1}</sup>${esc(t)}</p>`:"").join("")+(d.cp?`<p class="rcopy">${esc(d.cp)}</p>`:"")}).catch(()=>{})})}
 var BABR="Эх Гэт Лев Тоо Дх Иош Шүү Рут 1См 2См 1Ха 2Ха 1Шс 2Шс Езр Нех Ест Иов Дуу Сур Ном Сд Иса Иер Гаш Езк Дан Хос Иое Амо Оба Ион Мик Нах Хаб Зеф Хаг Зех Мал Мт Мк Лк Иох Үйл Ром 1Ко 2Ко Гал Еф Флп Кол 1Тс 2Тс 1Тм 2Тм Тит Флм Евр Иак 1Пт 2Пт 1Ио 2Ио 3Ио Иуд Илч".split(" ");
 /* "2Ха 24:14–15; 2Шс 36:10; Иер 27:20" -> [{bi,c,v,v2}] */
 function parseRefs(t,bi0){const out=[];let bi=bi0,c=0;
