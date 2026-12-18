@@ -1680,7 +1680,7 @@ function buildForm(){
    SEC("study","Библийн хичээл",F("Цувралын нэр","studyTitle",d.studyTitle)+F("Хэзээ, хаана","studyLead",d.studyLead)+IMG("Арын зураг","bg.study",d.bg.study)+list("study","Хичээл нэмэх"))+
    SEC("news","Мэдээ, зарлал",IMG("Арын зураг","bg.news",d.bg.news)+list("news","Мэдээ нэмэх"))+
    SEC("give","Өргөл",F("Банк","give.bank",d.give.bank)+F("Дансны дугаар","give.acct",d.give.acct)+F("Данс эзэмшигч","give.owner",d.give.owner)+F("Гүйлгээний утга","give.note",d.give.note)+IMG("Өргөлийн QR зураг","give.qr",d.give.qr)+IMG("Арын зураг","bg.give",d.bg.give))+
-   SEC("gallery","Зургийн цомог",`<div class="fld"><span>Шинэ зургийг аль цомогт нэмэх вэ?</span><input id="galAlbum" list="albs" placeholder="Жишээ: Зул сар 2026" value="${esc(albums[0]||"")}"><datalist id="albs">${albums.map(a=>`<option value="${esc(a)}">`).join("")}</datalist></div>
+   SEC("gallery","Зургийн цомог",`<div class="fld"><span>Цомгийн нэр: шинэ цомог үүсгэх бол нэрийг бичнэ, байгаа цомогт нэмэх бол доороос дарж сонгоно</span><input id="galAlbum" list="albs" placeholder="Жишээ: Зул сар 2026" value="${esc(window.__galLast||"")}"><datalist id="albs">${albums.map(a=>`<option value="${esc(a)}">`).join("")}</datalist></div><div id="albChips" data-notr style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px">${albums.map(a=>`<button type="button" data-alb="${esc(a)}" style="padding:8px 12px;border:1px solid #0B3D47;border-radius:20px;background:#fff;color:#0B3D47;font-size:.95em">${esc(a)} (${d.gallery.filter(g=>g.album===a).length})</button>`).join("")}</div>
      <label class="btn pri up" style="display:inline-flex;align-items:center">+ Зураг нэмэх<input type="file" accept="image/*" multiple data-gal="1" hidden></label>
      <p class="sub" id="galMsg" style="margin-top:10px"></p>`+IMG("Цомгийн арын зураг","bg.gallery",d.bg.gallery)+list("gallery",""))+
     SEC("games","Тоглоом, challenge",`<p class="sub">Гишүүд цэсний «Тоглоом, challenge» хэсэгт харна. Challenge-ийг гишүүн өөрөө тэмдэглэх ба зөвхөн өөрийн утсан дээр хадгалагдана.</p><h3 style="margin:6px 0 8px;font-size:1rem">Гэр бүлийн тоглоом</h3>`+list("games","Тоглоом нэмэх")+`<h3 style="margin:20px 0 8px;font-size:1rem">Challenge</h3>`+list("challenges","Challenge нэмэх"))+
@@ -1709,10 +1709,13 @@ $("admForm").addEventListener("change",async e=>{const t=e.target;
   if(t.dataset.up&&t.files[0]){admMsg("Зураг илгээж байна…",true);
     try{setPath(draft,t.dataset.up,await uploadFile(t.files[0]));markDirty();buildForm();admMsg("Зураг орлоо. «Хадгалах» дарна уу.",true)}
     catch(err){admMsg(err==="pin"?"ПИН хүчингүй, дахин нэвтэрнэ үү":"Зураг илгээж чадсангүй",false)}}
-  if(t.dataset.gal&&t.files.length){const files=[...t.files],alb=($("galAlbum").value||"Цомог").trim();let n=0;
+  if(t.dataset.gal&&t.files.length){const files=[...t.files],alb=($("galAlbum").value||"").trim();let n=0;
+    if(!alb){$("galMsg").textContent="Эхлээд цомгийн нэрийг бичнэ үү (эсвэл байгаа цомгоо дарна уу).";t.value="";return}
+    window.__galLast=alb;
     for(const f of files){$("galMsg").textContent=`Илгээж байна… ${n+1}/${files.length}`;
       try{draft.gallery.unshift({album:alb,img:await uploadFile(f),cap:"",date:todayStr()});n++}catch(err){}}
-    markDirty();openSecs.add("gallery");buildForm();admMsg(`${n} зураг нэмэгдлээ. «Хадгалах» дарна уу.`,true)}});
+    markDirty();openSecs.add("gallery");buildForm();admMsg(`«${alb}» цомогт ${n} зураг нэмэгдлээ. «Хадгалах» дарна уу.`,true)}});
+document.addEventListener("click",e=>{const b=e.target.closest("#albChips [data-alb]");if(b){$("galAlbum").value=b.dataset.alb;window.__galLast=b.dataset.alb}});
 $("admForm").addEventListener("click",async e=>{const a=e.target.closest("[data-add]"),r=e.target.closest("[data-del]"),c=e.target.closest("[data-clr]");
   const gp=p=>p.split(".").reduce((o,k)=>o[k],draft);
   if(a){const path=a.dataset.add,k=path.split(".").pop();gp(path).push(LISTS[k].blank());markDirty();buildForm()}
