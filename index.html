@@ -1530,7 +1530,7 @@ $("gAdm").addEventListener("click",()=>{$("gAdmBox").hidden=!$("gAdmBox").hidden
 $("gPinBtn").addEventListener("click",async()=>{const p=$("gPin").value.trim();if(!p)return;$("gMsg3").textContent="Шалгаж байна…";
   try{const j=await api({pin:p,action:"check",token:token()});
     if(j.ok){$("gPin").value="";$("gMsg3").textContent="";$("gAdmBox").hidden=true;if(j.role==="study"){await doSync(false);asTeacher(p);return}try{sessionStorage.setItem("elimPin",p)}catch(e){};await doSync(false);location.hash="admin"}
-    else $("gMsg3").textContent=j.error==="locked"?"Олон удаа буруу. 15 минутын дараа оролдоно уу.":"ПИН буруу."}
+    else $("gMsg3").textContent=j.error==="locked"?"Олон удаа буруу. 15 минутын дараа оролдоно уу.":(j.error==="pin"?"ПИН буруу.":"Сервер хариу: "+(j.error||j.status||"тодорхойгүй алдаа")+" (ПИН биш)")}
   catch(e){$("gMsg3").textContent="Интернэтэд холбогдоогүй байна."}});
 
 $("pSend").addEventListener("click",async()=>{const text=$("pText").value.trim();
@@ -1782,7 +1782,7 @@ async function upAny(file,p){
 async function tLoginGo(){const p=$("tPin").value.trim();if(!p)return;$("tMsg").textContent="Шалгаж байна…";
   try{const j=await api({pin:p,action:"check",token:token()});
     if(j.ok){$("tPin").value="";$("tMsg").textContent="";asTeacher(p)}
-    else $("tMsg").textContent=j.error==="locked"?"Олон удаа буруу. 15 минутын дараа оролдоно уу.":"ПИН буруу."}
+    else $("tMsg").textContent=j.error==="locked"?"Олон удаа буруу. 15 минутын дараа оролдоно уу.":(j.error==="pin"?"ПИН буруу.":"Сервер хариу: "+(j.error||j.status||"тодорхойгүй алдаа")+" (ПИН биш)")}
   catch(e){$("tMsg").textContent="Интернэтэд холбогдоогүй байна."}}
 $("tOpen").addEventListener("click",()=>{if(tpin()){$("tPanel").hidden=!$("tPanel").hidden;$("tLogin").hidden=true;renderTeacher()}else $("tLogin").hidden=!$("tLogin").hidden});
 $("tGo").addEventListener("click",tLoginGo);
