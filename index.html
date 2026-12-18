@@ -1205,9 +1205,19 @@ renderSB();renderLibSongs();
 /* ===== Ариун Библи уншигч: bible/<хэл>/<ном>.js (tools/bible-convert.py). Текст байхгүй бол mongol.bible руу ===== */
 var RD={bi:0,c:1,mode:"books",sel:null,jump:0},BIB={},BIBW={},BIBNO=false;
 window.BIBLE_CB=function(l,b,d){const k=l+(b-1);BIB[k]=d;(BIBW[k]||[]).forEach(f=>f[0](d));delete BIBW[k]};
+/* монгол текст: APK-д дотор нь байна; вэбд нийтэд тавихгүй — зөвшөөрөгдсөн гишүүнд серверээс татаж IndexedDB-д хадгална */
+function bibDB(){return new Promise((ok,no)=>{try{const r=indexedDB.open("elimBible",1);r.onupgradeneeded=()=>r.result.createObjectStore("b");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}})}
+function bibIdb(op,k,v){return bibDB().then(db=>new Promise((ok,no)=>{const t=db.transaction("b",op==="get"?"readonly":"readwrite"),st=t.objectStore("b"),q=op==="get"?st.get(k):st.put(v,k);q.onsuccess=()=>{db.close();ok(q.result)};q.onerror=()=>{db.close();no(q.error)}}))}
+function bibRemote(bi){const key="mn"+bi;
+  return bibIdb("get",key).catch(()=>null).then(c=>{if(c)return JSON.parse(c);
+    if(!approved()||!API())throw new Error("nodata");
+    return api({action:"bible",token:token(),book:bi+1}).then(j=>{if(!j||!j.ok||!j.d)throw new Error("nodata");bibIdb("put",key,j.d).catch(()=>{});return JSON.parse(j.d)})})}
 function bibLoad(l,bi){const k=l+bi;if(BIB[k])return Promise.resolve(BIB[k]);
   return new Promise((ok,no)=>{if(BIBW[k]){BIBW[k].push([ok,no]);return}BIBW[k]=[[ok,no]];const s=document.createElement("script");s.src=`bible/${l}/${bi+1}.js`;
-    s.onload=()=>s.remove();s.onerror=()=>{BIBNO=true;(BIBW[k]||[]).forEach(f=>f[1](new Error("nodata")));delete BIBW[k];s.remove()};document.head.appendChild(s)})}
+    const fail=()=>{BIBNO=true;(BIBW[k]||[]).forEach(f=>f[1](new Error("nodata")));delete BIBW[k]};
+    s.onload=()=>s.remove();
+    s.onerror=()=>{s.remove();if(l!=="mn")return fail();bibRemote(bi).then(d=>{BIB[k]=d;(BIBW[k]||[]).forEach(f=>f[0](d));delete BIBW[k]},fail)};
+    document.head.appendChild(s)})}
 function rdL2(){return ls.get("elimL2")||""}
 function rdMarks(){try{return JSON.parse(ls.get("elimMarks")||"{}")||{}}catch(e){return {}}}
 function rdMark(key,fn){const o=rdMarks(),x=o[key]||{};fn(x);if(!x.h&&!x.b&&!x.n)delete o[key];else{x.t=Date.now();o[key]=x}ls.set("elimMarks",JSON.stringify(o))}
@@ -1365,7 +1375,7 @@ function renderLib(){renderLibTr();const q=($("lq").value||"").trim().toLowerCas
   $("lib").innerHTML=list.length?list.map(b=>{const id=driveId(b.file);
     return `<button class="book" data-book="${b.i}"><div class="cover"><b>${esc(b.title)}</b>${id?`<img src="https://drive.google.com/thumbnail?id=${esc(id)}&sz=w400" alt="" loading="lazy" onerror="this.remove()">`:""}</div><div class="bi"><strong>${esc(b.title)}</strong>${b.author?`<small>${esc(b.author)}</small>`:""}<br><span class="rd">Унших</span></div></button>`}).join(""):`<div class="empty bdesc">${cfg.books.length?"Олдсонгүй":"Одоогоор ном нэмэгдээгүй байна"}</div>`}
 /* ===== Орчуулсан номууд: books/*.js (tools/books-convert.py) ===== */
-var TBOOKS={heidelberg:["Хайделбергийн катехизм","129 асуулт, хариулт · 1563"],belgic:["Белжигийн итгэлийн өчил","37 зүйл · 1561"],dort:["Дортын тогтоол","Сургаалын 5 бүлэг · 1619"],wsc:["Вестминстерийн бага катехизм","107 асуулт, хариулт · 1647"],wlc:["Вестминстерийн их катехизм","196 асуулт, хариулт · 1648"]},TB=ls.get("elimBook")||"",TBD={};
+var TBOOKS={heidelberg:["Хайделбергийн катехизм","129 асуулт, хариулт · 1563"],belgic:["Белжигийн итгэлийн өчил","37 зүйл · 1561"],dort:["Дортын тогтоол","Сургаалын 5 бүлэг · 1619"],wsc:["Вестминстерийн бага катехизм","107 асуулт, хариулт · 1647"],wlc:["Вестминстерийн их катехизм","196 асуулт, хариулт · 1648"],sibbes:["Хагарсан зэгс","Ричард Сиббс · 28 бүлэг · 1630"],baxter:["Шинэчлэгдсэн хоньчин","Ричард Бакстер · Хоньчны үүрэг · 1656"]},TB=ls.get("elimBook")||"",TBD={};
 window.BOOK_CB=function(k,a){TBD[k]=a};
 function renderLibTr(){const el=$("libTr");if(!el||typeof TBOOKS!=="object")return;
   el.innerHTML=Object.keys(TBOOKS).map(k=>`<button class="book" data-tbook="${k}"><div class="cover"><b>${esc(TBOOKS[k][0])}</b></div><div class="bi"><strong>${esc(TBOOKS[k][0])}</strong><small>${esc(TBOOKS[k][1])}</small><br><span class="rd">Унших</span></div></button>`).join("")}
