@@ -7,6 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Элим">
 <meta name="mobile-web-app-capable" content="yes">
+<script>try{var _t=localStorage.getItem("elimTheme");if(_t==="dark"||_t==="light")document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
@@ -57,7 +58,8 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 .avb{width:56px;height:56px;flex:none;padding:0;border-radius:50%;border:2px solid var(--sand);background:var(--spring);color:var(--deep);display:grid;place-items:center;overflow:hidden;cursor:pointer;font:800 1.05rem "Noto Sans",sans-serif}
 .avb img{width:100%;height:100%;object-fit:cover;display:block}
 .avb span{line-height:1}
-@media(max-width:430px){.bar .wrap{gap:8px}.avb{width:48px;height:48px;font-size:.95rem}.mtxt{display:none}}
+.ib.sm svg{display:block}
+@media(max-width:430px){.ib.sm{width:48px;min-height:52px}.bar .wrap{gap:8px}.avb{width:48px;height:48px;font-size:.95rem}.mtxt{display:none}}
 @media(max-width:340px){.brand .logo{width:40px!important;height:40px!important}.brand .logo img{width:36px!important;height:36px!important}}
 </style>
 <header class="bar"><div class="wrap">
@@ -67,6 +69,7 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
   </a>
   <div class="lw"><button class="ib sm" id="langBtn" aria-label="Хэл сонгох" aria-haspopup="true">МН</button>
     <div class="lmenu" id="langMenu" hidden data-notr><button data-lang="mn">Монгол</button><button data-lang="en">English</button><button data-lang="ko">한국어</button></div></div>
+  <button class="ib sm" id="thBtn" aria-label="Шөнийн горим" aria-pressed="false"></button>
   <div class="lw"><button class="ib sm" id="fsBtn" aria-label="Үсгийн хэмжээ" title="Үсгийн хэмжээ" aria-haspopup="true">А+</button>
     <div class="lmenu fsmenu" id="fsMenu" hidden><button data-fs="15"><b style="font-size:15px">Аа</b>Жижиг</button><button data-fs="17"><b style="font-size:17px">Аа</b>Дунд</button><button data-fs="19"><b style="font-size:19px">Аа</b>Том</button><button data-fs="22"><b style="font-size:22px">Аа</b>Илүү том</button><button data-fs="26"><b style="font-size:26px">Аа</b>Хамгийн том</button></div></div>
   <button class="ib" id="menuBtn" aria-expanded="false" aria-controls="drawer">
@@ -957,6 +960,14 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")menu(false)});
 function setFs(v){v=String(v);document.documentElement.style.setProperty("--fs",v+"px");ls.set("elimFs2",v);$("fsMenu").hidden=true;
   $("fsMenu").querySelectorAll("[data-fs]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.fs===v))}
 setFs(ls.get("elimFs2")||(ls.get("elimFs")==="25"?"22":"17"));
+/* өдөр/шөнө горим: анхдагч нь утасны тохиргоо, товчоор солиход хадгална */
+const SUN='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></svg>',MOON='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>';
+function isDark(){const t=document.documentElement.getAttribute("data-theme");return t?t==="dark":matchMedia("(prefers-color-scheme:dark)").matches}
+function paintTheme(){const d=isDark(),b=$("thBtn"),m=document.querySelector('meta[name=theme-color]');b.innerHTML=d?SUN:MOON;b.setAttribute("aria-pressed",d);
+  const t3=(a,b,c)=>{try{return T3(a,b,c)}catch(e){return a}},l=d?t3("Өдрийн горим","Day mode","낮 모드"):t3("Шөнийн горим","Night mode","밤 모드");b.setAttribute("aria-label",l);b.title=l;if(m)m.setAttribute("content",d?"#06161a":"#0b3d47")}
+$("thBtn").addEventListener("click",()=>{const n=isDark()?"light":"dark";document.documentElement.setAttribute("data-theme",n);ls.set("elimTheme",n);paintTheme()});
+matchMedia("(prefers-color-scheme:dark)").addEventListener("change",()=>{if(!ls.get("elimTheme"))paintTheme()});
+paintTheme();
 $("fsBtn").addEventListener("click",e=>{e.stopPropagation();$("langMenu").hidden=true;$("fsMenu").hidden=!$("fsMenu").hidden});
 $("fsMenu").addEventListener("click",e=>{const b=e.target.closest("[data-fs]");if(b)setFs(b.dataset.fs)});
 document.addEventListener("click",e=>{if(!e.target.closest("#fsMenu"))$("fsMenu").hidden=true});
@@ -1475,7 +1486,7 @@ function lockApp(status){
   if(status==="Татгалзсан"){$("gwTitle").textContent="Хүсэлт зөвшөөрөгдсөнгүй";$("gwTx").textContent="Асуух зүйл байвал чуулганы үйлчлэгчтэй холбогдоно уу."}
   else{$("gwTitle").textContent="Хүсэлт илгээгдлээ";$("gwTx").textContent="Чуулганы админ зөвшөөрсний дараа app нээгдэнэ. Түр хүлээнэ үү."}}
 function unlockApp(){ls.set("elimOk","1");$("gate").hidden=true;document.body.style.overflow=""}
-function applyCfg(c){cfg=norm(c);ls.set("elimCfg",JSON.stringify(cfg));ls.set("elimSync",String(Date.now()));render();if(location.hash==="#games")renderGames()}
+function applyCfg(c){cfg=norm(c);ls.set("elimCfg",JSON.stringify(cfg));ls.set("elimSync",String(Date.now()));render();dynTr();if(location.hash==="#games")renderGames()}
 let syncing=false;
 async function doSync(manual){if(syncing)return;syncing=true;let msg="";
   try{
@@ -1885,7 +1896,21 @@ const PATS=[
 ];
 var LANG=(()=>{const v=ls.get("elimLang");return v==="en"||v==="ko"?v:"mn"})();
 function tr(s){if(LANG==="mn"||s==null)return s;const t=String(s).trim();const d=I18N[LANG];
-  if(d[t]!==undefined)return d[t];for(const [re,f] of PATS){const m=t.match(re);if(m)return f[LANG](m)}return s}
+  if(d[t]!==undefined)return d[t];for(const [re,f] of PATS){const m=t.match(re);if(m)return f[LANG](m)}
+  const y=typeof DYN==="object"&&DYN&&DYN[LANG]?DYN[LANG][t]:undefined;if(y!==undefined)return y;
+  if(t.includes("\n")){let ch=false;const o=t.split("\n").map(l=>{const q=l.trim();if(!q)return l;const z=tr(q);if(z!==q)ch=true;return l.replace(q,z)}).join("\n");if(ch)return o}
+  return s}
+/* админ нэмсэн агуулгыг (мэдээ, зарлал, хичээл…) сервер автоматаар орчуулна; мөр бүр нэг удаа, дараа нь утсанд хадгалагдана */
+var DYN=(()=>{try{return JSON.parse(ls.get("elimTr")||"{}")||{}}catch(e){return {}}})(),dynBusy=false;
+function cfgLines(){const out=new Set(),skip=/^(img|qr|url|link|file|date|time|id|bg|phone|vid|video)/i;
+  (function w(v,k){if(typeof v==="string"){if(skip.test(k||"")||!/[А-Яа-яӨөҮүЁё]/.test(v))return;v.split(/\n/).forEach(l=>{l=l.trim();if(l&&l.length<=1500)out.add(l)})}
+    else if(Array.isArray(v))v.forEach(x=>w(x,k));else if(v&&typeof v==="object")Object.keys(v).forEach(x=>w(v[x],x))})(cfg,"");return [...out]}
+async function dynTr(round){if(LANG==="mn"||!approved()||!API()||dynBusy)return;const lg=LANG;DYN[lg]=DYN[lg]||{};
+  const miss=cfgLines().filter(l=>DYN[lg][l]===undefined&&!(I18N[lg]&&I18N[lg][l]!==undefined));if(!miss.length)return;
+  dynBusy=true;let pend=0;
+  try{const j=await api({action:"tr",token:token(),lang:lg,lines:miss.slice(0,40)});
+    if(j&&j.ok){Object.assign(DYN[lg],j.tr||{});ls.set("elimTr",JSON.stringify(DYN));pend=j.pending||0;applyLang()}}catch(e){}
+  dynBusy=false;if(lg===LANG&&(round||0)<40&&(pend>0||miss.length>40))setTimeout(()=>dynTr((round||0)+1),pend>0?1500:200)}
 const ORIG=new WeakMap();
 function trNode(n){const cur=n.nodeValue;let rec=ORIG.get(n);
   if(!rec||cur!==rec.out)rec={src:cur};
@@ -1906,14 +1931,14 @@ function applyLang(){if(trBusy)return;trBusy=true;
   document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===LANG));
   $("langBtn").firstChild.nodeValue={mn:"МН",en:"EN",ko:"한"}[LANG];
   trBusy=false}
-function setLang(l){LANG=l;ls.set("elimLang",l);$("langMenu").hidden=true;renderBible();renderSB();renderReader();renderLibSongs();renderCal();applyLang()}
+function setLang(l){LANG=l;ls.set("elimLang",l);$("langMenu").hidden=true;renderBible();renderSB();renderReader();renderLibSongs();renderCal();applyLang();dynTr()}
 let trQueued=false;
 new MutationObserver(()=>{if(trBusy||trQueued)return;trQueued=true;requestAnimationFrame(()=>{trQueued=false;applyLang()})})
   .observe(document.body,{childList:true,subtree:true,characterData:true});
 $("langBtn").addEventListener("click",e=>{e.stopPropagation();$("fsMenu").hidden=true;$("langMenu").hidden=!$("langMenu").hidden});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-lang]");if(b){setLang(b.dataset.lang);return}
   if(!e.target.closest("#langMenu"))$("langMenu").hidden=true});
-applyLang();
+applyLang();dynTr();
 
 /* ===== Миний профайл ===== */
 var ME=ME||null;
