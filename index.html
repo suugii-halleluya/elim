@@ -471,6 +471,7 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
   <div class="prog" id="bProg" data-notr></div>
   <div class="dayc"><div class="dayh"><button id="bPrev" aria-label="Өмнөх өдөр">‹</button><div id="bDayT" data-notr></div><button id="bNext" aria-label="Дараах өдөр">›</button></div>
     <div id="bDay" data-notr></div><button class="allbtn" id="bAll">Энэ өдрийнхийг бүгдийг уншсан</button><button class="yt" id="bToday" style="margin:10px 0 0">Өнөөдөр рүү буцах</button></div>
+  <label id="remRow" data-notr style="display:none;gap:12px;align-items:center;margin:16px 0;padding:14px;border:1px solid #cfd8dc;border-radius:12px;font-size:1.05em"><input type="checkbox" id="remChk" style="width:26px;height:26px"><span>Өглөө утсаа нээснээс 5 минутын дараа «Библи унших» сануулга ирүүлэх</span></label>
   <h3 style="margin:26px 0 4px;font-size:1.2rem">Ном бүрээр</h3>
   <div class="books" id="bBooks" data-notr></div>
 </div></main>
@@ -1567,7 +1568,7 @@ async function login(){const p=$("pin").value.trim();if(!p)return;
   $("loginTx").textContent="Шалгаж байна…";
   try{const j=await api({pin:p,action:"check",token:token()});
     if(j.ok){$("pin").value="";if(j.role==="study"){$("loginTx").textContent="";asTeacher(p);return}try{sessionStorage.setItem("elimPin",p)}catch(e){};showAdmin()}
-    else $("loginTx").textContent=j.error==="locked"?"Олон удаа буруу оруулсан. 15 минутын дараа дахин оролдоно уу.":"ПИН буруу байна."}
+    else $("loginTx").textContent=j.error==="locked"?"Олон удаа буруу оруулсан. 15 минутын дараа дахин оролдоно уу.":(j.error==="pin"?"ПИН буруу байна.":"Сервер хариу: "+(j.error||j.status||"тодорхойгүй алдаа")+". ПИН биш, серверийн асуудал байж болно.")}
   catch(e){$("loginTx").textContent="Сервертэй холбогдсонгүй. Интернэтээ шалгана уу."}}
 $("loginBtn").addEventListener("click",login);
 $("pin").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
@@ -2029,6 +2030,22 @@ $("ideaSend").addEventListener("click",async()=>{const t=$("ideaTx").value.trim(
   b.disabled=false});
 
 route();
+
+// ==== Шинэ зүйлийн мэдэгдэл ба өглөөний сануулга ====
+var WHATSNEW=[{id:1,d:"2026-12-18",t:["Номын сан: Хайделбергийн, Вестминстерийн катехизм, Белжигийн өчил, Дортын тогтоол, Вестминстерийн итгэлийн тунхаг (35 бүлэг), Сиббс «Хагарсан зэгс», Бакстер «Шинэчлэгдсэн хоньчин» орчуулагдсан (ноорог).","«Жилийн Библи унших» хэсэгт өглөөний сануулга асаах сонголт нэмэгдлээ (зөвхөн Android апп)."]}];
+(function(){
+  var chk=$("remChk"),row=$("remRow");
+  if(window.Native&&Native.setMorning){row.style.display="flex";chk.checked=!!Native.getMorning();chk.onchange=function(){Native.setMorning(chk.checked)}}
+  var seen=parseInt(ls.get("elimWN")||"0",10),fresh=WHATSNEW.filter(function(w){return w.id>seen});
+  if(!fresh.length)return;
+  setTimeout(function(){
+    var o=document.createElement("div");o.setAttribute("data-notr","");
+    o.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99999;display:flex;align-items:center;justify-content:center;padding:18px";
+    o.innerHTML='<div style="background:#fff;color:#102a30;border-radius:16px;max-width:460px;width:100%;max-height:80vh;overflow:auto;padding:22px;font-size:1.05em;line-height:1.5"><h3 style="margin:0 0 10px">Шинэ зүйл</h3>'+fresh.map(function(w){return '<p style="margin:10px 0 4px;color:#5b7a82;font-size:.9em">'+w.d+'</p><ul style="margin:0 0 0 18px;padding:0">'+w.t.map(function(x){return '<li style="margin:6px 0">'+x+'</li>'}).join("")+'</ul>'}).join("")+'<button id="wnOk" style="margin-top:16px;width:100%;padding:14px;font-size:1.1em;border:0;border-radius:12px;background:#0B3D47;color:#fff">Ойлголоо</button></div>';
+    document.body.appendChild(o);
+    o.querySelector("#wnOk").onclick=function(){ls.set("elimWN",String(WHATSNEW[WHATSNEW.length-1].id));o.remove()};
+  },900);
+})();
 }
 </script>
 </body>
