@@ -33,6 +33,7 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>a.sref{color:#0B3D47;text-decoration:underline dotted;text-underline-offset:3px;font-weight:600}.pasbk{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99998;display:flex;align-items:flex-end;justify-content:center}.pasbox{background:#fff;color:#102a30;border-radius:18px 18px 0 0;max-width:560px;width:100%;max-height:78vh;overflow:auto;padding:20px 20px 24px;line-height:1.65;font-size:1.05em}.pasbox h3{margin:0 0 10px}.pastx p{margin:0 0 8px}.pastx sup{color:#5b7a82;font-weight:700;margin-right:3px}.pasbt{display:flex;gap:10px;margin-top:16px}.pasbt button{flex:1;padding:13px;font-size:1em;border:0;border-radius:12px;background:#0B3D47;color:#fff}.pasbt .pasok{background:#e6eef0;color:#0B3D47}</style>
 </head>
 <body>
 <style>
@@ -509,11 +510,11 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 <main id="v-library" class="view" hidden><div class="wrap page">
   <a class="back" href="#home">‹ Нүүр</a>
   <h2 style="margin-bottom:14px">Номын сан</h2>
-  <input class="lsearch" id="lq" type="search" placeholder="Ном хайх…">
-  <div class="chips" id="lcats"></div>
+  <input class="lsearch" id="lq" type="search" placeholder="Ном хайх…" hidden>
+  <div class="chips" id="lcats" hidden></div>
   <div class="lib" id="libTr" data-notr></div>
   <div class="lib" id="libSongs" data-notr></div>
-  <div class="lib" id="lib"></div>
+  <div class="lib" id="lib" hidden></div>
 </div></main>
 <main id="v-tbook" class="view" hidden><div class="wrap page" id="tbBox" data-notr></div></main>
 <main id="v-study" class="view" hidden><div class="wrap page">
@@ -1411,7 +1412,7 @@ $("bAll").addEventListener("click",()=>{const r=readGet(),[a,b]=dayRange(bDay);f
 /* ===== Номын сан ===== */
 function driveId(u){const m=String(u||"").match(/(?:\/d\/|[?&]id=)([\w-]{20,})/);return m?m[1]:""}
 var libCat="";
-function renderLib(){renderLibTr();const q=($("lq").value||"").trim().toLowerCase();
+function renderLib(){renderLibTr();return;const q=($("lq").value||"").trim().toLowerCase();
   const cats=[...new Set(cfg.books.map(b=>b.cat).filter(Boolean))];
   if(libCat&&!cats.includes(libCat))libCat="";
   $("lcats").innerHTML=cats.length?`<button data-cat="" aria-pressed="${!libCat}">Бүгд</button>`+cats.map(c=>`<button data-cat="${esc(c)}" aria-pressed="${c===libCat}">${esc(c)}</button>`).join(""):"";
@@ -1419,7 +1420,7 @@ function renderLib(){renderLibTr();const q=($("lq").value||"").trim().toLowerCas
   $("lib").innerHTML=list.length?list.map(b=>{const id=driveId(b.file);
     return `<button class="book" data-book="${b.i}"><div class="cover"><b>${esc(b.title)}</b>${id?`<img src="https://drive.google.com/thumbnail?id=${esc(id)}&sz=w400" alt="" loading="lazy" onerror="this.remove()">`:""}</div><div class="bi"><strong>${esc(b.title)}</strong>${b.author?`<small>${esc(b.author)}</small>`:""}<br><span class="rd">Унших</span></div></button>`}).join(""):`<div class="empty bdesc">${cfg.books.length?"Олдсонгүй":"Одоогоор ном нэмэгдээгүй байна"}</div>`}
 /* ===== Орчуулсан номууд: books/*.js (tools/books-convert.py) ===== */
-var TBOOKS={heidelberg:["Хайделбергийн катехизм","129 асуулт, хариулт · 1563"],belgic:["Белжигийн итгэлийн өчил","37 зүйл · 1561"],dort:["Дортын тогтоол","Сургаалын 5 бүлэг · 1619"],wsc:["Вестминстерийн бага катехизм","107 асуулт, хариулт · 1647"],wlc:["Вестминстерийн их катехизм","196 асуулт, хариулт · 1648"],sibbes:["Хагарсан зэгс","Ричард Сиббс · 28 бүлэг · 1630"],baxter:["Шинэчлэгдсэн хоньчин","Ричард Бакстер · Хоньчны үүрэг · 1656"],wcf:["Вестминстерийн итгэлийн тунхаг","35 бүлэг · 1647, 1903"]},TB=ls.get("elimBook")||"",TBD={};
+var TBOOKS={wcf:["Вестминстерийн итгэлийн өчил","35 бүлэг · 1647"],belgic:["Белжигийн итгэлийн тунхаг","37 бүлэг · 1561"]},TB=ls.get("elimBook")||"",TBD={};
 window.BOOK_CB=function(k,a){TBD[k]=a};
 function renderLibTr(){const el=$("libTr");if(!el||typeof TBOOKS!=="object")return;
   el.innerHTML=Object.keys(TBOOKS).map(k=>`<button class="book" data-tbook="${k}"><div class="cover"><b>${esc(TBOOKS[k][0])}</b></div><div class="bi"><strong>${esc(TBOOKS[k][0])}</strong><small>${esc(TBOOKS[k][1])}</small><br><span class="rd">Унших</span></div></button>`).join("")}
@@ -1432,8 +1433,45 @@ function renderTBook(){const box=$("tbBox"),k=TB;if(!TBOOKS[k]){location.hash="#
   const body=a.map(([y,x],i)=>{const id=` id="tb${i}"`;
     if(tag[y]){toc.push([i,x]);return `<${tag[y]}${id}>${esc(x)}</${tag[y]}>`}
     if(y==="q"&&(k==="wsc"||k==="wlc")){const n=parseInt(x,10);if(n%10===1)toc.push([i,n+"-р асуултаас"])}
-    return `<p${y==="p"?"":` class="${y}"`}${id}>${esc(x)}</p>`}).join("");
-  box.innerHTML=head+`<p class="sub">Ноорог орчуулга. Алдаа харвал пасторт хэлээрэй.</p><details class="tbtoc"><summary>Агуулга</summary>${toc.map(([i,x])=>`<button data-tbgo="${i}">${esc(x)}</button>`).join("")}</details><div class="tbtext">${body}</div>`}
+    return `<p${y==="p"?"":` class="${y}"`}${id}>${linkRefs(x)}</p>`}).join("");
+  box.innerHTML=head+`<p class="sub">Ишлэл дээр дарвал Библийн хэсэг гарна.</p><details class="tbtoc"><summary>Агуулга</summary>${toc.map(([i,x])=>`<button data-tbgo="${i}">${esc(x)}</button>`).join("")}</details><div class="tbtext">${body}</div>`}
+
+/* ===== Ишлэл дээр дарвал Библийн хэсэг гарна (АБ2019) ===== */
+var REFAL={0:"эх эхлэл",1:"ег гэтлэл гэт египетээсгарсаннь",2:"ле лев левит",3:"то тоо тооллого",4:"дх дэдхууль",5:"иош иошуа",6:"шүү шүг шүүгчид",7:"рут",8:"1см 1сам 1самуел",9:"2см 2сам 2самуел",10:"1ха 1хаад",11:"2ха 2хаад",12:"1шс 1шастир",13:"2шс 2шастир",14:"езр езра",15:"нех нехемиа",16:"ест естер",17:"иов",18:"дуу дуулал",19:"сур сургаалт сургаалтүгс",20:"ном номлогч номлогчийн",21:"сл соломоныдуу дуулалтдуу",22:"иса исаиа",23:"ер иер иеремиа",24:"гаш гашуудал",25:"езк езекиел",26:"дан даниел",27:"хос хосеа",28:"иое иоел",29:"амо амос",30:"овд обадиа овадиа",31:"иона ион",32:"мик мика",33:"нах нахум",34:"хаб хабаккук аввакум",35:"соф зефаниа софониа",36:"хаг хаггаи",37:"зех зехариа",38:"мал малахи",39:"мт матай",40:"мк марк",41:"лк лук",42:"иох иохан",43:"үйл уйл үйлс",44:"ром",45:"1ко 1кор 1коринт",46:"2ко 2кор 2коринт",47:"гал галат",48:"еф ефес",49:"флп фил филиппой",50:"кол колоссай",51:"1тс 1тес 1тесалоник",52:"2тс 2тес 2тесалоник",53:"1тм 1тим 1тимот",54:"2тм 2тим 2тимот",55:"тит",56:"флм филемон",57:"евр еврей",58:"иак иаков",59:"1пт 1пет 1петр",60:"2пт 2пет 2петр",61:"1ио 1иох 1иохан",62:"2ио 2иохан",63:"3ио 3иохан",64:"иуд иуда",65:"илч илчлэлт илчлэл"};
+var REFMAP=null;
+function refBook(t){if(!REFMAP){REFMAP={};for(var k in REFAL)REFAL[k].split(" ").forEach(function(a){REFMAP[a]=+k})}var v=REFMAP[String(t).toLowerCase().replace(/[\s.]/g,"")];return v===undefined?-1:v}
+var REF1CH=[30,62,63,64,56];
+function refPart(txt,st){var m;txt=txt.trim();
+  if(m=txt.match(/^(\d+)\s*[:：]\s*(\d+)(?:\s*[-–]\s*(?:(\d+)\s*[:：]\s*)?(\d+))?$/)){st.c=+m[1];return {c:st.c,v1:+m[2],c2:m[3]?+m[3]:st.c,v2:m[4]?+m[4]:+m[2]}}
+  if(m=txt.match(/^(\d+)(?:\s*[-–]\s*(\d+))?$/)){if(REF1CH.indexOf(st.bi)>=0&&!st.c)st.c=1;if(!st.c)return null;return {c:st.c,v1:+m[1],c2:st.c,v2:m[2]?+m[2]:+m[1]}}
+  return null}
+function refGroup(inner){var st={bi:-1,c:0},items=inner.split(";"),out=[],ok=false;
+  items.forEach(function(it,ii){var m=it.match(/^(\s*)([1-3]?\s?[А-Яа-яӨөҮүЁёA-Za-z]+\.?)(\s*)(\d.*)$/),rest=it,pre="",tok="";
+    if(m&&refBook(m[2])>=0){st.bi=refBook(m[2]);st.c=0;pre=m[1];tok=m[2]+m[3];rest=m[4]}
+    else if(st.bi<0){out.push(esc(it));return}
+    var parts=rest.split(","),h=[];
+    parts.forEach(function(pt,pi){var r=refPart(pt,st);if(!r){h.push(esc(pt));return}ok=true;
+      var lead=pi===0?"":"",txt=(pi===0?tok:"")+pt.trim(),sp=pt.match(/^\s*/)[0];
+      h.push(sp+'<a href="#" class="sref" data-b="'+st.bi+'" data-c="'+r.c+'" data-v1="'+r.v1+'" data-c2="'+r.c2+'" data-v2="'+r.v2+'">'+esc(txt)+'</a>')});
+    out.push((ii?"":"")+pre+h.join(","))});
+  return ok?out.join(";"):null}
+function linkRefs(x){var t=String(x),res="",last=0,re=/\(([^()]*)\)/g,m,pl=[];
+  while(m=re.exec(t)){var inner=m[1];if(!/\d/.test(inner))continue;var g=refGroup(inner);if(g===null)continue;res+=esc(t.slice(last,m.index))+"("+g+")";last=m.index+m[0].length}
+  res+=esc(t.slice(last));
+  /* ердийн өгүүлбэр доторх «Эхлэл 1:26-27» мэт ишлэл */
+  return res.replace(/(^|[\s«»,.])((?:[1-3]\s?)?[А-Яа-яӨөҮүЁё]{2,12})\s(\d+):(\d+)(?:[-–](\d+))?(?![^<]*<\/a>)/g,function(a,pre,bk,c,v1,v2){var bi=refBook(bk);if(bi<0)return a;return pre+'<a href="#" class="sref" data-b="'+bi+'" data-c="'+c+'" data-v1="'+v1+'" data-c2="'+c+'" data-v2="'+(v2||v1)+'">'+bk+" "+c+":"+v1+(v2?"-"+v2:"")+"</a>"})}
+function openPassage(bi,c,v1,c2,v2){
+  var o=document.createElement("div");o.setAttribute("data-notr","");o.className="pasbk";
+  var title=BOOKS[bi][0]+" "+c+":"+v1+(c2!==c?"-"+c2+":"+v2:(v2!==v1?"-"+v2:""));
+  o.innerHTML='<div class="pasbox"><h3>'+esc(title)+'</h3><div class="pastx">Ачаалж байна…</div><div class="pasbt"><button class="pasrd">Бүлгийг бүтнээр унших</button><button class="pasok">Хаах</button></div></div>';
+  document.body.appendChild(o);
+  o.addEventListener("click",function(e){if(e.target===o||e.target.closest(".pasok"))o.remove();else if(e.target.closest(".pasrd")){o.remove();openReader(bi,c,false)}});
+  bibLoad("mn",bi).then(function(d){var h="";
+    for(var cc=c;cc<=c2;cc++){var vs=d.c[cc-1]||[],a=cc===c?v1:1,b=cc===c2?v2:vs.length;
+      for(var v=a;v<=b;v++)if(vs[v-1])h+='<p><sup>'+(c2!==c?cc+":":"")+v+'</sup> '+esc(vs[v-1])+"</p>"}
+    o.querySelector(".pastx").innerHTML=h||"Энэ хэсэг олдсонгүй."}).catch(function(){
+    o.querySelector(".pastx").innerHTML='Ариун Библийн текст ачаалагдсангүй. Интернэт, эсвэл гишүүнчлэл шалгана уу.<br><a href="'+bibleUrl(bi,c)+'" target="_blank" rel="noopener">mongol.bible дээр нээх</a>'})}
+document.addEventListener("click",function(e){var a=e.target.closest("a.sref");if(!a)return;e.preventDefault();openPassage(+a.dataset.b,+a.dataset.c,+a.dataset.v1,+a.dataset.c2,+a.dataset.v2)});
 $("libTr").addEventListener("click",e=>{const b=e.target.closest("[data-tbook]");if(!b)return;TB=b.dataset.tbook;ls.set("elimBook",TB);location.hash="#tbook"});
 $("tbBox").addEventListener("click",e=>{const b=e.target.closest("[data-tbgo]");if(!b)return;b.closest("details").open=false;const t=$("tb"+b.dataset.tbgo);if(t){t.style.scrollMarginTop="90px";t.scrollIntoView()}});
 function renderLibSongs(){const el=$("libSongs");if(!el||typeof SBOOKS!=="object")return;
@@ -2120,7 +2158,7 @@ $("ideaSend").addEventListener("click",async()=>{const t=$("ideaTx").value.trim(
 route();
 
 // ==== Шинэ зүйлийн мэдэгдэл ба өглөөний сануулга ====
-var WHATSNEW=[{id:1,d:"2026-12-18",t:["Номын сан: Хайделбергийн, Вестминстерийн катехизм, Белжигийн өчил, Дортын тогтоол, Вестминстерийн итгэлийн тунхаг (35 бүлэг), Сиббс «Хагарсан зэгс», Бакстер «Шинэчлэгдсэн хоньчин» орчуулагдсан (ноорог).","«Жилийн Библи унших» хэсэгт өглөөний сануулга асаах сонголт нэмэгдлээ (зөвхөн Android апп)."]},{id:2,d:"2026-12-23",t:["🔥 Аппад хэдэн өдөр дараалан орсноо нүүр хуудсанд харна.","🤝 «Тоглоом, challenge» хэсэгт «Идэвхтэй оролцогчид» нэмэгдлээ: хэн, хэзээ, аль challenge-ийг дуусгасан нь бүх гишүүнд харагдана. Бие биеэ урамшуулцгаая!"]}];
+var WHATSNEW=[{id:2,d:"2026-12-23",t:["Номын санд «Вестминстерийн итгэлийн өчил» ба «Белжигийн итгэлийн тунхаг» орлоо. Бүлэг бүрээр нь уншина.","Ном доторх ишлэл (жишээ нь Ром 3:23) дээр дарвал Библийн хэсэг гарна.","Магтан дууг эс тооцвол бусад номыг номын сангаас хаслаа."]}];
 (function(){
   var chk=$("remChk"),row=$("remRow");
   if(window.Native&&Native.setMorning){row.style.display="flex";chk.checked=!!Native.getMorning();chk.onchange=function(){Native.setMorning(chk.checked)}}

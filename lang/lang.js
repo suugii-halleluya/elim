@@ -51,7 +51,7 @@ var RES={
 function resources(m){var k=S.k,list=(RES[k]||[]).concat(RES.all);
   app.innerHTML='<button class="lg-bk" id="lgB">‹ '+e(m.name)+'</button><h2 class="lg-h">📚 Үнэгүй материал</h2><p class="lg-sub">Дэлхийд нээлттэй, үнэгүй түгээгддэг сурах бичиг, толь, үлгэр, курсууд. Интернэт хэрэгтэй.</p><div class="lg-yt">'+
   list.map(function(y,j){return '<button data-rs="'+j+'"><span style="font-size:1.8em">'+(j<(RES[k]||[]).length?m.flag:'🌍')+'</span><span><b>'+e(y[0])+'</b><small>'+e(y[2])+'</small><small style="display:block;opacity:.75;margin-top:4px">Лиценз: '+e(y[3])+'</small></span></button>'}).join("")+'</div>'+
-  '<p class="lg-note">Аппын үгсийн сан нь олон улсын жагсаалтуудад тулгуурласан: англи хэлэнд New General Service List (2,800 үг), хятад хэлэнд HSK 1–4 (2025 оны стандарт), солонгос хэлэнд Үндэсний хэлний хүрээлэнгийн сурагчдад зориулсан үгсийн жагсаалт.</p>';
+  '<p class="lg-note">Аппын үгсийн сан нь олон улсын жагсаалтуудад тулгуурласан: англи хэлэнд New General Service List (2,800 үг), хятад хэлэнд HSK 1–4 (2025 оны стандарт), солонгос хэлэнд Үндэсний хэлний хүрээлэнгийн сурагчдад зориулсан үгсийн жагсаалт.</p><p class="lg-note">Ногоон 🗣️ товчтой үгийн бичлэгийг Wikimedia Commons-ийн сайн дурынхан уншсан (Dvortygirl, Vealhurl, CanonNi, Luilui6666, HappyMidnight, 호로조, CHK2605, Jouketou болон бусад; CC BY-SA, CC BY, CC0, нийтийн өмч). Үг бүрийн зохиогч, лицензийг lang/audio/CREDITS.txt файлд бичсэн.</p>';
   $1("lgB").onclick=up;$$("[data-rs]").forEach(function(b){b.onclick=function(){openOut(list[+b.dataset.rs][1])}})}
 
 /* Бэлэн болсон түвшингүүд — шинэ багц нэмэх бүрт энд нэмнэ */
@@ -73,7 +73,7 @@ var CSS=
 ".lg-r{color:var(--soft);font-size:.9em;font-style:italic}.lg-p{font-size:1em}.lg-p span{color:var(--soft)}"+
 ".lg-m{font-size:1.08em;font-weight:700;color:var(--deep);margin-top:2px}@media (prefers-color-scheme:dark){.lg-m{color:var(--spring)}}"+
 ".lg-ref{color:var(--coral);font-weight:700}.lg-spk{flex:0 0 auto;min-width:34px;padding:0 8px;box-sizing:border-box;height:34px;border-radius:17px;font-size:.85em;display:grid;place-items:center;background:var(--tint);font-weight:800}"+
-".lg-ic{flex:0 0 48px;height:48px;border-radius:50%;border:0;background:var(--deep);color:#fff;font-size:1.2em;cursor:pointer}"+
+".lg-ic{flex:0 0 48px;height:48px;border-radius:50%;border:0;background:var(--deep);color:#fff;font-size:1.2em;cursor:pointer}.lg-ic.lg-hu{background:#1f8a5b}"+
 ".lg-hide .lg-m,.lg-hide .lg-ref{filter:blur(7px)}"+
 ".lg-act{display:grid;gap:10px;margin:18px 0}.lg-act button,.lg-opt,.lg-say button{min-height:56px;border-radius:14px;border:0;font:inherit;font-weight:700;cursor:pointer}"+
 ".lg-act button{padding:0 18px;background:var(--coral);color:#fff;font-size:1.1em}.lg-act button.lg-2{background:var(--tint);color:var(--ink)}"+
@@ -129,13 +129,23 @@ function voiceFor(lang){var ss=window.speechSynthesis;if(!ss)return null;var vs=
   return pre.filter(function(v){return /google|natural|online/i.test(v.name)})[0]||pre[0]||null}
 if(window.speechSynthesis&&speechSynthesis.getVoices)speechSynthesis.getVoices();
 function clean(t){return String(t).replace(/\.\.\.|…/g,", ").replace(/[«»]/g,"")}
-function speak(t,slow,onend){t=clean(t);
+/* Бодит хүний бичлэг: lang/audio/<хэл>.js → LANG_AU(хэл,{үг:файл}). Бичлэггүй бол утасны дуу хоолой (TTS). */
+var AU={},auNow=null;
+window.LANG_AU=function(k,m){AU[k]=m};
+function loadAu(k,cb){if(AU[k])return cb();var s=document.createElement("script");s.src="lang/audio/"+k+".js";s.onload=function(){cb()};s.onerror=function(){AU[k]={};cb()};document.head.appendChild(s)}
+function auFile(t){var m=AU[curVoice.slice(0,2)];return m&&Object.prototype.hasOwnProperty.call(m,t)?"lang/audio/"+curVoice.slice(0,2)+"/"+m[t]+".mp3":null}
+function speak(t,slow,onend){var f=auFile(t);if(auNow){auNow.pause();auNow=null}
+  if(f){if(window.Native&&Native.stopSpeak)try{Native.stopSpeak()}catch(x){}if(window.speechSynthesis)try{speechSynthesis.cancel()}catch(x){}
+    var a=new Audio(f),failed=false,tts=function(){if(failed||auNow!==a)return;failed=true;auNow=null;say(t,slow,onend)};auNow=a;a.playbackRate=a.defaultPlaybackRate=slow?0.7:1;a.onerror=tts;
+    a.onended=function(){if(onend&&auNow===a)setTimeout(onend,350)};var p=a.play();if(p&&p.catch)p.catch(function(x){if(x&&x.name!=="AbortError")tts()});return}
+  say(t,slow,onend)}
+function say(t,slow,onend){t=clean(t);
   if(window.Native&&Native.speak){try{Native.speak(t,curVoice,slow?"0.5":"0.85");if(onend)setTimeout(onend,600+t.length*(curVoice==="en-US"?75:190));return}catch(x){}}
   var ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance){noVoice();return}
   ss.cancel();var u=new SpeechSynthesisUtterance(t);u.lang=curVoice;var v=voiceFor(curVoice);
   if(v)u.voice=v;else if((ss.getVoices()||[]).length)noVoice();
   u.rate=slow?0.55:0.9;if(onend)u.onend=function(){setTimeout(onend,350)};ss.speak(u)}
-function stopSpeak(){queue=[];if(window.Native&&Native.stopSpeak)try{Native.stopSpeak()}catch(x){}if(window.speechSynthesis)try{speechSynthesis.cancel()}catch(x){}}
+function stopSpeak(){queue=[];if(auNow){auNow.pause();auNow=null}if(window.Native&&Native.stopSpeak)try{Native.stopSpeak()}catch(x){}if(window.speechSynthesis)try{speechSynthesis.cancel()}catch(x){}}
 function playAll(list){queue=list.slice();(function nx(){if(!queue.length)return;var t=queue.shift();speak(t,false,nx)})()}
 function noVoice(){var h=$1("lgHint");if(h){h.hidden=false;h.textContent="Энэ төхөөрөмжид "+curName+"ний дуу хоолой суугаагүй байж магадгүй. Утасны Тохиргоо → «Текстээс яриа» (Text-to-speech) → Google хэлний өгөгдлөөс "+curName+"ийг татаж аваарай."}}
 window.onSpeakFail=noVoice;
@@ -159,7 +169,7 @@ function draw(){stopSpeak();var pz=document.getElementById("lgPres");if(pz)pz.re
   if(S.res)return resources(m);
   if(!S.v&&!S.rv)return levels(m);
   if(S.rv)return review();
-  load(S.k,S.v,function(d){if(S.x)return exercise(d);if(S.l!=null)return lesson(d);lessons(d)})}
+  loadAu(S.k,function(){load(S.k,S.v,function(d){if(S.x)return exercise(d);if(S.l!=null)return lesson(d);lessons(d)})})}
 
 function home(){
   app.innerHTML='<h2 class="lg-h">Хэл сурах</h2><p class="lg-sub">Англи, солонгос, хятад хэлийг эхнээс нь, багшгүйгээр сурна. Хичээл бүрт цээжлэх үг, харилцан яриа, дүрэм, сонсох · унших · бичих · ярих дасгал бий.</p><ul class="lg-list">'+
@@ -186,7 +196,8 @@ function guide(){
    ["8","Ярих хүн ол","Гэр бүл, найзтайгаа харилцан яриаг дүр бүрээр нь тогло. Хэл мэддэг хүн, гадаад зочинтой айлгүй ярь. Алдаа гаргах нь сурч байгаагийн тэмдэг."],
    ["9","Хүүхдүүдэд заах бол","«📺 Ангид үзүүлэх» товчоор үгийг том дэлгэцэнд нэг нэгээр харуул. «Хамт уншъя» үлгэрийг хамт чанга унш. Шат бүрийн «▶ YouTube» хэсэгт хүүхдийн дуу, хүүхэлдэй бий."],
    ["10","Нэмэлт үгс ба үнэгүй материал","Шат бүрийн доод хэсэгт «📗 Нэмэлт үгсийн сан» бий: олон улсын түгээмэл үгсийн жагсаалтаас нэмсэн үгс. Үндсэн хичээлтэйгээ зэрэгцүүлэн өдөрт нэгийг үз. Хэлний хуудасны «📚 Үнэгүй материал» хэсэгт толь, сурах бичиг, хүүхдийн үлгэрийн ном бий."],
-   ["11","Дуу гарахгүй бол","Утасны Тохиргоо → «Текстээс яриа» (Text-to-speech) → Google хэлний өгөгдлөөс англи, солонгос, хятад дуу хоолойг татаж аваарай. Интернэт нэг удаа хэрэгтэй."]];
+   ["11","Хүний дуу ба утасны дуу","Ногоон 🗣️ товчтой үг бол бодит хүний уншсан бичлэг. Хөх 🔊 товчтой нь утасны дуу хоолой. Бичлэгүүд Wikimedia Commons-ийн сайн дурынхных (CC BY-SA ба нээлттэй лиценз)."],
+   ["12","Дуу гарахгүй бол","Утасны Тохиргоо → «Текстээс яриа» (Text-to-speech) → Google хэлний өгөгдлөөс англи, солонгос, хятад дуу хоолойг татаж аваарай. Интернэт нэг удаа хэрэгтэй."]];
   var lv=LEVELS.map(function(L){return '<p><b>'+L[0]+'. '+e(L[1])+'</b> — '+e(L[2].replace("{exam}","IELTS/TOEIC, TOPIK, HSK"))+'</p>'}).join("");
   app.innerHTML='<button class="lg-bk" id="lgB">‹ Хэл сурах</button><h2 class="lg-h">🧭 Яаж сурах вэ?</h2><p class="lg-sub">Багшгүйгээр, хэл огт мэдэхгүй хүн ч эндээс өөрөө сурч болно. Доорх дарааллыг дагаарай.</p>'+
    G.map(function(g){return '<div class="lg-story"><div class="lg-st"><span class="lg-num">'+g[0]+'</span><b>'+e(g[1])+'</b></div><p style="margin:10px 0 0;line-height:1.6">'+e(g[2])+'</p></div>'}).join("")+
@@ -219,7 +230,7 @@ function lessons(d){var k=S.k,v=S.v,LV=LEVELS[v-1],m=META[k],nw=0,nx=0,ft=firstT
 function firstTodo(k,v,d){for(var i=0;i<d.lessons.length;i++){if(isX(d.lessons[i]))continue;var p=got(k,v,i);if(!p||p.b<70)return i}for(i=0;i<d.lessons.length;i++){var q=got(k,v,i);if(!q||q.b<70)return i}return -1}
 function isLong(t){return String(t).length>(S.k==="en"?28:12)}
 function row(it,j,kind){var long=isLong(it[0]);return '<div class="lg-row" data-'+kind+'="'+j+'">'+(kind==="dl"?'<span class="lg-spk">'+e(it.spk)+'</span>':'')+(it[5]?'<span class="lg-img">'+it[5]+'</span>':'')+'<div class="lg-gr"><div class="lg-f'+(long?' lg-long':'')+'" lang="'+META[S.k].voice+'">'+e(it[0])+'</div>'+(it[1]?'<div class="lg-r">'+e(it[1])+'</div>':'')+
-  '<div class="lg-p"><span>Дуудлага:</span> '+e(it[2])+'</div><div class="lg-m">'+e(it[3])+'</div>'+(it[4]?'<div class="lg-ref">'+e(it[4])+'</div>':'')+'</div><button class="lg-ic" aria-label="Сонсох">🔊</button></div>'}
+  '<div class="lg-p"><span>Дуудлага:</span> '+e(it[2])+'</div><div class="lg-m">'+e(it[3])+'</div>'+(it[4]?'<div class="lg-ref">'+e(it[4])+'</div>':'')+'</div><button class="lg-ic'+(auFile(it[0])?' lg-hu" aria-label="Хүний дуу сонсох" title="Хүний дуу">🗣️':'" aria-label="Сонсох">🔊')+'</button></div>'}
 function qOrder(q){var a=[];for(var i=1;i<q.length;i++)a.push(i);return shuf(a)}
 function dl(L){return L.d.map(function(x){var o=[x[1],x[2],x[3],x[4]];o.spk=x[0];return o})}
 
