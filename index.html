@@ -59,6 +59,8 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 .avb img{width:100%;height:100%;object-fit:cover;display:block}
 .avb span{line-height:1}
 .ib.sm svg{display:block}
+.avw{position:relative;flex:none}
+.fbadge{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);background:#fff;color:#b3320f;border-radius:999px;padding:1px 7px;font:800 13px/1.35 "Noto Sans",sans-serif;white-space:nowrap;box-shadow:0 2px 6px #0005;pointer-events:none}
 @media(max-width:430px){.ib.sm{width:48px;min-height:52px}.bar .wrap{gap:8px}.avb{width:48px;height:48px;font-size:.95rem}.mtxt{display:none}}
 @media(max-width:340px){.brand .logo{width:40px!important;height:40px!important}.brand .logo img{width:36px!important;height:36px!important}}
 </style>
@@ -75,7 +77,7 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
   <button class="ib" id="menuBtn" aria-expanded="false" aria-controls="drawer">
     <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg><span class="mtxt">Цэс</span>
   </button>
-  <button class="avb" id="avBtn" aria-label="Миний профайл" aria-controls="v-profile"><span>?</span></button>
+  <div class="avw"><button class="avb" id="avBtn" aria-label="Миний профайл" aria-controls="v-profile"><span>?</span></button><span class="fbadge" id="fireBadge" aria-hidden="true" data-notr hidden></span></div>
 </div></header>
 <div class="notice" id="notice" hidden></div>
 
@@ -194,7 +196,18 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 .tile.wide small{color:#d6ebe8}
 .tile.wide blockquote{margin:0;font:600 1.1rem/1.4 "Noto Serif",serif}
 </style>
+  <style>
+.firecard{display:flex;gap:14px;align-items:center;margin:26px 0 0;padding:14px 18px;border-radius:22px;background:var(--card);border:2px solid var(--line)}
+.firecard .fi{font-size:2.6rem;line-height:1;flex:none}
+.firecard .ft{flex:1;min-width:0}
+.firecard b{display:block;font-size:1.15rem;line-height:1.25}
+.firecard small{display:block;color:var(--soft);font-size:.82rem;line-height:1.35}
+.fdays{display:flex;gap:5px;margin-top:8px}
+.fdays i{flex:1 1 0;max-width:38px;text-align:center;font:700 13px/26px "Noto Sans",sans-serif;border-radius:9px;background:var(--tint);color:var(--soft)}
+.fdays i.on{background:#c2410c;color:#fff}
+</style>
   <div class="wrap">
+    <section class="firecard" id="fireCard" hidden><span class="fi" aria-hidden="true">🔥</span><div class="ft"><b id="fireN"></b><small id="fireBest"></small><div class="fdays" id="fireDays" aria-hidden="true"></div></div></section>
     <section class="soon" id="soonBox" hidden><div class="soonh"><h2>Удахгүй болох</h2><a href="#calendar">Календарь ›</a></div><div class="elist" id="soon"></div></section>
     <div class="tiles" id="tiles"></div>
   </div>
@@ -629,6 +642,22 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 .chl.done b{text-decoration:line-through;color:var(--soft)}
 .chbar{height:14px;border-radius:999px;background:var(--tint);overflow:hidden;margin:12px 0 0}
 .chbar i{display:block;height:100%;background:linear-gradient(90deg,#1f8a5b,#7fd6d6);width:0;transition:width .3s}
+.chl .pt{display:inline-block;color:#8a4b00;background:#ffe9c2;border-radius:999px;padding:1px 9px;font-weight:700;font-size:.76rem;margin-top:4px}
+.chl.done .dn{color:light-dark(#1f7a4f,#7fd6a8);font-weight:700}
+.chme{background:var(--deep);color:#fff;border-radius:14px;padding:10px 14px;font-weight:700;margin:0 0 10px}
+.chr{border-bottom:2px solid var(--line)}
+.chr summary{display:flex;align-items:center;gap:12px;padding:12px 4px;cursor:pointer;list-style:none;min-height:64px}
+.chr summary::-webkit-details-marker{display:none}
+.chr .pl{flex:none;width:44px;text-align:center;font-weight:800;font-size:1.05rem}
+.chr .pl.md{font-size:1.7rem;line-height:1}
+.chr .nm{flex:1;min-width:0;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.chr small{display:block;color:var(--soft);font-size:.8rem;font-weight:600;line-height:1.35}
+.chr .sc{flex:none;font-weight:800;color:light-dark(#1f7a4f,#7fd6a8)}
+.chr.me{background:var(--tint);border-radius:14px}
+.chr ul{list-style:none;margin:0;padding:0 8px 12px 60px}
+.chr li{font-size:.9rem;line-height:1.4;padding:5px 0}
+.chr li.off{color:var(--soft)}
+.chmore{display:block;width:100%;min-height:54px;margin-top:10px;border-radius:14px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:700;font-size:1rem;cursor:pointer}
 .chtx{display:flex;justify-content:space-between;font-size:.82rem;color:var(--soft);margin-top:6px;font-weight:700}
 </style>
 <main id="v-games" class="view" hidden><div class="wrap page">
@@ -642,10 +671,17 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
   </section>
   <section class="gbox">
     <h3>Challenge</h3>
-    <p class="glead">Сонгосон challenge-ээ хийж дуусгаад дарж тэмдэглээрэй. Энэ утсан дээр хадгалагдана.</p>
+    <p class="glead" id="chLead">Сонгосон challenge-ээ хийж дуусгаад дарж тэмдэглээрэй. Энэ утсан дээр хадгалагдана.</p>
     <div id="chList"></div>
     <div class="chbar"><i id="chBar"></i></div>
     <div class="chtx"><span>Биелэлт</span><span id="chNum">0/0</span></div>
+  </section>
+  <section class="gbox" id="chBox" hidden>
+    <h3>🏆 <span>Challenge-ийн байр</span></h3>
+    <p class="glead">Сүүлийн 3 challenge-ийг түрүүлж дуусгасан нь дээгүүр байна. Шинэ challenge нэмэгдэхэд хамгийн эхнийх нь оноо хасагдана. Нэр дээр дарж түүхийг нь үзнэ.</p>
+    <div class="chme" id="chMe" hidden></div>
+    <div id="chBoard"></div>
+    <button type="button" class="chmore" id="chMore" hidden>Бусад байрыг харах</button>
   </section>
 </div></main>
 
@@ -980,7 +1016,7 @@ function route(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v="home";
   document.querySelectorAll("#nav a").forEach(a=>{if(a.dataset.k===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   if(v==="admin")showAdmin();
   if(v==="profile")renderProfile();
-  if(v==="games")renderGames();
+  if(v==="games"){renderGames();chLoad()}
   if(v==="read")renderReader();
   if(v==="tbook")renderTBook();
   if(v==="lang"){if(window.renderLang)renderLang();else{const s=document.createElement("script");s.src="lang/lang.js";document.head.appendChild(s)}}
@@ -1493,7 +1529,7 @@ async function doSync(manual){if(syncing)return;syncing=true;let msg="";
   try{
     if(!API())throw "noapi";
     const j=JSON.parse(await http("GET",API()+"?t="+token()));
-    if(j.ok){unlockApp();applyCfg(j.cfg);if(j.me)setMe(j.me);renderAvatar();msg="Шинэчиллээ ✓"}
+    if(j.ok){unlockApp();applyCfg(j.cfg);if(j.me){setMe(j.me);fireMerge(j.me);if(location.hash==="#games"){renderGames();chLoad()}}renderAvatar();msg="Шинэчиллээ ✓"}
     else{lockApp(j.status||"none");msg=""}}
   catch(e){msg="Шинэчилж чадсангүй. Интернэтээ шалгана уу.";
     if(!approved()){lockApp(ls.get("elimAsked")==="1"?"Хүлээгдэж":"none");$("gMsg").textContent=$("gMsg2").textContent="Интернэтэд холбогдоогүй байна."}}
@@ -1683,7 +1719,7 @@ function buildForm(){
    SEC("gallery","Зургийн цомог",`<div class="fld"><span>Цомгийн нэр: шинэ цомог үүсгэх бол нэрийг бичнэ, байгаа цомогт нэмэх бол доороос дарж сонгоно</span><input id="galAlbum" list="albs" placeholder="Жишээ: Зул сар 2026" value="${esc(window.__galLast||"")}"><datalist id="albs">${albums.map(a=>`<option value="${esc(a)}">`).join("")}</datalist></div><div id="albChips" data-notr style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px">${albums.map(a=>`<button type="button" data-alb="${esc(a)}" style="padding:8px 12px;border:1px solid #0B3D47;border-radius:20px;background:#fff;color:#0B3D47;font-size:.95em">${esc(a)} (${d.gallery.filter(g=>g.album===a).length})</button>`).join("")}</div>
      <label class="btn pri up" style="display:inline-flex;align-items:center">+ Зураг нэмэх<input type="file" accept="image/*" multiple data-gal="1" hidden></label>
      <p class="sub" id="galMsg" style="margin-top:10px"></p>`+IMG("Цомгийн арын зураг","bg.gallery",d.bg.gallery)+list("gallery",""))+
-    SEC("games","Тоглоом, challenge",`<p class="sub">Гишүүд цэсний «Тоглоом, challenge» хэсэгт харна. Challenge-ийг гишүүн өөрөө тэмдэглэх ба зөвхөн өөрийн утсан дээр хадгалагдана.</p><h3 style="margin:6px 0 8px;font-size:1rem">Гэр бүлийн тоглоом</h3>`+list("games","Тоглоом нэмэх")+`<h3 style="margin:20px 0 8px;font-size:1rem">Challenge</h3>`+list("challenges","Challenge нэмэх"))+
+    SEC("games","Тоглоом, challenge",`<p class="sub">Гишүүд цэсний «Тоглоом, challenge» хэсэгт харна. Challenge-ийг гишүүн өөрөө тэмдэглэнэ; нэр, огноо нь бусад гишүүдэд харагдана. Байр нь хамгийн сүүлд нэмсэн 3 challenge-ээр тооцогдоно: шинийг нэмэхэд хамгийн эхнийх нь оноо хасагдана, түүх нь үлдэнэ. Хуучныг засаж шинэ болгохгүй, «Challenge нэмэх»-ээр нэмээрэй.</p><h3 style="margin:6px 0 8px;font-size:1rem">Гэр бүлийн тоглоом</h3>`+list("games","Тоглоом нэмэх")+`<h3 style="margin:20px 0 8px;font-size:1rem">Challenge</h3>`+list("challenges","Challenge нэмэх"))+
    SEC("pin","ПИН код солих",`<label class="fld"><span>Шинэ ПИН (4–8 оронтой тоо)</span><input id="newPin" type="password" inputmode="numeric"></label><button class="btn sec" type="button" id="savePin">Солих</button>`)+
    SEC("studypin","Библийн хичээлийн багшийн ПИН",`<p class="sub">Энэ ПИН-ээр нэвтэрсэн хүн зөвхөн Библийн хичээлийг нэмж, засна. Бусад тохиргоонд хандахгүй. Багш «Библийн хичээл» хуудасны доод талын «Багш: хичээл оруулах»-аар (эсвэл эхний дэлгэцийн «Админ / багш нэвтрэх»-ээр) нэвтэрнэ.</p>${studyPinSet==null?"":`<p class="sub"><b>${studyPinSet?"Багшийн ПИН тохируулсан ✓":"Багшийн ПИН тохируулаагүй байна"}</b></p>`}<label class="fld"><span>Багшийн шинэ ПИН (4–8 оронтой тоо, админы ПИН-ээс өөр)</span><input id="newStPin" type="password" inputmode="numeric"></label><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sec" type="button" id="saveStPin">Тохируулах</button>${studyPinSet?'<button class="btn sec" type="button" id="delStPin">Багшийн ПИН-ийг хаах</button>':""}</div>`);
   $("saveBtn").disabled=$("revertBtn").disabled=!dirty;
@@ -1822,7 +1858,7 @@ $("saveBtn").addEventListener("click",async()=>{
 $("syncNow").addEventListener("click",()=>{admMsg("Шинэчилж байна…",true);doSync(true)});
 /* ===== Хэл: Монгол / English / 한국어 ===== */
 const I18N={
-en:{"Хэл сурах":"Learn languages","Номын сан":"Library","Ном хайх…":"Search books…","Бүгд":"All","Унших":"Read","Олдсонгүй":"Nothing found","Одоогоор ном нэмэгдээгүй байна":"No books added yet","Сургаалт үгс":"Proverbs","Үүрийн залбирал":"Morning prayer","Өдөр бүрийн уншлага":"Daily reading","Магтан дуу":"Worship songs","Жилийн Библи унших":"Bible in a year","Ариун Библи":"Holy Bible","Дуу сонгоно уу":"Choose a song","YouTube-ээр нээх":"Open in YouTube","Одоогоор дуу нэмэгдээгүй байна":"No songs added yet","Өдөр бүр 2–3 бүлэг уншаад нэг жилд Библийг уншина. Сургаалт үгсийг сар бүр, Дуулалыг мягмар гарагийн үүрийн залбиралд уншина. Эхэлсэн өдрөөсөө тоологдоно.":"Read 2–3 chapters a day to read the Bible in a year. Proverbs is read every month and Psalms at Tuesday morning prayer. It counts from the day you start.","Өмнөх өдөр":"Previous day","Дараах өдөр":"Next day","Энэ өдрийнхийг бүгдийг уншсан":"Mark this day as read","Өнөөдөр рүү буцах":"Back to today","Ном бүрээр":"By book","Удахгүй болох":"Coming up","Календарь ›":"Calendar ›","Чуулганы календарь":"Church calendar","Сайнмэдээний багууд":"Evangelism teams","Залбирлын хүсэлт":"Prayer requests","Бүх үйл явдал нэг дор":"All events in one place","Хүсэлтээ илгээх":"Send your request","Өмнөх сар":"Previous month","Дараах сар":"Next month","Энэ сарын үйл явдлууд":"This month’s events","Энэ өдөр үйл явдал алга":"Nothing on this day","Энэ сард тусгай үйл явдал алга":"No special events this month","Үйл явдал":"Event","Сайнмэдээний баг":"Evangelism team","Мэдээ":"News","Мөргөл":"Service","Да":"Mo","Мя":"Tu","Лх":"We","Пү":"Th","Ба":"Fr","Бя":"Sa","Ня":"Su","Баг бүрийн үйл ажиллагаа, төлөвлөгөө":"Each team’s activities and plans","Ахлагч":"Leader","Төлөвлөгөө удахгүй":"Plans coming soon","Багуудын мэдээлэл удахгүй":"Team details coming soon","«Аливаа юмны төлөө залбирал, гуйлтаар Бурханд хүсэлтээ илэрхийл» — Филиппой 4:6":"“In every thing by prayer and supplication with thanksgiving let your requests be made known unto God” — Philippians 4:6","Юуны төлөө залбируулах вэ?":"What should we pray for?","Нэрээ нууцлах":"Keep my name private","Чуулганы гишүүдтэй хуваалцах":"Share with church members","Хуваалцахгүй бол зөвхөн удирдагчид харна.":"If not shared, only the leaders will see it.","Хамтдаа залбирцгаая":"Let’s pray together","Хариулагдсан":"Answered","Одоогоор хуваалцсан хүсэлт алга":"No shared requests yet","Хүсэлтээ бичнэ үү.":"Please write your request.","Таны хүсэлтийг хүлээж авлаа. Бид тантай хамт залбирна.":"We received your request. We will pray with you.","Илгээж чадсангүй.":"Could not send.","Нэрээ нууцалсан":"Anonymous","Цэс":"Menu","Үсэг томруулах":"Larger text","Нүүр хуудас":"Home","Нүүр":"Home","‹ Нүүр":"‹ Home","Хэл сонгох":"Language","Мөргөлүүд":"Past services","Групп рүү орох":"Go to group","Мөргөлөө сонгоно уу":"Choose a service","Одоогоор бичлэг алга":"No recordings yet","Одоо шууд дамжуулж байна":"Live now","Удахгүй шууд дамжуулна":"Live soon","Шууд үзэх":"Watch live","Хичээлийг нээх":"Open lesson","Материал нээх":"Open material","Видео үзэх":"Watch video","Админ / багш нэвтрэх":"Admin / teacher login","Үсгийн хэмжээ":"Text size","Жижиг":"Small","Дунд":"Medium","Том":"Large","Илүү том":"Larger","Хамгийн том":"Largest",
+en:{"Challenge-ийн байр":"Challenge ranking","Сүүлийн 3 challenge-ийг түрүүлж дуусгасан нь дээгүүр байна. Шинэ challenge нэмэгдэхэд хамгийн эхнийх нь оноо хасагдана. Нэр дээр дарж түүхийг нь үзнэ.":"Those who finish the latest 3 challenges first rank higher. When a new challenge is added, the oldest one stops counting. Tap a name to see the history.","Challenge-ээ хийж дуусгаад дарж тэмдэглээрэй. Таны нэр, дуусгасан огноо бусад гишүүдэд харагдана.":"Tick a challenge when you finish it. Your name and the date will be visible to other members.","Бусад байрыг харах":"Show more places","Байранд тооцно":"Counts for ranking","Дуусгасан":"Finished","Өмнө нь энэ утсанд тэмдэглэсэн. Дахин дарж бүртгүүлээрэй.":"Ticked earlier on this phone. Tap again to register it.","Өмнөх challenge-үүд":"Earlier challenges","оноо хасагдсан":"no longer counts","Ачаалж байна…":"Loading…","Одоогоор дуусгасан хүн алга. Та эхнийх нь болоорой!":"No one has finished yet. Be the first!","Хэл сурах":"Learn languages","Номын сан":"Library","Ном хайх…":"Search books…","Бүгд":"All","Унших":"Read","Олдсонгүй":"Nothing found","Одоогоор ном нэмэгдээгүй байна":"No books added yet","Сургаалт үгс":"Proverbs","Үүрийн залбирал":"Morning prayer","Өдөр бүрийн уншлага":"Daily reading","Магтан дуу":"Worship songs","Жилийн Библи унших":"Bible in a year","Ариун Библи":"Holy Bible","Дуу сонгоно уу":"Choose a song","YouTube-ээр нээх":"Open in YouTube","Одоогоор дуу нэмэгдээгүй байна":"No songs added yet","Өдөр бүр 2–3 бүлэг уншаад нэг жилд Библийг уншина. Сургаалт үгсийг сар бүр, Дуулалыг мягмар гарагийн үүрийн залбиралд уншина. Эхэлсэн өдрөөсөө тоологдоно.":"Read 2–3 chapters a day to read the Bible in a year. Proverbs is read every month and Psalms at Tuesday morning prayer. It counts from the day you start.","Өмнөх өдөр":"Previous day","Дараах өдөр":"Next day","Энэ өдрийнхийг бүгдийг уншсан":"Mark this day as read","Өнөөдөр рүү буцах":"Back to today","Ном бүрээр":"By book","Удахгүй болох":"Coming up","Календарь ›":"Calendar ›","Чуулганы календарь":"Church calendar","Сайнмэдээний багууд":"Evangelism teams","Залбирлын хүсэлт":"Prayer requests","Бүх үйл явдал нэг дор":"All events in one place","Хүсэлтээ илгээх":"Send your request","Өмнөх сар":"Previous month","Дараах сар":"Next month","Энэ сарын үйл явдлууд":"This month’s events","Энэ өдөр үйл явдал алга":"Nothing on this day","Энэ сард тусгай үйл явдал алга":"No special events this month","Үйл явдал":"Event","Сайнмэдээний баг":"Evangelism team","Мэдээ":"News","Мөргөл":"Service","Да":"Mo","Мя":"Tu","Лх":"We","Пү":"Th","Ба":"Fr","Бя":"Sa","Ня":"Su","Баг бүрийн үйл ажиллагаа, төлөвлөгөө":"Each team’s activities and plans","Ахлагч":"Leader","Төлөвлөгөө удахгүй":"Plans coming soon","Багуудын мэдээлэл удахгүй":"Team details coming soon","«Аливаа юмны төлөө залбирал, гуйлтаар Бурханд хүсэлтээ илэрхийл» — Филиппой 4:6":"“In every thing by prayer and supplication with thanksgiving let your requests be made known unto God” — Philippians 4:6","Юуны төлөө залбируулах вэ?":"What should we pray for?","Нэрээ нууцлах":"Keep my name private","Чуулганы гишүүдтэй хуваалцах":"Share with church members","Хуваалцахгүй бол зөвхөн удирдагчид харна.":"If not shared, only the leaders will see it.","Хамтдаа залбирцгаая":"Let’s pray together","Хариулагдсан":"Answered","Одоогоор хуваалцсан хүсэлт алга":"No shared requests yet","Хүсэлтээ бичнэ үү.":"Please write your request.","Таны хүсэлтийг хүлээж авлаа. Бид тантай хамт залбирна.":"We received your request. We will pray with you.","Илгээж чадсангүй.":"Could not send.","Нэрээ нууцалсан":"Anonymous","Цэс":"Menu","Үсэг томруулах":"Larger text","Нүүр хуудас":"Home","Нүүр":"Home","‹ Нүүр":"‹ Home","Хэл сонгох":"Language","Мөргөлүүд":"Past services","Групп рүү орох":"Go to group","Мөргөлөө сонгоно уу":"Choose a service","Одоогоор бичлэг алга":"No recordings yet","Одоо шууд дамжуулж байна":"Live now","Удахгүй шууд дамжуулна":"Live soon","Шууд үзэх":"Watch live","Хичээлийг нээх":"Open lesson","Материал нээх":"Open material","Видео үзэх":"Watch video","Админ / багш нэвтрэх":"Admin / teacher login","Үсгийн хэмжээ":"Text size","Жижиг":"Small","Дунд":"Medium","Том":"Large","Илүү том":"Larger","Хамгийн том":"Largest",
 "Мөргөлийн хуваарь":"Service schedule","Энэ жилийн үг":"Word of the year","Библийн хичээл":"Bible study","Мэдээ, зарлал":"News","Өргөл өргөх":"Give offering","Зургийн цомог":"Photo albums","Тусламж":"Help","Админ":"Admin","Хаах":"Close",
 "Монголын Ахлагчдын Чиглэлийн Чуулган":"Mongolian Presbyterian Church",
 "«Тэд Елимд ирэхэд тэнд усны арван хоёр ундарга, далан далдуу мод байсан бөгөөд тэнд усны дэргэд тэд буудаллав.» — Гэтлэл 15:27":"“And they came to Elim, where were twelve wells of water, and threescore and ten palm trees: and they encamped there by the waters.” — Exodus 15:27",
@@ -1849,7 +1885,7 @@ en:{"Хэл сурах":"Learn languages","Номын сан":"Library","Ном 
 "Чуулганы админ зөвшөөрсний дараа app нээгдэнэ. Түр хүлээнэ үү.":"The app will open once the church admin approves you. Please wait.","Хүсэлт зөвшөөрөгдсөнгүй":"Request not approved","Асуух зүйл байвал чуулганы үйлчлэгчтэй холбогдоно уу.":"If you have questions, please contact the church.",
 "Дахин шалгах":"Check again","Нэр, утсаа засах":"Edit name or phone","Админ нэвтрэх":"Admin login","Админы ПИН":"Admin PIN","Нэвтрэх":"Log in",
 "Нэрээ бичнэ үү.":"Please enter your name.","Утасны дугаараа бүтэн бичнэ үү.":"Please enter your full phone number.","Илгээж байна…":"Sending…","Шалгаж байна…":"Checking…","Одоохондоо зөвшөөрөгдөөгүй байна.":"Not approved yet.","Интернэтэд холбогдоогүй байна.":"No internet connection.","Түр хүлээгээд дахин оролдоно уу.":"Please wait and try again.","Нэр, утсаа шалгана уу.":"Please check your name and phone.","ПИН буруу.":"Wrong PIN.","Олон удаа буруу. 15 минутын дараа оролдоно уу.":"Too many attempts. Try again in 15 minutes."},
-ko:{"Хэл сурах":"외국어 배우기","Номын сан":"도서관","Ном хайх…":"책 검색…","Бүгд":"전체","Унших":"읽기","Олдсонгүй":"찾을 수 없습니다","Одоогоор ном нэмэгдээгүй байна":"아직 책이 없습니다","Сургаалт үгс":"잠언","Үүрийн залбирал":"새벽 기도","Өдөр бүрийн уншлага":"매일 읽기","Магтан дуу":"찬양","Жилийн Библи унших":"1년 성경 읽기","Ариун Библи":"성경","Дуу сонгоно уу":"찬양을 고르세요","YouTube-ээр нээх":"유튜브에서 열기","Одоогоор дуу нэмэгдээгүй байна":"아직 찬양이 없습니다","Өдөр бүр 2–3 бүлэг уншаад нэг жилд Библийг уншина. Сургаалт үгсийг сар бүр, Дуулалыг мягмар гарагийн үүрийн залбиралд уншина. Эхэлсэн өдрөөсөө тоологдоно.":"하루 2–3장씩 읽어 1년에 성경을 읽습니다. 잠언은 매달, 시편은 화요일 새벽 기도에 읽습니다. 시작한 날부터 셉니다.","Өмнөх өдөр":"이전 날","Дараах өдөр":"다음 날","Энэ өдрийнхийг бүгдийг уншсан":"이 날 분량 모두 읽음","Өнөөдөр рүү буцах":"오늘로 돌아가기","Ном бүрээр":"권별 보기","Удахгүй болох":"다가오는 일정","Календарь ›":"달력 ›","Чуулганы календарь":"교회 달력","Сайнмэдээний багууд":"전도팀","Залбирлын хүсэлт":"기도 요청","Бүх үйл явдал нэг дор":"모든 일정을 한눈에","Хүсэлтээ илгээх":"기도 요청 보내기","Өмнөх сар":"이전 달","Дараах сар":"다음 달","Энэ сарын үйл явдлууд":"이번 달 일정","Энэ өдөр үйл явдал алга":"이 날은 일정이 없습니다","Энэ сард тусгай үйл явдал алга":"이번 달 특별 일정이 없습니다","Үйл явдал":"행사","Сайнмэдээний баг":"전도팀","Мэдээ":"소식","Мөргөл":"예배","Да":"월","Мя":"화","Лх":"수","Пү":"목","Ба":"금","Бя":"토","Ня":"일","Баг бүрийн үйл ажиллагаа, төлөвлөгөө":"팀별 활동과 계획","Ахлагч":"팀장","Төлөвлөгөө удахгүй":"계획 곧 추가","Багуудын мэдээлэл удахгүй":"팀 정보 곧 추가","«Аливаа юмны төлөө залбирал, гуйлтаар Бурханд хүсэлтээ илэрхийл» — Филиппой 4:6":"«모든 일에 기도와 간구로 너희 구할 것을 하나님께 아뢰라» — 빌립보서 4:6","Юуны төлөө залбируулах вэ?":"무엇을 위해 기도할까요?","Нэрээ нууцлах":"이름 숨기기","Чуулганы гишүүдтэй хуваалцах":"교인들과 나누기","Хуваалцахгүй бол зөвхөн удирдагчид харна.":"나누지 않으면 교역자만 봅니다.","Хамтдаа залбирцгаая":"함께 기도해요","Хариулагдсан":"응답됨","Одоогоор хуваалцсан хүсэлт алга":"아직 나눈 기도 요청이 없습니다","Хүсэлтээ бичнэ үү.":"기도 요청을 적어 주세요.","Таны хүсэлтийг хүлээж авлаа. Бид тантай хамт залбирна.":"요청을 받았습니다. 함께 기도하겠습니다.","Илгээж чадсангүй.":"보내지 못했습니다.","Нэрээ нууцалсан":"익명","Цэс":"메뉴","Үсэг томруулах":"글자 크게","Нүүр хуудас":"홈","Нүүр":"홈","‹ Нүүр":"‹ 홈","Хэл сонгох":"언어","Мөргөлүүд":"예배 영상","Групп рүү орох":"그룹으로 가기","Мөргөлөө сонгоно уу":"예배를 고르세요","Одоогоор бичлэг алга":"아직 영상이 없습니다","Одоо шууд дамжуулж байна":"지금 생방송 중","Удахгүй шууд дамжуулна":"곧 생방송","Шууд үзэх":"생방송 보기","Хичээлийг нээх":"수업 열기","Материал нээх":"자료 열기","Видео үзэх":"영상 보기","Админ / багш нэвтрэх":"관리자 / 교사 로그인","Үсгийн хэмжээ":"글자 크기","Жижиг":"작게","Дунд":"보통","Том":"크게","Илүү том":"더 크게","Хамгийн том":"가장 크게",
+ko:{"Challenge-ийн байр":"챌린지 순위","Сүүлийн 3 challenge-ийг түрүүлж дуусгасан нь дээгүүр байна. Шинэ challenge нэмэгдэхэд хамгийн эхнийх нь оноо хасагдана. Нэр дээр дарж түүхийг нь үзнэ.":"최근 챌린지 3개를 먼저 끝낸 사람이 위에 있습니다. 새 챌린지가 추가되면 가장 오래된 것은 점수에서 빠집니다. 이름을 누르면 기록을 볼 수 있습니다.","Challenge-ээ хийж дуусгаад дарж тэмдэглээрэй. Таны нэр, дуусгасан огноо бусад гишүүдэд харагдана.":"챌린지를 끝내면 눌러서 표시하세요. 이름과 완료 날짜가 다른 교인에게 보입니다.","Бусад байрыг харах":"순위 더 보기","Байранд тооцно":"순위에 반영","Дуусгасан":"완료","Өмнө нь энэ утсанд тэмдэглэсэн. Дахин дарж бүртгүүлээрэй.":"전에 이 휴대폰에 표시했습니다. 다시 눌러 등록하세요.","Өмнөх challenge-үүд":"이전 챌린지","оноо хасагдсан":"점수 제외","Ачаалж байна…":"불러오는 중…","Одоогоор дуусгасан хүн алга. Та эхнийх нь болоорой!":"아직 완료한 사람이 없습니다. 첫 번째가 되어 보세요!","Хэл сурах":"외국어 배우기","Номын сан":"도서관","Ном хайх…":"책 검색…","Бүгд":"전체","Унших":"읽기","Олдсонгүй":"찾을 수 없습니다","Одоогоор ном нэмэгдээгүй байна":"아직 책이 없습니다","Сургаалт үгс":"잠언","Үүрийн залбирал":"새벽 기도","Өдөр бүрийн уншлага":"매일 읽기","Магтан дуу":"찬양","Жилийн Библи унших":"1년 성경 읽기","Ариун Библи":"성경","Дуу сонгоно уу":"찬양을 고르세요","YouTube-ээр нээх":"유튜브에서 열기","Одоогоор дуу нэмэгдээгүй байна":"아직 찬양이 없습니다","Өдөр бүр 2–3 бүлэг уншаад нэг жилд Библийг уншина. Сургаалт үгсийг сар бүр, Дуулалыг мягмар гарагийн үүрийн залбиралд уншина. Эхэлсэн өдрөөсөө тоологдоно.":"하루 2–3장씩 읽어 1년에 성경을 읽습니다. 잠언은 매달, 시편은 화요일 새벽 기도에 읽습니다. 시작한 날부터 셉니다.","Өмнөх өдөр":"이전 날","Дараах өдөр":"다음 날","Энэ өдрийнхийг бүгдийг уншсан":"이 날 분량 모두 읽음","Өнөөдөр рүү буцах":"오늘로 돌아가기","Ном бүрээр":"권별 보기","Удахгүй болох":"다가오는 일정","Календарь ›":"달력 ›","Чуулганы календарь":"교회 달력","Сайнмэдээний багууд":"전도팀","Залбирлын хүсэлт":"기도 요청","Бүх үйл явдал нэг дор":"모든 일정을 한눈에","Хүсэлтээ илгээх":"기도 요청 보내기","Өмнөх сар":"이전 달","Дараах сар":"다음 달","Энэ сарын үйл явдлууд":"이번 달 일정","Энэ өдөр үйл явдал алга":"이 날은 일정이 없습니다","Энэ сард тусгай үйл явдал алга":"이번 달 특별 일정이 없습니다","Үйл явдал":"행사","Сайнмэдээний баг":"전도팀","Мэдээ":"소식","Мөргөл":"예배","Да":"월","Мя":"화","Лх":"수","Пү":"목","Ба":"금","Бя":"토","Ня":"일","Баг бүрийн үйл ажиллагаа, төлөвлөгөө":"팀별 활동과 계획","Ахлагч":"팀장","Төлөвлөгөө удахгүй":"계획 곧 추가","Багуудын мэдээлэл удахгүй":"팀 정보 곧 추가","«Аливаа юмны төлөө залбирал, гуйлтаар Бурханд хүсэлтээ илэрхийл» — Филиппой 4:6":"«모든 일에 기도와 간구로 너희 구할 것을 하나님께 아뢰라» — 빌립보서 4:6","Юуны төлөө залбируулах вэ?":"무엇을 위해 기도할까요?","Нэрээ нууцлах":"이름 숨기기","Чуулганы гишүүдтэй хуваалцах":"교인들과 나누기","Хуваалцахгүй бол зөвхөн удирдагчид харна.":"나누지 않으면 교역자만 봅니다.","Хамтдаа залбирцгаая":"함께 기도해요","Хариулагдсан":"응답됨","Одоогоор хуваалцсан хүсэлт алга":"아직 나눈 기도 요청이 없습니다","Хүсэлтээ бичнэ үү.":"기도 요청을 적어 주세요.","Таны хүсэлтийг хүлээж авлаа. Бид тантай хамт залбирна.":"요청을 받았습니다. 함께 기도하겠습니다.","Илгээж чадсангүй.":"보내지 못했습니다.","Нэрээ нууцалсан":"익명","Цэс":"메뉴","Үсэг томруулах":"글자 크게","Нүүр хуудас":"홈","Нүүр":"홈","‹ Нүүр":"‹ 홈","Хэл сонгох":"언어","Мөргөлүүд":"예배 영상","Групп рүү орох":"그룹으로 가기","Мөргөлөө сонгоно уу":"예배를 고르세요","Одоогоор бичлэг алга":"아직 영상이 없습니다","Одоо шууд дамжуулж байна":"지금 생방송 중","Удахгүй шууд дамжуулна":"곧 생방송","Шууд үзэх":"생방송 보기","Хичээлийг нээх":"수업 열기","Материал нээх":"자료 열기","Видео үзэх":"영상 보기","Админ / багш нэвтрэх":"관리자 / 교사 로그인","Үсгийн хэмжээ":"글자 크기","Жижиг":"작게","Дунд":"보통","Том":"크게","Илүү том":"더 크게","Хамгийн том":"가장 크게",
 "Мөргөлийн хуваарь":"예배 시간표","Энэ жилийн үг":"올해의 말씀","Библийн хичээл":"성경 공부","Мэдээ, зарлал":"소식·광고","Өргөл өргөх":"헌금하기","Зургийн цомог":"사진첩","Тусламж":"도움말","Админ":"관리자","Хаах":"닫기",
 "Монголын Ахлагчдын Чиглэлийн Чуулган":"몽골 장로교회",
 "«Тэд Елимд ирэхэд тэнд усны арван хоёр ундарга, далан далдуу мод байсан бөгөөд тэнд усны дэргэд тэд буудаллав.» — Гэтлэл 15:27":"«그들이 엘림에 이르니 거기 물샘 열둘과 종려 칠십 주가 있는지라 거기서 그들이 물 곁에 장막을 치니라» — 출애굽기 15:27",
@@ -1879,6 +1915,10 @@ ko:{"Хэл сурах":"외국어 배우기","Номын сан":"도서관","�
 };
 const MON_EN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const PATS=[
+ [/^(\d+) өдөр дараалан орлоо$/,{en:m=>`${m[1]}-day streak`,ko:m=>`${m[1]}일 연속 접속`}],
+ [/^Хамгийн урт нь: (\d+) өдөр$/,{en:m=>`Longest: ${m[1]} day${m[1]==1?"":"s"}`,ko:m=>`최고 기록: ${m[1]}일`}],
+ [/^Таны байр: (\d+)$/,{en:m=>`Your place: ${m[1]}`,ko:m=>`내 순위: ${m[1]}위`}],
+ [/^Нийт (\d+) challenge$/,{en:m=>`${m[1]} challenge${m[1]==1?"":"s"} in total`,ko:m=>`총 ${m[1]}개 챌린지`}],
  [/^(\d{4}) оны (\d+)-р сар$/,{en:m=>`${MON_EN[m[2]-1]} ${m[1]}`,ko:m=>`${m[1]}년 ${m[2]}월`}],
  [/^(\d+) ном$/,{en:m=>`${m[1]} book${m[1]==1?"":"s"}`,ko:m=>`책 ${m[1]}권`}],
  [/^(\d+) бичлэг$/,{en:m=>`${m[1]} recording${m[1]==1?"":"s"}`,ko:m=>`영상 ${m[1]}개`}],
@@ -2010,16 +2050,67 @@ $("pLeave").addEventListener("click",()=>{if(!confirm("Энэ утсаас га�
 $("avBtn").addEventListener("click",()=>{location.hash="profile"});
 renderAvatar();
 
+/* ===== 🔥 Дараалсан өдөр: утсанд тоолж, серверийн ирцтэй нийлүүлнэ ===== */
+const dayNo=s=>{const [y,m,d]=String(s||"").split("-").map(Number);return y?Math.round(Date.UTC(y,m-1,d)/864e5):0};
+function fireGet(){let f=null;try{f=JSON.parse(ls.get("elimFire")||"null")}catch(e){}return f&&f.last?f:{last:"",n:0,best:0}}
+function firePut(f){f.best=Math.max(f.best||0,f.n);ls.set("elimFire",JSON.stringify(f));renderFire()}
+function fireTouch(){if(document.hidden||!approved())return;const f=fireGet(),t=dkey(new Date()),g=dayNo(t)-dayNo(f.last);
+  if(g===0)return;f.n=g===1?f.n+1:1;f.last=t;firePut(f)}
+function fireMerge(m){const f=fireGet(),n=Number(m.streak)||0;
+  if(n&&m.streakD){const g=dayNo(f.last)-dayNo(m.streakD);
+    if(g<0){f.last=m.streakD;f.n=n}else if(g<=f.n)f.n=Math.max(f.n,n+g)}
+  f.best=Math.max(f.best||0,Number(m.best)||0);if(f.last)firePut(f);fireTouch()}
+function renderFire(){const f=fireGet(),now=new Date(),ok=f.n>0&&dayNo(dkey(now))-dayNo(f.last)<=1&&approved();
+  $("fireCard").hidden=$("fireBadge").hidden=!ok;if(!ok)return;
+  $("fireBadge").textContent="🔥"+f.n;$("fireN").textContent=f.n+" өдөр дараалан орлоо";$("fireBest").textContent="Хамгийн урт нь: "+f.best+" өдөр";
+  const end=dayNo(f.last);let h="";
+  for(let i=6;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i),k=end-dayNo(dkey(d));h+=`<i class="${k>=0&&k<f.n?"on":""}">${d.getDate()}</i>`}
+  $("fireDays").innerHTML=h}
+document.addEventListener("visibilitychange",fireTouch);setInterval(fireTouch,60000);
+renderFire();fireTouch();
+
 /* ===== Тоглоом, challenge ===== */
 function chState(){try{return JSON.parse(ls.get("elimCh")||"{}")||{}}catch(e){return{}}}
 function chSet(t,v){const o=chState();if(v)o[t]=1;else delete o[t];ls.set("elimCh",JSON.stringify(o))}
+/* Байр, түүх серверт хадгалагдана. ME.ch байхгүй (хуучин сервер) бол шинэ action дуудахгүй: ПИН-ийн буруу оролдлогод тоологдоно. */
+var CB=(()=>{try{return JSON.parse(ls.get("elimChB")||"null")}catch(e){return null}})(),chShown=10,chBusy=false;
+const chOn=()=>!!(ME&&ME.ch&&approved()&&API());
+const chDay=d=>{const x=ymd(String(d).slice(0,10));return !x?"":x.getFullYear()===new Date().getFullYear()?`${x.getMonth()+1}-р сарын ${x.getDate()}`:`${x.getFullYear()}.${pad(x.getMonth()+1)}.${pad(x.getDate())}`};
+const chMine=()=>{const o={},m=CB&&CB.list.find(p=>p.me);if(m)m.h.forEach(h=>{o[h.i]=h.d});return o};
 function renderGames(){const gl=$("gameList"),cl=$("chList");if(!gl||!cl)return;
-  const G=cfg.games||[],C=cfg.challenges||[],st=chState();
+  const G=cfg.games||[],C=cfg.challenges||[],st=chState(),on=chOn(),mine=on?chMine():{},key=c=>c.id||c.title;
   gl.innerHTML=G.map(g=>`<div class="game"><h4>${esc(g.name)}</h4>${g.desc?`<p>${esc(g.desc)}</p>`:""}${g.link?`<button type="button" class="glink" data-gl="${esc(g.link)}">Тоглох ›</button>`:""}</div>`).join("")||'<p class="glead">Одоогоор тоглоом нэмэгдээгүй. Удахгүй нэмнэ.</p>';
-  cl.innerHTML=C.map(c=>`<label class="chl${st[c.title]?" done":""}"><input type="checkbox" data-ch="${esc(c.title)}" ${st[c.title]?"checked":""}><span><b>${esc(c.title)}</b><small>${esc(c.desc||"")}</small></span></label>`).join("")||'<p class="glead">Одоогоор challenge алга.</p>';
-  const n=C.filter(c=>st[c.title]).length,pc=C.length;
-  $("chBar").style.width=(pc?Math.round(n/pc*100):0)+"%";$("chNum").textContent=n+"/"+pc}
-$("chList").addEventListener("change",e=>{const i=e.target.closest("[data-ch]");if(!i)return;chSet(i.dataset.ch,i.checked);renderGames()});
+  const dn=c=>on?!!mine[key(c)]:!!st[c.title];
+  $("chLead").textContent=on?"Challenge-ээ хийж дуусгаад дарж тэмдэглээрэй. Таны нэр, дуусгасан огноо бусад гишүүдэд харагдана.":"Сонгосон challenge-ээ хийж дуусгаад дарж тэмдэглээрэй. Энэ утсан дээр хадгалагдана.";
+  cl.innerHTML=C.map(c=>{const d=dn(c),k=key(c),at=mine[k]||"",lock=on&&(chBusy||!CB||(d&&at.slice(0,10)!==CB.today));
+    return `<label class="chl${d?" done":""}"><input type="checkbox" data-ch="${esc(on?k:c.title)}" ${d?"checked":""} ${lock?"disabled":""}><span><b>${esc(c.title)}</b><small>${esc(c.desc||"")}</small>${on&&d?`<small class="dn"><span>Дуусгасан</span>: <span>${chDay(at)}</span></small>`:""}${on&&!d&&st[c.title]?'<small>Өмнө нь энэ утсанд тэмдэглэсэн. Дахин дарж бүртгүүлээрэй.</small>':""}${on&&CB&&CB.win.includes(k)?'<span class="pt">Байранд тооцно</span>':""}</span></label>`}).join("")||'<p class="glead">Одоогоор challenge алга.</p>';
+  const n=C.filter(dn).length,pc=C.length;
+  $("chBar").style.width=(pc?Math.round(n/pc*100):0)+"%";$("chNum").textContent=n+"/"+pc;
+  renderBoard()}
+function chRow(p){const md=["","🥇","🥈","🥉"][p.p]||"",need=CB.win.length;
+  return `<details class="chr${p.me?" me":""}"><summary><span class="pl${md?" md":""}">${md||p.p||"–"}</span><span class="nm"><span data-notr>${esc(p.name)}</span><small>${p.n?`<span>${chDay(p.at)}</span>, ${esc(p.at.slice(11))}`:"<span>Өмнөх challenge-үүд</span>"} · <span>Нийт ${p.h.length} challenge</span></small></span><span class="sc">${p.n}/${need}</span></summary><ul>${p.h.map(h=>`<li class="${h.w?"":"off"}">✓ <span>${esc(h.t)}</span><small><span>${chDay(h.d)}</span>, ${esc(h.d.slice(11))}${h.w?"":" · <span>оноо хасагдсан</span>"}</small></li>`).join("")}</ul></details>`}
+var chIO=window.IntersectionObserver?new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))chMoreRows()}):null;
+function chFoot(){const b=$("chMore"),more=!!CB&&CB.list.length>chShown;b.hidden=!more;if(chIO){chIO.unobserve(b);if(more)chIO.observe(b)}}
+function chMoreRows(){if(!CB||CB.list.length<=chShown)return;
+  $("chBoard").insertAdjacentHTML("beforeend",CB.list.slice(chShown,chShown+10).map(chRow).join(""));chShown+=10;chFoot()}
+$("chMore").addEventListener("click",chMoreRows);
+function renderBoard(){const on=chOn();$("chBox").hidden=!on;if(!on)return;
+  const L=CB?CB.list:[],me=L.find(p=>p.me);
+  $("chMe").hidden=!(me&&me.p);if(me&&me.p)$("chMe").innerHTML=`<span>Таны байр: ${me.p}</span>`;
+  $("chBoard").innerHTML=!CB?'<p class="glead">Ачаалж байна…</p>':L.slice(0,chShown).map(chRow).join("")||'<p class="glead">Одоогоор дуусгасан хүн алга. Та эхнийх нь болоорой!</p>';
+  chFoot()}
+function chPut(j){CB={today:j.today,win:j.win,list:j.list};ls.set("elimChB",JSON.stringify(CB))}
+async function chLoad(){if(!chOn()||chBusy)return;chShown=10;
+  try{const j=await api({action:"chboard",token:token()});if(j.ok&&!chBusy){chPut(j);renderGames()}}
+  catch(e){if(!CB)$("chBoard").innerHTML='<p class="glead">Интернэтэд холбогдоогүй байна.</p>'}}
+$("chList").addEventListener("change",async e=>{const i=e.target.closest("[data-ch]");if(!i)return;
+  if(!chOn()){chSet(i.dataset.ch,i.checked);renderGames();return}
+  if(chBusy)return;chBusy=true;const undo=!i.checked;let err="";
+  $("chList").querySelectorAll("input").forEach(x=>{x.disabled=true});
+  try{const j=await api({action:"chset",token:token(),id:i.dataset.ch,undo});
+    if(j.ok)chPut(j);else err=j.error==="member"?"Таны гишүүнчлэл баталгаажаагүй байна.":"Хадгалж чадсангүй. Дахин оролдоно уу."}
+  catch(x){err="Интернэтэд холбогдоогүй байна."}
+  chBusy=false;renderGames();if(err)alert(tr(err))});
 $("gameList").addEventListener("click",e=>{const b=e.target.closest("[data-gl]");if(b)openOut(b.dataset.gl)});
 
 /* ===== Санал, хүсэлт ===== */
@@ -2035,7 +2126,7 @@ $("ideaSend").addEventListener("click",async()=>{const t=$("ideaTx").value.trim(
 route();
 
 // ==== Шинэ зүйлийн мэдэгдэл ба өглөөний сануулга ====
-var WHATSNEW=[{id:1,d:"2026-12-18",t:["Номын сан: Хайделбергийн, Вестминстерийн катехизм, Белжигийн өчил, Дортын тогтоол, Вестминстерийн итгэлийн тунхаг (35 бүлэг), Сиббс «Хагарсан зэгс», Бакстер «Шинэчлэгдсэн хоньчин» орчуулагдсан (ноорог).","«Жилийн Библи унших» хэсэгт өглөөний сануулга асаах сонголт нэмэгдлээ (зөвхөн Android апп)."]}];
+var WHATSNEW=[{id:1,d:"2026-12-18",t:["Номын сан: Хайделбергийн, Вестминстерийн катехизм, Белжигийн өчил, Дортын тогтоол, Вестминстерийн итгэлийн тунхаг (35 бүлэг), Сиббс «Хагарсан зэгс», Бакстер «Шинэчлэгдсэн хоньчин» орчуулагдсан (ноорог).","«Жилийн Библи унших» хэсэгт өглөөний сануулга асаах сонголт нэмэгдлээ (зөвхөн Android апп)."]},{id:2,d:"2026-12-23",t:["🔥 Аппад хэдэн өдөр дараалан орсноо нүүр хуудсанд харна.","🏆 «Тоглоом, challenge» хэсэгт challenge-ийн байр нэмэгдлээ: хэн, хэзээ, хэдийг дуусгасан нь бүх гишүүнд харагдана."]}];
 (function(){
   var chk=$("remChk"),row=$("remRow");
   if(window.Native&&Native.setMorning){row.style.display="flex";chk.checked=!!Native.getMorning();chk.onchange=function(){Native.setMorning(chk.checked)}}
