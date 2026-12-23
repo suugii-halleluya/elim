@@ -782,6 +782,12 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
       </div>
       <p class="psub" style="margin:12px 0 0">Админ таны бүх мэдээллийг үргэлж харна. Бусад гишүүн утасны дугаарыг та зөвшөөрсөн үед л харна.</p>
     </section>
+    <section class="pbox" data-notr>
+      <h3>Ариун Библи (АБ2019) татаж авах</h3>
+      <p class="psub" id="bdlTx">Библийг бүтнээр нь утсандаа нэг удаа татвал интернэтгүйгээр, хүлээлгүй уншина.</p>
+      <div style="height:10px;background:#e3ecee;border-radius:6px;overflow:hidden;margin:10px 0"><div id="bdlBar" style="height:100%;width:0;background:#0B3D47;transition:width .3s"></div></div>
+      <button class="pleave" id="bdlBtn" type="button" style="background:#0B3D47;color:#fff;border-color:#0B3D47">Татаж авах</button>
+    </section>
     <section class="pbox">
       <h3>Аюулгүй байдал</h3>
       <div class="prow"><div class="ptx">Гишүүнчлэлийн огноо<small>Энэ утас бүртгэгдсэн</small></div><div class="pval" id="meSince2">—</div></div>
@@ -1258,6 +1264,9 @@ function bibRemote(bi){const key="mn"+bi;
     if(!approved()||!API())throw new Error("nodata");
     return api({action:"bible",token:token(),book:bi+1}).then(j=>{if(!j||!j.ok||!j.d)throw new Error("nodata");bibIdb("put",key,j.d).catch(()=>{});return JSON.parse(j.d)})})}
 function bibLoad(l,bi){const k=l+bi;if(BIB[k])return Promise.resolve(BIB[k]);
+  if(l==="mn")return bibIdb("get","mn"+bi).catch(()=>null).then(c=>{if(c){try{const d=JSON.parse(c);BIB[k]=d;return d}catch(e){}}return bibLoad0(l,bi)});
+  return bibLoad0(l,bi)}
+function bibLoad0(l,bi){const k=l+bi;
   return new Promise((ok,no)=>{if(BIBW[k]){BIBW[k].push([ok,no]);return}BIBW[k]=[[ok,no]];const s=document.createElement("script");s.src=`bible/${l}/${bi+1}.js`;
     const fail=()=>{BIBNO=true;(BIBW[k]||[]).forEach(f=>f[1](new Error("nodata")));delete BIBW[k]};
     s.onload=()=>s.remove();
@@ -1472,6 +1481,28 @@ function openPassage(bi,c,v1,c2,v2){
     o.querySelector(".pastx").innerHTML=h||"Энэ хэсэг олдсонгүй."}).catch(function(){
     o.querySelector(".pastx").innerHTML='Ариун Библийн текст ачаалагдсангүй. Интернэт, эсвэл гишүүнчлэл шалгана уу.<br><a href="'+bibleUrl(bi,c)+'" target="_blank" rel="noopener">mongol.bible дээр нээх</a>'})}
 document.addEventListener("click",function(e){var a=e.target.closest("a.sref");if(!a)return;e.preventDefault();openPassage(+a.dataset.b,+a.dataset.c,+a.dataset.v1,+a.dataset.c2,+a.dataset.v2)});
+
+/* ===== Библийг бүтнээр утсанд татаж авах (IndexedDB) ===== */
+var bdlBusy=false;
+async function bdlCount(){let n=0;for(let i=0;i<66;i++){try{if(await bibIdb("get","mn"+i))n++}catch(e){}}return n}
+async function bdlStatus(){const el=$("bdlTx");if(!el||bdlBusy)return;const n=await bdlCount();$("bdlBar").style.width=Math.round(n/66*100)+"%";
+  if(n>=66){el.textContent="Библи бүхлээрээ утсанд татагдсан (66 ном). Интернэтгүй уншина.";$("bdlBtn").textContent="Дахин шалгах"}
+  else{el.textContent=n?`${n} / 66 ном татагдсан. Үлдсэнийг нь татаж авна уу.`:"Библийг бүтнээр нь утсандаа нэг удаа татвал интернэтгүйгээр, хүлээлгүй уншина.";$("bdlBtn").textContent=n?"Үргэлжлүүлэн татах":"Татаж авах"}}
+async function bdlRun(){if(bdlBusy)return;const el=$("bdlTx"),btn=$("bdlBtn");
+  if(!approved()||!API()){el.textContent="Эхлээд чуулганы гишүүнээр зөвшөөрөгдсөн байх ёстой (интернэттэй байх хэрэгтэй).";return}
+  bdlBusy=true;btn.disabled=true;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+  let fail=0;
+  for(let i=0;i<66;i++){
+    el.textContent=`Татаж байна… ${i+1} / 66 (${BOOKS[i][0]}). Дэлгэцээ бүү хаагаарай.`;$("bdlBar").style.width=Math.round(i/66*100)+"%";
+    let has=false;try{has=!!await bibIdb("get","mn"+i)}catch(e){}
+    if(has)continue;
+    let ok=false;for(let t=0;t<3&&!ok;t++){try{await bibRemote(i);ok=true}catch(e){await new Promise(r=>setTimeout(r,1200))}}
+    if(!ok)fail++}
+  bdlBusy=false;btn.disabled=false;await bdlStatus();
+  if(fail)el.textContent+=` (${fail} ном татагдсангүй, дахин дарна уу.)`}
+document.addEventListener("click",e=>{if(e.target.closest("#bdlBtn"))bdlRun()});
+window.addEventListener("hashchange",()=>{if(location.hash==="#profile")bdlStatus()});
+if(location.hash==="#profile")bdlStatus();
 $("libTr").addEventListener("click",e=>{const b=e.target.closest("[data-tbook]");if(!b)return;TB=b.dataset.tbook;ls.set("elimBook",TB);location.hash="#tbook"});
 $("tbBox").addEventListener("click",e=>{const b=e.target.closest("[data-tbgo]");if(!b)return;b.closest("details").open=false;const t=$("tb"+b.dataset.tbgo);if(t){t.style.scrollMarginTop="90px";t.scrollIntoView()}});
 function renderLibSongs(){const el=$("libSongs");if(!el||typeof SBOOKS!=="object")return;
@@ -2158,7 +2189,7 @@ $("ideaSend").addEventListener("click",async()=>{const t=$("ideaTx").value.trim(
 route();
 
 // ==== Шинэ зүйлийн мэдэгдэл ба өглөөний сануулга ====
-var WHATSNEW=[{id:2,d:"2026-12-23",t:["Номын санд «Вестминстерийн итгэлийн өчил» ба «Белжигийн итгэлийн тунхаг» орлоо. Бүлэг бүрээр нь уншина.","Ном доторх ишлэл (жишээ нь Ром 3:23) дээр дарвал Библийн хэсэг гарна.","Магтан дууг эс тооцвол бусад номыг номын сангаас хаслаа."]}];
+var WHATSNEW=[{id:3,d:"2026-12-23",t:["Профайл хэсэгт «Ариун Библи татаж авах» товч нэмэгдлээ. Нэг удаа татвал Библийг интернэтгүй, хүлээлгүй уншина."]},{id:2,d:"2026-12-23",t:["Номын санд «Вестминстерийн итгэлийн өчил» ба «Белжигийн итгэлийн тунхаг» орлоо. Бүлэг бүрээр нь уншина.","Ном доторх ишлэл (жишээ нь Ром 3:23) дээр дарвал Библийн хэсэг гарна.","Магтан дууг эс тооцвол бусад номыг номын сангаас хаслаа."]}];
 (function(){
   var chk=$("remChk"),row=$("remRow");
   if(window.Native&&Native.setMorning){row.style.display="flex";chk.checked=!!Native.getMorning();chk.onchange=function(){Native.setMorning(chk.checked)}}
