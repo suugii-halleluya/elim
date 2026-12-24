@@ -468,7 +468,7 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 </div></main>
 <div class="pres" id="pres" hidden data-notr><div class="pslide" id="pSlide"></div><div class="pinfo" id="pInfo"></div><button class="px" id="pX" aria-label="Хаах">✕</button></div>
 <main id="v-read" class="view" hidden><div class="wrap page">
-  <a class="back" href="#home">‹ Нүүр</a>
+  <a class="back" href="#home" id="rdBack" data-notr>‹ Нүүр</a>
   <div id="rdTop" data-notr></div>
   <div id="rdBody" data-notr></div>
   <div class="rdbar" id="rdBar" hidden data-notr></div>
@@ -487,6 +487,7 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
     <div id="bDay" data-notr></div><button class="allbtn" id="bAll">Энэ өдрийнхийг бүгдийг уншсан</button><button class="yt" id="bToday" style="margin:10px 0 0">Өнөөдөр рүү буцах</button></div>
   <label id="remRow" data-notr style="display:none;gap:12px;align-items:center;margin:16px 0;padding:14px;border:1px solid #cfd8dc;border-radius:12px;font-size:1.05em"><input type="checkbox" id="remChk" style="width:26px;height:26px"><span>Өглөө утсаа нээснээс 5 минутын дараа «Библи унших» сануулга ирүүлэх</span></label>
   <h3 style="margin:26px 0 4px;font-size:1.2rem">Ном бүрээр</h3>
+  <p class="lead" style="margin:0 0 10px">Ном дээр дарж бүлгээ сонгоод уншина. Доор нь «Энэ бүлгийг уншсан» гэж дарахад дугаар ногоон болно.</p>
   <div class="books" id="bBooks" data-notr></div>
 </div></main>
 <style>
@@ -635,9 +636,12 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 .game p{margin:0;font-size:.92rem;line-height:1.5;white-space:pre-line}
 .glink{display:block;width:100%;margin-top:10px;min-height:54px;border-radius:14px;border:0;background:var(--deep);color:#fff;font-weight:800;font-size:1rem;cursor:pointer}
 .glink:active{transform:translateY(1px)}
-.chl{display:flex;gap:12px;align-items:flex-start;border-bottom:2px solid var(--line);padding:12px 0;cursor:pointer}
+.chl{display:flex;gap:12px;align-items:flex-start;border-bottom:2px solid var(--line);padding:12px 0}
+.chl>span{flex:1;min-width:0}.chl [data-cb1]{cursor:pointer}
+.chb{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chb button{min-height:48px;padding:0 14px;border-radius:14px;border:2px solid var(--coral);background:var(--card);color:var(--coral);font:inherit;font-weight:800;font-size:1rem;cursor:pointer}
 .chl:last-of-type{border-bottom:0}
-.chl input{width:30px;height:30px;flex:none;margin:2px 0 0;accent-color:#1f8a5b}
+.chl input{width:36px;height:36px;flex:none;margin:2px 0 0;accent-color:#1f8a5b}
 .chl b{display:block;line-height:1.3}
 .chl small{color:var(--soft);font-size:.82rem;line-height:1.35;display:block}
 .chl.done b{text-decoration:line-through;color:var(--soft)}
@@ -669,7 +673,7 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
   </section>
   <section class="gbox">
     <h3>Challenge</h3>
-    <p class="glead" id="chLead">Сонгосон challenge-ээ хийж дуусгаад дарж тэмдэглээрэй. Энэ утсан дээр хадгалагдана.</p>
+    <p class="glead" id="chLead">Ном дээр дарж Библиэ уншаад, дуусгаад дөрвөлжинг дарж тэмдэглээрэй. Энэ утсан дээр хадгалагдана.</p>
     <div id="chList"></div>
     <div class="chbar"><i id="chBar"></i></div>
     <div class="chtx"><span>Биелэлт</span><span id="chNum">0/0</span></div>
@@ -1015,6 +1019,8 @@ document.addEventListener("click",e=>{if(!e.target.closest("#fsMenu"))$("fsMenu"
 // хуудас солих
 const VIEWS=["home","schedule","videos","verse","calendar","study","teams","prayer","songs","read","lang","bible","library","tbook","news","give","gallery","games","help","profile","admin"];
 function route(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v="home";
+  /* уншигч руу openReader-ээр орсон бол (RD.nav) хаанаас ирснийг хадгална; буцахад тэр байрлал руу нь гүйлгэнэ */
+  let y=0;if(typeof RD==="object"&&RD){if(v==="read"){if(!RD.nav)RD.from="";RD.nav=0}else{if(RD.from&&RD.from===location.hash)y=RD.y;RD.from=""}}
   VIEWS.forEach(k=>$("v-"+k).hidden=k!==v);
   document.querySelectorAll("#nav a").forEach(a=>{if(a.dataset.k===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   if(v==="admin")showAdmin();
@@ -1023,7 +1029,7 @@ function route(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v="home";
   if(v==="read")renderReader();
   if(v==="tbook")renderTBook();
   if(v==="lang"){if(window.renderLang)renderLang();else{const s=document.createElement("script");s.src="lang/lang.js";document.head.appendChild(s)}}
-  window.scrollTo(0,0)}
+  window.scrollTo(0,y)}
 addEventListener("hashchange",route);
 
 // мөргөл тооцох
@@ -1254,21 +1260,21 @@ addEventListener("resize",()=>{if(!$("pres").hidden)presShow()});
 renderSB();renderLibSongs();
 
 /* ===== Ариун Библи уншигч: bible/<хэл>/<ном>.js (tools/bible-convert.py). Текст байхгүй бол mongol.bible руу ===== */
-var RD={bi:0,c:1,mode:"books",sel:null,jump:0},BIB={},BIBW={},BIBNO=false;
+var RD={bi:0,c:1,mode:"books",sel:null,jump:0,from:"",y:0,nav:0},BIB={},BIBW={};
 window.BIBLE_CB=function(l,b,d){const k=l+(b-1);BIB[k]=d;(BIBW[k]||[]).forEach(f=>f[0](d));delete BIBW[k]};
 /* монгол текст: APK-д дотор нь байна; вэбд нийтэд тавихгүй — зөвшөөрөгдсөн гишүүнд серверээс татаж IndexedDB-д хадгална */
 function bibDB(){return new Promise((ok,no)=>{try{const r=indexedDB.open("elimBible",1);r.onupgradeneeded=()=>r.result.createObjectStore("b");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}})}
 function bibIdb(op,k,v){return bibDB().then(db=>new Promise((ok,no)=>{const t=db.transaction("b",op==="get"?"readonly":"readwrite"),st=t.objectStore("b"),q=op==="get"?st.get(k):st.put(v,k);q.onsuccess=()=>{db.close();ok(q.result)};q.onerror=()=>{db.close();no(q.error)}}))}
 function bibRemote(bi){const key="mn"+bi;
   return bibIdb("get",key).catch(()=>null).then(c=>{if(c)return JSON.parse(c);
-    if(!approved()||!API())throw new Error("nodata");
-    return api({action:"bible",token:token(),book:bi+1}).then(j=>{if(!j||!j.ok||!j.d)throw new Error("nodata");bibIdb("put",key,j.d).catch(()=>{});return JSON.parse(j.d)})})}
+    if(!approved()||!API())throw new Error("member");
+    return api({action:"bible",token:token(),book:bi+1}).then(j=>{if(!j||!j.ok||!j.d)throw new Error((j&&j.error)||"nodata");bibIdb("put",key,j.d).catch(()=>{});return JSON.parse(j.d)})})}
 function bibLoad(l,bi){const k=l+bi;if(BIB[k])return Promise.resolve(BIB[k]);
   if(l==="mn")return bibIdb("get","mn"+bi).catch(()=>null).then(c=>{if(c){try{const d=JSON.parse(c);BIB[k]=d;return d}catch(e){}}return bibLoad0(l,bi)});
   return bibLoad0(l,bi)}
 function bibLoad0(l,bi){const k=l+bi;
   return new Promise((ok,no)=>{if(BIBW[k]){BIBW[k].push([ok,no]);return}BIBW[k]=[[ok,no]];const s=document.createElement("script");s.src=`bible/${l}/${bi+1}.js`;
-    const fail=()=>{BIBNO=true;(BIBW[k]||[]).forEach(f=>f[1](new Error("nodata")));delete BIBW[k]};
+    const fail=e=>{(BIBW[k]||[]).forEach(f=>f[1](e instanceof Error?e:new Error("net")));delete BIBW[k]};
     s.onload=()=>s.remove();
     s.onerror=()=>{s.remove();if(l!=="mn")return fail();bibRemote(bi).then(d=>{BIB[k]=d;(BIBW[k]||[]).forEach(f=>f[0](d));delete BIBW[k]},fail)};
     document.head.appendChild(s)})}
@@ -1277,13 +1283,15 @@ function rdMarks(){try{return JSON.parse(ls.get("elimMarks")||"{}")||{}}catch(e)
 function rdMark(key,fn){const o=rdMarks(),x=o[key]||{};fn(x);if(!x.h&&!x.b&&!x.n)delete o[key];else{x.t=Date.now();o[key]=x}ls.set("elimMarks",JSON.stringify(o))}
 function chIdx(bi,c){let i=0;for(let k=0;k<bi;k++)i+=BOOKS[k][3];return i+c-1}
 /* fromPlan: текст байхгүй бол шууд mongol.bible нээнэ */
-function openReader(bi,c,fromPlan){const go=()=>{RD.bi=bi;RD.c=c||1;RD.mode=c?"text":"chaps";RD.sel=null;if(location.hash!=="#read")location.hash="#read";else{renderReader();scrollTo(0,0)}};
-  go()}
+function openReader(bi,c,fromPlan){RD.bi=bi;RD.c=c||1;RD.mode=c?"text":"chaps";RD.sel=null;
+  if(location.hash!=="#read"){RD.from=location.hash;RD.y=window.scrollY;RD.nav=1;location.hash="#read"}else{renderReader();scrollTo(0,0)}}
+$("rdBack").addEventListener("click",e=>{if(RD.from){e.preventDefault();history.back()}});
 function rdBarShow(){const b=$("rdBar");if(!b)return;if(RD.mode!=="text"||!RD.sel){b.hidden=true;return}const o=rdMarks()[`${RD.bi}:${RD.c}:${RD.sel}`]||{};
   b.innerHTML=`<div class="rbh"><b>${esc(bname(RD.bi))} ${RD.c}:${RD.sel}</b><button data-ra="x" aria-label="${T3("Хаах","Close","닫기")}">✕</button></div>
   <div class="rbr">${["y","g","b"].map(k=>`<button class="hl-${k}" data-ra="h:${k}" aria-pressed="${o.h===k}" aria-label="${T3("Тодруулах","Highlight","형광펜")}"></button>`).join("")}<button data-ra="h:">${T3("Арилгах","Clear","지우기")}</button><button data-ra="b" aria-pressed="${!!o.b}">🔖</button><button data-ra="c">${T3("Хуулах","Copy","복사")}</button></div>
   <textarea id="rdNote" rows="2" placeholder="${T3("Тэмдэглэл бичих…","Write a note…","메모 쓰기…")}">${esc(o.n||"")}</textarea><button class="allbtn" data-ra="n">${T3("Тэмдэглэл хадгалах","Save note","메모 저장")}</button>`;b.hidden=false}
 function renderReader(){if(typeof RD!=="object"||!RD||!$("rdTop"))return;const top=$("rdTop"),body=$("rdBody");if(RD.mode!=="text")$("rdBar").hidden=true;
+  $("rdBack").textContent="‹ "+(RD.from==="#games"?T3("Challenge руу буцах","Back to challenge","챌린지로 돌아가기"):RD.from?T3("Буцах","Back","뒤로"):T3("Нүүр","Home","홈"));
   const L2=rdL2(),l2sel=`<label class="rdl2">${T3("Хоёр дахь хэл","Second language","제2 언어")} <select id="rdL2"><option value="">—</option><option value="en"${L2==="en"?" selected":""}>English (BSB)</option><option value="ko"${L2==="ko"?" selected":""}>한국어 (개역한글)</option></select></label>`;
   const bk=`<button class="rdbtn" data-rm="books">‹ ${T3("Номууд","Books","목록")}</button>`;
   if(RD.mode==="books"){
@@ -1297,8 +1305,8 @@ function renderReader(){if(typeof RD!=="object"||!RD||!$("rdTop"))return;const t
     top.innerHTML=`<div class="rdnav">${bk}</div><h2>${T3("Миний тэмдэглэлүүд","My notes","내 메모")}</h2>`;
     body.innerHTML=ks.length?ks.map(k=>{const [bi,c,v]=k.split(":").map(Number),o=mk[k];return `<button class="rmk${o.h?" hl-"+o.h:""}" data-rmk="${k}"><b>${esc(bname(bi))} ${c}${v?":"+v:""}</b>${o.b?" 🔖":""}${o.n?`<small>✎ ${esc(o.n)}</small>`:""}</button>`}).join(""):`<p class="lead">${T3("Одоогоор тэмдэглэл алга. Бүлэг нээгээд «Миний тэмдэглэл» хэсэгт бичнэ.","No notes yet. Open a chapter and write under “My notes”.","아직 메모가 없습니다. 장을 열고 «내 메모»에 쓰세요.")}</p>`;return}
   const bi=RD.bi,c=RD.c,nch=BOOKS[bi][3];
-  top.innerHTML=`<div class="rdnav">${bk}<button class="rdbtn rdcur" data-rm="chaps">${esc(bname(bi))} ${c} ▾</button></div>${BIBNO?"":l2sel}`;
-  if(!BIB["mn"+bi]&&!BIBNO)body.innerHTML=`<p class="lead">${T3("Ачаалж байна…","Loading…","불러오는 중…")}</p>`;
+  top.innerHTML=`<div class="rdnav">${bk}<button class="rdbtn rdcur" data-rm="chaps">${esc(bname(bi))} ${c} ▾</button></div>${l2sel}`;
+  if(!BIB["mn"+bi])body.innerHTML=`<p class="lead">${T3("Ачаалж байна…","Loading…","불러오는 중…")}</p>`;
   Promise.all([bibLoad("mn",bi),L2?bibLoad(L2,bi).catch(()=>null):null]).then(([m,s2])=>{if(RD.bi!==bi||RD.c!==c||RD.mode!=="text")return;
     const vs=m.c[c-1]||[],sv=(s2&&s2.c[c-1])||[],mk=rdMarks(),h1=m.h||{},h2=(s2&&s2.h)||{},fn=m.f||{},xr=m.x||{};let h="";
     if(c===1&&m.i)h+=`<div class="rintro">${esc(m.i)}</div>`;
@@ -1314,9 +1322,12 @@ function renderReader(){if(typeof RD!=="object"||!RD||!$("rdTop"))return;const t
       <p class="rcopy">${m.cp?esc(m.cp)+" · ":""}<a href="#" data-rext="1">mongol.bible</a></p>`;
     body.innerHTML=h;rdBarShow();
     if(RD.jump&&RD.sel){const pv=body.querySelector(`[data-rv="${RD.sel}"]`);if(pv)pv.scrollIntoView({block:"center"});RD.jump=0}
-  }).catch(()=>{if(RD.mode!=="text"||RD.bi!==bi||RD.c!==c)return;const l2=top.querySelector(".rdl2");if(l2)l2.remove();
+  }).catch(er=>{if(RD.mode!=="text"||RD.bi!==bi||RD.c!==c)return;const l2=top.querySelector(".rdl2");if(l2)l2.remove();
     const ci=chIdx(bi,c),done=readGet()[ci]==="1",nt=(rdMarks()[`${bi}:${c}:0`]||{}).n||"";
-    body.innerHTML=`<button class="allbtn rdgo" data-rext="1">📖 ${T3("Унших","Read","읽기")} — ${esc(bname(bi))} ${c}<small>mongol.bible · Ариун Библи (АБ2019)</small></button>
+    const why={member:T3("Библийн текст зөвхөн зөвшөөрөгдсөн гишүүнд нээгдэнэ. Админд хандаж гишүүнчлэлээ баталгаажуулна уу.","The Bible text opens only for approved members. Please ask the admin to approve you.","성경 본문은 승인된 교인에게만 열립니다. 관리자에게 승인을 요청하세요."),
+      none:T3("Энэ номын текст серверт хараахан ороогүй байна. Админд мэдэгдэнэ үү.","This book is not on the server yet. Please tell the admin.","이 책은 아직 서버에 없습니다. 관리자에게 알려 주세요."),
+      rate:T3("Түр хэт олон удаа татлаа. Хэдэн цагийн дараа дахин оролдоно уу.","Too many downloads for now. Please try again in a few hours.","다운로드가 너무 많습니다. 몇 시간 후 다시 시도하세요.")}[er&&er.message]||T3("Библийн текст ачаалагдсангүй. Интернэтээ шалгаад дахин оролдоно уу.","The Bible text did not load. Check your internet and try again.","성경 본문을 불러오지 못했습니다. 인터넷을 확인하고 다시 시도하세요.");
+    body.innerHTML=`<p class="lead" id="rdWhy">${why}</p><button class="allbtn" data-rtry="1" style="margin-bottom:12px">↻ ${T3("Дахин оролдох","Try again","다시 시도")}</button><button class="allbtn rdgo" data-rext="1">📖 ${T3("Унших","Read","읽기")} — ${esc(bname(bi))} ${c}<small>mongol.bible · Ариун Библи (АБ2019)</small></button>
       <button class="chap" data-rdone="${ci}" aria-pressed="${done}" style="margin-top:14px">${box(done)}${T3("Энэ бүлгийг уншсан","I read this chapter","이 장을 읽었어요")}</button>
       <label class="rdnl">${T3("Миний тэмдэглэл","My notes","내 메모")}<textarea id="rdChNote" rows="5" placeholder="${T3("Энэ бүлгээс юу ойлгосон, юуны төлөө залбирах вэ…","What did you learn? What will you pray for…","무엇을 깨달았나요? 무엇을 위해 기도할까요…")}">${esc(nt)}</textarea></label>
       <button class="allbtn" data-rcn="1">${T3("Тэмдэглэл хадгалах","Save note","메모 저장")}</button>
@@ -1348,13 +1359,14 @@ $("rdScrim").addEventListener("click",rdPopClose);
 $("rdPop").addEventListener("click",e=>{if(e.target.closest("[data-rpx]")){rdPopClose();return}
   const g=e.target.closest("[data-rpg]");if(g){const [bi,c,v]=g.dataset.rpg.split(":").map(Number);rdPopClose();RD.bi=bi;RD.c=c;RD.sel=v;RD.jump=1;RD.mode="text";renderReader()}});
 $("v-read").addEventListener("click",e=>{const fz=e.target.closest("#rdBody [data-fn],#rdBody [data-xr]");if(fz){e.stopPropagation();if(fz.dataset.fn)rdFn(fz.dataset.fn);else rdXr(fz.dataset.xr);return}
-  const t=e.target.closest("[data-rm],[data-rb],[data-rc],[data-rv],[data-rgo],[data-rdone],[data-rext],[data-ra],[data-rmk],[data-rcn]");if(!t)return;const d=t.dataset,up=()=>{renderReader();scrollTo(0,0)};
+  const t=e.target.closest("[data-rm],[data-rb],[data-rc],[data-rv],[data-rgo],[data-rdone],[data-rext],[data-ra],[data-rmk],[data-rcn],[data-rtry]");if(!t)return;const d=t.dataset,up=()=>{renderReader();scrollTo(0,0)};
   if(d.rm){RD.mode=d.rm;RD.sel=null;rdPopClose();up()}
   else if(d.rb){RD.bi=+d.rb;RD.mode="chaps";up()}
   else if(d.rc){RD.c=+d.rc;RD.mode="text";RD.sel=null;up()}
   else if(d.rv){const v=+d.rv;RD.sel=RD.sel===v?null:v;document.querySelectorAll("#rdBody .rv.sel").forEach(x=>x.classList.remove("sel"));if(RD.sel)t.classList.add("sel");rdBarShow()}
   else if(d.rgo){let bi=RD.bi,c=RD.c+ +d.rgo;if(c<1){bi--;if(bi<0)return;c=BOOKS[bi][3]}else if(c>BOOKS[bi][3]){bi++;if(bi>65)return;c=1}RD.bi=bi;RD.c=c;RD.sel=null;up()}
   else if(d.rdone){const r=readGet(),i=+d.rdone;r[i]=r[i]==="1"?"0":"1";readSet(r);renderBible();renderReader();const tl=$("tiles")&&$("tiles").querySelector('a[href="#bible"] small');if(tl)tl.textContent=bibleSummary()}
+  else if(d.rtry)up()
   else if(d.rext){e.preventDefault();openOut(bibleUrl(RD.bi,RD.c))}
   else if(d.rcn){const v=($("rdChNote").value||"").trim();rdMark(`${RD.bi}:${RD.c}:0`,x=>{x.n=v});t.textContent="✓ "+T3("Хадгаллаа","Saved","저장됨");setTimeout(()=>{if(t.isConnected)t.textContent=T3("Тэмдэглэл хадгалах","Save note","메모 저장")},1800)}
   else if(d.rmk){const [bi,c,v]=d.rmk.split(":").map(Number);RD.bi=bi;RD.c=c;RD.sel=v||null;RD.jump=v?1:0;RD.mode="text";renderReader()}
@@ -1403,7 +1415,7 @@ function renderBible(){if(bDay===null)bDay=todayIdx();const r=readGet(),dl=daily
   const ps=psalmLabel(dt);if(ps){const sk="ps:"+dk;html+=`<div class="bsec">${T3("Үүрийн залбирал — Дуулал","Morning prayer — Psalms","새벽 기도 — 시편")}</div><div class="crow"><button class="chap" data-dl="${sk}" aria-pressed="${!!dl[sk]}">${box(dl[sk])}${esc(bname(PS_BI))} ${esc(ps)}</button>${rdb(PS_BI,ps)}</div>`}
   $("bDay").innerHTML=html;$("bDay").dataset.date=dk;$("bToday").hidden=bDay===ti;
   let bk="",gi=0;BOOKS.forEach((bb,bi)=>{const st=gi;gi+=bb[3];if(bi===PS_BI||bi===PR_BI)return;let cnt=0;for(let i=st;i<gi;i++)if(r[i]==="1")cnt++;
-    bk+=`<details data-bk="${bi}" ${openBooks.has(bi)?"open":""}><summary><span>${esc(bname(bi))}</span><small class="${cnt===bb[3]?"done":""}">${cnt}/${bb[3]}${cnt===bb[3]?" ✓":""}</small></summary><div class="cgr">${Array.from({length:bb[3]},(_,k)=>`<button data-ch="${st+k}" aria-pressed="${r[st+k]==="1"}">${k+1}</button>`).join("")}</div></details>`});
+    bk+=`<details data-bk="${bi}" ${openBooks.has(bi)?"open":""}><summary><span>${esc(bname(bi))}</span><small class="${cnt===bb[3]?"done":""}">${cnt}/${bb[3]}${cnt===bb[3]?" ✓":""}</small></summary><div class="cgr">${Array.from({length:bb[3]},(_,k)=>`<button data-rd="${bi}:${k+1}" aria-pressed="${r[st+k]==="1"}">${k+1}</button>`).join("")}</div></details>`});
   $("bBooks").innerHTML=bk}
 document.addEventListener("click",e=>{const rd=e.target.closest("#v-bible [data-rd]");
   if(rd){const [bi,c]=rd.dataset.rd.split(":").map(Number);openReader(bi,c,true);return}
@@ -1923,7 +1935,7 @@ $("saveBtn").addEventListener("click",async()=>{
 $("syncNow").addEventListener("click",()=>{admMsg("Шинэчилж байна…",true);doSync(true)});
 /* ===== Хэл: Монгол / English / 한국어 ===== */
 const I18N={
-en:{"Идэвхтэй оролцогчид":"Active participants","Сүүлийн 3 challenge-д хамгийн идэвхтэй, хурдан оролцсон хүмүүс. Бие биеэ урамшуулцгаая! Нэр дээр дарж түүхийг нь үзнэ.":"People who have joined the latest 3 challenges most actively and promptly. Let’s encourage one another! Tap a name to see the history.","Challenge-ээ хийж дуусгаад дарж тэмдэглээрэй. Таны нэр, дуусгасан огноо бусад гишүүдэд харагдана.":"Tick a challenge when you finish it. Your name and the date will be visible to other members.","Бусдыг харах":"Show others","Шинэ challenge":"New challenge","Дуусгасан":"Finished","Өмнө нь энэ утсанд тэмдэглэсэн. Дахин дарж бүртгүүлээрэй.":"Ticked earlier on this phone. Tap again to register it.","Өмнөх challenge-үүд":"Earlier challenges","өмнөх үе":"earlier","Ачаалж байна…":"Loading…","Одоогоор дуусгасан хүн алга. Хамтдаа эхэлцгээе!":"No one has finished yet. Let’s start together!","Хэл сурах":"Learn languages","Номын сан":"Library","Ном хайх…":"Search books…","Бүгд":"All","Унших":"Read","Олдсонгүй":"Nothing found","Одоогоор ном нэмэгдээгүй байна":"No books added yet","Сургаалт үгс":"Proverbs","Үүрийн залбирал":"Morning prayer","Өдөр бүрийн уншлага":"Daily reading","Магтан дуу":"Worship songs","Жилийн Библи унших":"Bible in a year","Ариун Библи":"Holy Bible","Дуу сонгоно уу":"Choose a song","YouTube-ээр нээх":"Open in YouTube","Одоогоор дуу нэмэгдээгүй байна":"No songs added yet","Өдөр бүр 2–3 бүлэг уншаад нэг жилд Библийг уншина. Сургаалт үгсийг сар бүр, Дуулалыг мягмар гарагийн үүрийн залбиралд уншина. Эхэлсэн өдрөөсөө тоологдоно.":"Read 2–3 chapters a day to read the Bible in a year. Proverbs is read every month and Psalms at Tuesday morning prayer. It counts from the day you start.","Өмнөх өдөр":"Previous day","Дараах өдөр":"Next day","Энэ өдрийнхийг бүгдийг уншсан":"Mark this day as read","Өнөөдөр рүү буцах":"Back to today","Ном бүрээр":"By book","Удахгүй болох":"Coming up","Календарь ›":"Calendar ›","Чуулганы календарь":"Church calendar","Сайнмэдээний багууд":"Evangelism teams","Залбирлын хүсэлт":"Prayer requests","Бүх үйл явдал нэг дор":"All events in one place","Хүсэлтээ илгээх":"Send your request","Өмнөх сар":"Previous month","Дараах сар":"Next month","Энэ сарын үйл явдлууд":"This month’s events","Энэ өдөр үйл явдал алга":"Nothing on this day","Энэ сард тусгай үйл явдал алга":"No special events this month","Үйл явдал":"Event","Сайнмэдээний баг":"Evangelism team","Мэдээ":"News","Мөргөл":"Service","Да":"Mo","Мя":"Tu","Лх":"We","Пү":"Th","Ба":"Fr","Бя":"Sa","Ня":"Su","Баг бүрийн үйл ажиллагаа, төлөвлөгөө":"Each team’s activities and plans","Ахлагч":"Leader","Төлөвлөгөө удахгүй":"Plans coming soon","Багуудын мэдээлэл удахгүй":"Team details coming soon","«Аливаа юмны төлөө залбирал, гуйлтаар Бурханд хүсэлтээ илэрхийл» — Филиппой 4:6":"“In every thing by prayer and supplication with thanksgiving let your requests be made known unto God” — Philippians 4:6","Юуны төлөө залбируулах вэ?":"What should we pray for?","Нэрээ нууцлах":"Keep my name private","Чуулганы гишүүдтэй хуваалцах":"Share with church members","Хуваалцахгүй бол зөвхөн удирдагчид харна.":"If not shared, only the leaders will see it.","Хамтдаа залбирцгаая":"Let’s pray together","Хариулагдсан":"Answered","Одоогоор хуваалцсан хүсэлт алга":"No shared requests yet","Хүсэлтээ бичнэ үү.":"Please write your request.","Таны хүсэлтийг хүлээж авлаа. Бид тантай хамт залбирна.":"We received your request. We will pray with you.","Илгээж чадсангүй.":"Could not send.","Нэрээ нууцалсан":"Anonymous","Цэс":"Menu","Үсэг томруулах":"Larger text","Нүүр хуудас":"Home","Нүүр":"Home","‹ Нүүр":"‹ Home","Хэл сонгох":"Language","Мөргөлүүд":"Past services","Групп рүү орох":"Go to group","Мөргөлөө сонгоно уу":"Choose a service","Одоогоор бичлэг алга":"No recordings yet","Одоо шууд дамжуулж байна":"Live now","Удахгүй шууд дамжуулна":"Live soon","Шууд үзэх":"Watch live","Хичээлийг нээх":"Open lesson","Материал нээх":"Open material","Видео үзэх":"Watch video","Админ / багш нэвтрэх":"Admin / teacher login","Үсгийн хэмжээ":"Text size","Жижиг":"Small","Дунд":"Medium","Том":"Large","Илүү том":"Larger","Хамгийн том":"Largest",
+en:{"Ном дээр дарж бүлгээ сонгоод уншина. Доор нь «Энэ бүлгийг уншсан» гэж дарахад дугаар ногоон болно.":"Tap a book, choose a chapter and read. Tap “I read this chapter” at the bottom and the number turns green.","Идэвхтэй оролцогчид":"Active participants","Сүүлийн 3 challenge-д хамгийн идэвхтэй, хурдан оролцсон хүмүүс. Бие биеэ урамшуулцгаая! Нэр дээр дарж түүхийг нь үзнэ.":"People who have joined the latest 3 challenges most actively and promptly. Let’s encourage one another! Tap a name to see the history.","Ном дээр дарж Библиэ уншаад, дуусгаад дөрвөлжинг дарж тэмдэглээрэй. Таны нэр, дуусгасан огноо бусад гишүүдэд харагдана.":"Tap a book to read. When you finish, tick the box. Your name and the date will be visible to other members.","Бусдыг харах":"Show others","Шинэ challenge":"New challenge","Дуусгасан":"Finished","Өмнө нь энэ утсанд тэмдэглэсэн. Дахин дарж бүртгүүлээрэй.":"Ticked earlier on this phone. Tap again to register it.","Өмнөх challenge-үүд":"Earlier challenges","өмнөх үе":"earlier","Ачаалж байна…":"Loading…","Одоогоор дуусгасан хүн алга. Хамтдаа эхэлцгээе!":"No one has finished yet. Let’s start together!","Хэл сурах":"Learn languages","Номын сан":"Library","Ном хайх…":"Search books…","Бүгд":"All","Унших":"Read","Олдсонгүй":"Nothing found","Одоогоор ном нэмэгдээгүй байна":"No books added yet","Сургаалт үгс":"Proverbs","Үүрийн залбирал":"Morning prayer","Өдөр бүрийн уншлага":"Daily reading","Магтан дуу":"Worship songs","Жилийн Библи унших":"Bible in a year","Ариун Библи":"Holy Bible","Дуу сонгоно уу":"Choose a song","YouTube-ээр нээх":"Open in YouTube","Одоогоор дуу нэмэгдээгүй байна":"No songs added yet","Өдөр бүр 2–3 бүлэг уншаад нэг жилд Библийг уншина. Сургаалт үгсийг сар бүр, Дуулалыг мягмар гарагийн үүрийн залбиралд уншина. Эхэлсэн өдрөөсөө тоологдоно.":"Read 2–3 chapters a day to read the Bible in a year. Proverbs is read every month and Psalms at Tuesday morning prayer. It counts from the day you start.","Өмнөх өдөр":"Previous day","Дараах өдөр":"Next day","Энэ өдрийнхийг бүгдийг уншсан":"Mark this day as read","Өнөөдөр рүү буцах":"Back to today","Ном бүрээр":"By book","Удахгүй болох":"Coming up","Календарь ›":"Calendar ›","Чуулганы календарь":"Church calendar","Сайнмэдээний багууд":"Evangelism teams","Залбирлын хүсэлт":"Prayer requests","Бүх үйл явдал нэг дор":"All events in one place","Хүсэлтээ илгээх":"Send your request","Өмнөх сар":"Previous month","Дараах сар":"Next month","Энэ сарын үйл явдлууд":"This month’s events","Энэ өдөр үйл явдал алга":"Nothing on this day","Энэ сард тусгай үйл явдал алга":"No special events this month","Үйл явдал":"Event","Сайнмэдээний баг":"Evangelism team","Мэдээ":"News","Мөргөл":"Service","Да":"Mo","Мя":"Tu","Лх":"We","Пү":"Th","Ба":"Fr","Бя":"Sa","Ня":"Su","Баг бүрийн үйл ажиллагаа, төлөвлөгөө":"Each team’s activities and plans","Ахлагч":"Leader","Төлөвлөгөө удахгүй":"Plans coming soon","Багуудын мэдээлэл удахгүй":"Team details coming soon","«Аливаа юмны төлөө залбирал, гуйлтаар Бурханд хүсэлтээ илэрхийл» — Филиппой 4:6":"“In every thing by prayer and supplication with thanksgiving let your requests be made known unto God” — Philippians 4:6","Юуны төлөө залбируулах вэ?":"What should we pray for?","Нэрээ нууцлах":"Keep my name private","Чуулганы гишүүдтэй хуваалцах":"Share with church members","Хуваалцахгүй бол зөвхөн удирдагчид харна.":"If not shared, only the leaders will see it.","Хамтдаа залбирцгаая":"Let’s pray together","Хариулагдсан":"Answered","Одоогоор хуваалцсан хүсэлт алга":"No shared requests yet","Хүсэлтээ бичнэ үү.":"Please write your request.","Таны хүсэлтийг хүлээж авлаа. Бид тантай хамт залбирна.":"We received your request. We will pray with you.","Илгээж чадсангүй.":"Could not send.","Нэрээ нууцалсан":"Anonymous","Цэс":"Menu","Үсэг томруулах":"Larger text","Нүүр хуудас":"Home","Нүүр":"Home","‹ Нүүр":"‹ Home","Хэл сонгох":"Language","Мөргөлүүд":"Past services","Групп рүү орох":"Go to group","Мөргөлөө сонгоно уу":"Choose a service","Одоогоор бичлэг алга":"No recordings yet","Одоо шууд дамжуулж байна":"Live now","Удахгүй шууд дамжуулна":"Live soon","Шууд үзэх":"Watch live","Хичээлийг нээх":"Open lesson","Материал нээх":"Open material","Видео үзэх":"Watch video","Админ / багш нэвтрэх":"Admin / teacher login","Үсгийн хэмжээ":"Text size","Жижиг":"Small","Дунд":"Medium","Том":"Large","Илүү том":"Larger","Хамгийн том":"Largest",
 "Мөргөлийн хуваарь":"Service schedule","Энэ жилийн үг":"Word of the year","Библийн хичээл":"Bible study","Мэдээ, зарлал":"News","Өргөл өргөх":"Give offering","Зургийн цомог":"Photo albums","Тусламж":"Help","Админ":"Admin","Хаах":"Close",
 "Монголын Ахлагчдын Чиглэлийн Чуулган":"Mongolian Presbyterian Church",
 "«Тэд Елимд ирэхэд тэнд усны арван хоёр ундарга, далан далдуу мод байсан бөгөөд тэнд усны дэргэд тэд буудаллав.» — Гэтлэл 15:27":"“And they came to Elim, where were twelve wells of water, and threescore and ten palm trees: and they encamped there by the waters.” — Exodus 15:27",
@@ -1950,7 +1962,7 @@ en:{"Идэвхтэй оролцогчид":"Active participants","Сүүлий�
 "Чуулганы админ зөвшөөрсний дараа app нээгдэнэ. Түр хүлээнэ үү.":"The app will open once the church admin approves you. Please wait.","Хүсэлт зөвшөөрөгдсөнгүй":"Request not approved","Асуух зүйл байвал чуулганы үйлчлэгчтэй холбогдоно уу.":"If you have questions, please contact the church.",
 "Дахин шалгах":"Check again","Нэр, утсаа засах":"Edit name or phone","Админ нэвтрэх":"Admin login","Админы ПИН":"Admin PIN","Нэвтрэх":"Log in",
 "Нэрээ бичнэ үү.":"Please enter your name.","Утасны дугаараа бүтэн бичнэ үү.":"Please enter your full phone number.","Илгээж байна…":"Sending…","Шалгаж байна…":"Checking…","Одоохондоо зөвшөөрөгдөөгүй байна.":"Not approved yet.","Интернэтэд холбогдоогүй байна.":"No internet connection.","Түр хүлээгээд дахин оролдоно уу.":"Please wait and try again.","Нэр, утсаа шалгана уу.":"Please check your name and phone.","ПИН буруу.":"Wrong PIN.","Олон удаа буруу. 15 минутын дараа оролдоно уу.":"Too many attempts. Try again in 15 minutes."},
-ko:{"Идэвхтэй оролцогчид":"활발한 참여자","Сүүлийн 3 challenge-д хамгийн идэвхтэй, хурдан оролцсон хүмүүс. Бие биеэ урамшуулцгаая! Нэр дээр дарж түүхийг нь үзнэ.":"최근 챌린지 3개에 활발하고 빠르게 참여한 분들입니다. 서로 격려해요! 이름을 누르면 기록을 볼 수 있습니다.","Challenge-ээ хийж дуусгаад дарж тэмдэглээрэй. Таны нэр, дуусгасан огноо бусад гишүүдэд харагдана.":"챌린지를 끝내면 눌러서 표시하세요. 이름과 완료 날짜가 다른 교인에게 보입니다.","Бусдыг харах":"더 보기","Шинэ challenge":"새 챌린지","Дуусгасан":"완료","Өмнө нь энэ утсанд тэмдэглэсэн. Дахин дарж бүртгүүлээрэй.":"전에 이 휴대폰에 표시했습니다. 다시 눌러 등록하세요.","Өмнөх challenge-үүд":"이전 챌린지","өмнөх үе":"이전","Ачаалж байна…":"불러오는 중…","Одоогоор дуусгасан хүн алга. Хамтдаа эхэлцгээе!":"아직 완료한 사람이 없습니다. 함께 시작해요!","Хэл сурах":"외국어 배우기","Номын сан":"도서관","Ном хайх…":"책 검색…","Бүгд":"전체","Унших":"읽기","Олдсонгүй":"찾을 수 없습니다","Одоогоор ном нэмэгдээгүй байна":"아직 책이 없습니다","Сургаалт үгс":"잠언","Үүрийн залбирал":"새벽 기도","Өдөр бүрийн уншлага":"매일 읽기","Магтан дуу":"찬양","Жилийн Библи унших":"1년 성경 읽기","Ариун Библи":"성경","Дуу сонгоно уу":"찬양을 고르세요","YouTube-ээр нээх":"유튜브에서 열기","Одоогоор дуу нэмэгдээгүй байна":"아직 찬양이 없습니다","Өдөр бүр 2–3 бүлэг уншаад нэг жилд Библийг уншина. Сургаалт үгсийг сар бүр, Дуулалыг мягмар гарагийн үүрийн залбиралд уншина. Эхэлсэн өдрөөсөө тоологдоно.":"하루 2–3장씩 읽어 1년에 성경을 읽습니다. 잠언은 매달, 시편은 화요일 새벽 기도에 읽습니다. 시작한 날부터 셉니다.","Өмнөх өдөр":"이전 날","Дараах өдөр":"다음 날","Энэ өдрийнхийг бүгдийг уншсан":"이 날 분량 모두 읽음","Өнөөдөр рүү буцах":"오늘로 돌아가기","Ном бүрээр":"권별 보기","Удахгүй болох":"다가오는 일정","Календарь ›":"달력 ›","Чуулганы календарь":"교회 달력","Сайнмэдээний багууд":"전도팀","Залбирлын хүсэлт":"기도 요청","Бүх үйл явдал нэг дор":"모든 일정을 한눈에","Хүсэлтээ илгээх":"기도 요청 보내기","Өмнөх сар":"이전 달","Дараах сар":"다음 달","Энэ сарын үйл явдлууд":"이번 달 일정","Энэ өдөр үйл явдал алга":"이 날은 일정이 없습니다","Энэ сард тусгай үйл явдал алга":"이번 달 특별 일정이 없습니다","Үйл явдал":"행사","Сайнмэдээний баг":"전도팀","Мэдээ":"소식","Мөргөл":"예배","Да":"월","Мя":"화","Лх":"수","Пү":"목","Ба":"금","Бя":"토","Ня":"일","Баг бүрийн үйл ажиллагаа, төлөвлөгөө":"팀별 활동과 계획","Ахлагч":"팀장","Төлөвлөгөө удахгүй":"계획 곧 추가","Багуудын мэдээлэл удахгүй":"팀 정보 곧 추가","«Аливаа юмны төлөө залбирал, гуйлтаар Бурханд хүсэлтээ илэрхийл» — Филиппой 4:6":"«모든 일에 기도와 간구로 너희 구할 것을 하나님께 아뢰라» — 빌립보서 4:6","Юуны төлөө залбируулах вэ?":"무엇을 위해 기도할까요?","Нэрээ нууцлах":"이름 숨기기","Чуулганы гишүүдтэй хуваалцах":"교인들과 나누기","Хуваалцахгүй бол зөвхөн удирдагчид харна.":"나누지 않으면 교역자만 봅니다.","Хамтдаа залбирцгаая":"함께 기도해요","Хариулагдсан":"응답됨","Одоогоор хуваалцсан хүсэлт алга":"아직 나눈 기도 요청이 없습니다","Хүсэлтээ бичнэ үү.":"기도 요청을 적어 주세요.","Таны хүсэлтийг хүлээж авлаа. Бид тантай хамт залбирна.":"요청을 받았습니다. 함께 기도하겠습니다.","Илгээж чадсангүй.":"보내지 못했습니다.","Нэрээ нууцалсан":"익명","Цэс":"메뉴","Үсэг томруулах":"글자 크게","Нүүр хуудас":"홈","Нүүр":"홈","‹ Нүүр":"‹ 홈","Хэл сонгох":"언어","Мөргөлүүд":"예배 영상","Групп рүү орох":"그룹으로 가기","Мөргөлөө сонгоно уу":"예배를 고르세요","Одоогоор бичлэг алга":"아직 영상이 없습니다","Одоо шууд дамжуулж байна":"지금 생방송 중","Удахгүй шууд дамжуулна":"곧 생방송","Шууд үзэх":"생방송 보기","Хичээлийг нээх":"수업 열기","Материал нээх":"자료 열기","Видео үзэх":"영상 보기","Админ / багш нэвтрэх":"관리자 / 교사 로그인","Үсгийн хэмжээ":"글자 크기","Жижиг":"작게","Дунд":"보통","Том":"크게","Илүү том":"더 크게","Хамгийн том":"가장 크게",
+ko:{"Ном дээр дарж бүлгээ сонгоод уншина. Доор нь «Энэ бүлгийг уншсан» гэж дарахад дугаар ногоон болно.":"책을 누르고 장을 골라 읽으세요. 아래의 «이 장을 읽었어요»를 누르면 번호가 초록색이 됩니다.","Идэвхтэй оролцогчид":"활발한 참여자","Сүүлийн 3 challenge-д хамгийн идэвхтэй, хурдан оролцсон хүмүүс. Бие биеэ урамшуулцгаая! Нэр дээр дарж түүхийг нь үзнэ.":"최근 챌린지 3개에 활발하고 빠르게 참여한 분들입니다. 서로 격려해요! 이름을 누르면 기록을 볼 수 있습니다.","Ном дээр дарж Библиэ уншаад, дуусгаад дөрвөлжинг дарж тэмдэглээрэй. Таны нэр, дуусгасан огноо бусад гишүүдэд харагдана.":"책을 눌러 읽고, 다 읽으면 네모를 눌러 표시하세요. 이름과 완료 날짜가 다른 교인에게 보입니다.","Бусдыг харах":"더 보기","Шинэ challenge":"새 챌린지","Дуусгасан":"완료","Өмнө нь энэ утсанд тэмдэглэсэн. Дахин дарж бүртгүүлээрэй.":"전에 이 휴대폰에 표시했습니다. 다시 눌러 등록하세요.","Өмнөх challenge-үүд":"이전 챌린지","өмнөх үе":"이전","Ачаалж байна…":"불러오는 중…","Одоогоор дуусгасан хүн алга. Хамтдаа эхэлцгээе!":"아직 완료한 사람이 없습니다. 함께 시작해요!","Хэл сурах":"외국어 배우기","Номын сан":"도서관","Ном хайх…":"책 검색…","Бүгд":"전체","Унших":"읽기","Олдсонгүй":"찾을 수 없습니다","Одоогоор ном нэмэгдээгүй байна":"아직 책이 없습니다","Сургаалт үгс":"잠언","Үүрийн залбирал":"새벽 기도","Өдөр бүрийн уншлага":"매일 읽기","Магтан дуу":"찬양","Жилийн Библи унших":"1년 성경 읽기","Ариун Библи":"성경","Дуу сонгоно уу":"찬양을 고르세요","YouTube-ээр нээх":"유튜브에서 열기","Одоогоор дуу нэмэгдээгүй байна":"아직 찬양이 없습니다","Өдөр бүр 2–3 бүлэг уншаад нэг жилд Библийг уншина. Сургаалт үгсийг сар бүр, Дуулалыг мягмар гарагийн үүрийн залбиралд уншина. Эхэлсэн өдрөөсөө тоологдоно.":"하루 2–3장씩 읽어 1년에 성경을 읽습니다. 잠언은 매달, 시편은 화요일 새벽 기도에 읽습니다. 시작한 날부터 셉니다.","Өмнөх өдөр":"이전 날","Дараах өдөр":"다음 날","Энэ өдрийнхийг бүгдийг уншсан":"이 날 분량 모두 읽음","Өнөөдөр рүү буцах":"오늘로 돌아가기","Ном бүрээр":"권별 보기","Удахгүй болох":"다가오는 일정","Календарь ›":"달력 ›","Чуулганы календарь":"교회 달력","Сайнмэдээний багууд":"전도팀","Залбирлын хүсэлт":"기도 요청","Бүх үйл явдал нэг дор":"모든 일정을 한눈에","Хүсэлтээ илгээх":"기도 요청 보내기","Өмнөх сар":"이전 달","Дараах сар":"다음 달","Энэ сарын үйл явдлууд":"이번 달 일정","Энэ өдөр үйл явдал алга":"이 날은 일정이 없습니다","Энэ сард тусгай үйл явдал алга":"이번 달 특별 일정이 없습니다","Үйл явдал":"행사","Сайнмэдээний баг":"전도팀","Мэдээ":"소식","Мөргөл":"예배","Да":"월","Мя":"화","Лх":"수","Пү":"목","Ба":"금","Бя":"토","Ня":"일","Баг бүрийн үйл ажиллагаа, төлөвлөгөө":"팀별 활동과 계획","Ахлагч":"팀장","Төлөвлөгөө удахгүй":"계획 곧 추가","Багуудын мэдээлэл удахгүй":"팀 정보 곧 추가","«Аливаа юмны төлөө залбирал, гуйлтаар Бурханд хүсэлтээ илэрхийл» — Филиппой 4:6":"«모든 일에 기도와 간구로 너희 구할 것을 하나님께 아뢰라» — 빌립보서 4:6","Юуны төлөө залбируулах вэ?":"무엇을 위해 기도할까요?","Нэрээ нууцлах":"이름 숨기기","Чуулганы гишүүдтэй хуваалцах":"교인들과 나누기","Хуваалцахгүй бол зөвхөн удирдагчид харна.":"나누지 않으면 교역자만 봅니다.","Хамтдаа залбирцгаая":"함께 기도해요","Хариулагдсан":"응답됨","Одоогоор хуваалцсан хүсэлт алга":"아직 나눈 기도 요청이 없습니다","Хүсэлтээ бичнэ үү.":"기도 요청을 적어 주세요.","Таны хүсэлтийг хүлээж авлаа. Бид тантай хамт залбирна.":"요청을 받았습니다. 함께 기도하겠습니다.","Илгээж чадсангүй.":"보내지 못했습니다.","Нэрээ нууцалсан":"익명","Цэс":"메뉴","Үсэг томруулах":"글자 크게","Нүүр хуудас":"홈","Нүүр":"홈","‹ Нүүр":"‹ 홈","Хэл сонгох":"언어","Мөргөлүүд":"예배 영상","Групп рүү орох":"그룹으로 가기","Мөргөлөө сонгоно уу":"예배를 고르세요","Одоогоор бичлэг алга":"아직 영상이 없습니다","Одоо шууд дамжуулж байна":"지금 생방송 중","Удахгүй шууд дамжуулна":"곧 생방송","Шууд үзэх":"생방송 보기","Хичээлийг нээх":"수업 열기","Материал нээх":"자료 열기","Видео үзэх":"영상 보기","Админ / багш нэвтрэх":"관리자 / 교사 로그인","Үсгийн хэмжээ":"글자 크기","Жижиг":"작게","Дунд":"보통","Том":"크게","Илүү том":"더 크게","Хамгийн том":"가장 크게",
 "Мөргөлийн хуваарь":"예배 시간표","Энэ жилийн үг":"올해의 말씀","Библийн хичээл":"성경 공부","Мэдээ, зарлал":"소식·광고","Өргөл өргөх":"헌금하기","Зургийн цомог":"사진첩","Тусламж":"도움말","Админ":"관리자","Хаах":"닫기",
 "Монголын Ахлагчдын Чиглэлийн Чуулган":"몽골 장로교회",
 "«Тэд Елимд ирэхэд тэнд усны арван хоёр ундарга, далан далдуу мод байсан бөгөөд тэнд усны дэргэд тэд буудаллав.» — Гэтлэл 15:27":"«그들이 엘림에 이르니 거기 물샘 열둘과 종려 칠십 주가 있는지라 거기서 그들이 물 곁에 장막을 치니라» — 출애굽기 15:27",
@@ -2039,7 +2051,7 @@ function applyLang(){if(trBusy)return;trBusy=true;
   document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===LANG));
   $("langBtn").firstChild.nodeValue={mn:"МН",en:"EN",ko:"한"}[LANG];
   trBusy=false}
-function setLang(l){LANG=l;ls.set("elimLang",l);$("langMenu").hidden=true;renderBible();renderSB();renderReader();renderLibSongs();renderCal();applyLang();dynTr()}
+function setLang(l){LANG=l;ls.set("elimLang",l);$("langMenu").hidden=true;renderBible();renderSB();renderReader();renderLibSongs();renderCal();renderGames();applyLang();dynTr()}
 let trQueued=false;
 new MutationObserver(()=>{if(trBusy||trQueued)return;trQueued=true;requestAnimationFrame(()=>{trQueued=false;applyLang()})})
   .observe(document.body,{childList:true,subtree:true,characterData:true});
@@ -2141,13 +2153,37 @@ var CB=(()=>{try{return JSON.parse(ls.get("elimChB")||"null")}catch(e){return nu
 const chOn=()=>!!(ME&&ME.ch&&approved()&&API());
 const chDay=d=>{const x=ymd(String(d).slice(0,10));return !x?"":x.getFullYear()===new Date().getFullYear()?`${x.getMonth()+1}-р сарын ${x.getDate()}`:`${x.getFullYear()}.${pad(x.getMonth()+1)}.${pad(x.getDate())}`};
 const chMine=()=>{const o={},m=CB&&CB.list.find(p=>p.me);if(m)m.h.forEach(h=>{o[h.i]=h.d});return o};
+/* Challenge-ийн нэр, тайлбараас Библийн ном (бүлэг) олно: «Матай, Марк», «Ром 1-8», «1 Коринтын 13-р бүлэг».
+   «28 бүлэг», «2 удаа» мэт тоо хэмжээг бүлгийн дугаар гэж үзэхгүй. Товчлолыг (Мт, 1Ко) зөвхөн ард нь бүлэг байвал танина. */
+var CHRX=null;
+function chBooks(t){
+  if(!CHRX){const N=[];BOOKS.forEach((b,i)=>{N.push([b[0],i,0]);if(b[1]!==b[0])N.push([b[1],i,0])});
+    [["Дууллын",18],["Дуулалын",18],["Сургаалт",19],["Номлогч",20],["Соломоны дуулал",21],["Үйлсийн",43],["Эфес",48],["Илчлэл",65],["Илчлэлийн",65]].forEach(a=>N.push([a[0],a[1],0]));
+    BABR.forEach((a,i)=>{if(!["Дуу","Ном","Тоо"].includes(a)&&!N.some(n=>n[0]===a))N.push([a,i,1])});
+    N.sort((a,b)=>b[0].length-a[0].length);
+    CHRX={m:{},r:new RegExp("(^|[^а-яөүёa-z0-9])("+N.map(n=>n[0].replace(/^([123])\s*/,"$1(?:-?р)?\\s*")).join("|")+")(?:гийн|ийн|ын|ний|ны|н|ыг|ийг|г|аас|ээс|оос|өөс|д|т)?(?![а-яөүёa-z])(?:\\s+(?:ном|сайн мэдээ|захидал)[а-яөүё]*)?(?:[\\s:,(]*(\\d{1,3})(?![\\d])(?:\\s*[-–—]\\s*(\\d{1,3})(?!\\d))?(-?р)?(?:\\s*([а-яөүё]+))?)?","gi")};
+    N.forEach(n=>{const k=n[0].toLowerCase().replace(/\s/g,"");if(!(k in CHRX.m))CHRX.m[k]=n})}
+  const out=[],rx=CHRX.r;rx.lastIndex=0;let m;t=String(t||"");
+  while(m=rx.exec(t)){const n=CHRX.m[m[2].toLowerCase().replace(/^([123])-?р/,"$1").replace(/\s/g,"")];
+    const w=(m[6]||"").toLowerCase(),max=n?BOOKS[n[1]][3]:0;let c=+m[3]||0,c2=+m[4]||0;
+    /* «Марк 1 Коринт»: тоо нь дараагийн номынх; тоо хэмжээ; хэтэрсэн дугаар */
+    if(c&&(/^(удаа|өдөр|өдр|хоног|долоо|цаг|минут|сар|жил|хүн|ном|ишлэл)/.test(w)||(!c2&&!m[5]&&/^бүл/.test(w))||c>max))c=c2=0;
+    if(c&&!c2&&c<=3&&!m[5]&&w&&BOOKS.some(b=>b[0].toLowerCase().startsWith(c+" "+w.slice(0,4))))c=0;
+    /* тооноос цаашхийг дахин уншина */
+    if(m[3])rx.lastIndex=m.index+m[0].length-(m[0].length-m[0].lastIndexOf(m[2])-m[2].length);
+    if(!n||(n[2]&&!c))continue;
+    if(c2<=c||c2>max)c2=0;
+    if(!out.some(o=>o.bi===n[1]&&o.c===c))out.push({bi:n[1],c,c2})}
+  return out.filter(o=>o.c||!out.some(x=>x.bi===o.bi&&x.c))}
+function chBtns(c){const R=chBooks((c.title||"")+"\n"+(c.desc||"")).slice(0,12);
+  return `<span class="chb" data-notr>${R.map(x=>`<button type="button" data-cb="${x.bi}:${x.c}">📖 ${esc(bname(x.bi))}${x.c?" "+x.c+(x.c2?"–"+x.c2:""):""}</button>`).join("")||`<button type="button" data-cb="">📖 ${T3("Библи унших","Read the Bible","성경 읽기")}</button>`}</span>`}
 function renderGames(){const gl=$("gameList"),cl=$("chList");if(!gl||!cl)return;
   const G=cfg.games||[],C=cfg.challenges||[],st=chState(),on=chOn(),mine=on?chMine():{},key=c=>c.id||c.title;
   gl.innerHTML=G.map(g=>`<div class="game"><h4>${esc(g.name)}</h4>${g.desc?`<p>${esc(g.desc)}</p>`:""}${g.link?`<button type="button" class="glink" data-gl="${esc(g.link)}">Тоглох ›</button>`:""}</div>`).join("")||'<p class="glead">Одоогоор тоглоом нэмэгдээгүй. Удахгүй нэмнэ.</p>';
   const dn=c=>on?!!mine[key(c)]:!!st[c.title];
-  $("chLead").textContent=on?"Challenge-ээ хийж дуусгаад дарж тэмдэглээрэй. Таны нэр, дуусгасан огноо бусад гишүүдэд харагдана.":"Сонгосон challenge-ээ хийж дуусгаад дарж тэмдэглээрэй. Энэ утсан дээр хадгалагдана.";
+  $("chLead").textContent=on?"Ном дээр дарж Библиэ уншаад, дуусгаад дөрвөлжинг дарж тэмдэглээрэй. Таны нэр, дуусгасан огноо бусад гишүүдэд харагдана.":"Ном дээр дарж Библиэ уншаад, дуусгаад дөрвөлжинг дарж тэмдэглээрэй. Энэ утсан дээр хадгалагдана.";
   cl.innerHTML=C.map(c=>{const d=dn(c),k=key(c),at=mine[k]||"",lock=on&&(chBusy||!CB||(d&&at.slice(0,10)!==CB.today));
-    return `<label class="chl${d?" done":""}"><input type="checkbox" data-ch="${esc(on?k:c.title)}" ${d?"checked":""} ${lock?"disabled":""}><span><b>${esc(c.title)}</b><small>${esc(c.desc||"")}</small>${on&&d?`<small class="dn"><span>Дуусгасан</span>: <span>${chDay(at)}</span></small>`:""}${on&&!d&&st[c.title]?'<small>Өмнө нь энэ утсанд тэмдэглэсэн. Дахин дарж бүртгүүлээрэй.</small>':""}${on&&CB&&CB.win.includes(k)?'<span class="pt">Шинэ challenge</span>':""}</span></label>`}).join("")||'<p class="glead">Одоогоор challenge алга.</p>';
+    return `<div class="chl${d?" done":""}"><input type="checkbox" aria-label="${esc(c.title)}" data-ch="${esc(on?k:c.title)}" ${d?"checked":""} ${lock?"disabled":""}><span><b data-cb1>${esc(c.title)}</b><small data-cb1>${esc(c.desc||"")}</small>${chBtns(c)}${on&&d?`<small class="dn"><span>Дуусгасан</span>: <span>${chDay(at)}</span></small>`:""}${on&&!d&&st[c.title]?'<small>Өмнө нь энэ утсанд тэмдэглэсэн. Дахин дарж бүртгүүлээрэй.</small>':""}${on&&CB&&CB.win.includes(k)?'<span class="pt">Шинэ challenge</span>':""}</span></div>`}).join("")||'<p class="glead">Одоогоор challenge алга.</p>';
   const n=C.filter(dn).length,pc=C.length;
   $("chBar").style.width=(pc?Math.round(n/pc*100):0)+"%";$("chNum").textContent=n+"/"+pc;
   renderBoard()}
@@ -2166,6 +2202,11 @@ function chPut(j){CB={today:j.today,win:j.win,list:j.list};ls.set("elimChB",JSON
 async function chLoad(){if(!chOn()||chBusy)return;chShown=10;
   try{const j=await api({action:"chboard",token:token()});if(j.ok&&!chBusy){chPut(j);renderGames()}}
   catch(e){if(!CB)$("chBoard").innerHTML='<p class="glead">Интернэтэд холбогдоогүй байна.</p>'}}
+/* Ном эсвэл нэр дээр дарвал Библи рүү; зөвхөн дөрвөлжин нь «дууссан» гэж тэмдэглэнэ */
+$("chList").addEventListener("click",e=>{const x=e.target.closest("[data-cb],[data-cb1]");if(!x)return;
+  const b=x.dataset.cb!==undefined?x:x.closest(".chl").querySelector("[data-cb]");
+  if(!b.dataset.cb){RD.mode="books";RD.sel=null;RD.from=location.hash;RD.y=window.scrollY;RD.nav=1;location.hash="#read";return}
+  const [bi,c]=b.dataset.cb.split(":").map(Number);openReader(bi,c||0)});
 $("chList").addEventListener("change",async e=>{const i=e.target.closest("[data-ch]");if(!i)return;
   if(!chOn()){chSet(i.dataset.ch,i.checked);renderGames();return}
   if(chBusy)return;chBusy=true;const undo=!i.checked;let err="";
@@ -2189,7 +2230,7 @@ $("ideaSend").addEventListener("click",async()=>{const t=$("ideaTx").value.trim(
 route();
 
 // ==== Шинэ зүйлийн мэдэгдэл ба өглөөний сануулга ====
-var WHATSNEW=[{id:3,d:"2026-12-23",t:["Профайл хэсэгт «Ариун Библи татаж авах» товч нэмэгдлээ. Нэг удаа татвал Библийг интернэтгүй, хүлээлгүй уншина."]},{id:2,d:"2026-12-23",t:["Номын санд «Вестминстерийн итгэлийн өчил» ба «Белжигийн итгэлийн тунхаг» орлоо. Бүлэг бүрээр нь уншина.","Ном доторх ишлэл (жишээ нь Ром 3:23) дээр дарвал Библийн хэсэг гарна.","Магтан дууг эс тооцвол бусад номыг номын сангаас хаслаа."]}];
+var WHATSNEW=[{id:4,d:"2026-12-24",t:["«Жилийн Библи унших» хэсэгт номын бүлгийн дугаар дээр дарахад Библи шууд нээгдэж уншина.","Challenge доторх ном дээр дарахад Библийн тэр ном руу очно. «Challenge руу буцах» дарахад буцаж ирнэ."]},{id:3,d:"2026-12-23",t:["Профайл хэсэгт «Ариун Библи татаж авах» товч нэмэгдлээ. Нэг удаа татвал Библийг интернэтгүй, хүлээлгүй уншина."]},{id:2,d:"2026-12-23",t:["Номын санд «Вестминстерийн итгэлийн өчил» ба «Белжигийн итгэлийн тунхаг» орлоо. Бүлэг бүрээр нь уншина.","Ном доторх ишлэл (жишээ нь Ром 3:23) дээр дарвал Библийн хэсэг гарна.","Магтан дууг эс тооцвол бусад номыг номын сангаас хаслаа."]}];
 (function(){
   var chk=$("remChk"),row=$("remRow");
   if(window.Native&&Native.setMorning){row.style.display="flex";chk.checked=!!Native.getMorning();chk.onchange=function(){Native.setMorning(chk.checked)}}
@@ -2200,7 +2241,7 @@ var WHATSNEW=[{id:3,d:"2026-12-23",t:["Профайл хэсэгт «Ариун 
     o.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99999;display:flex;align-items:center;justify-content:center;padding:18px";
     o.innerHTML='<div style="background:#fff;color:#102a30;border-radius:16px;max-width:460px;width:100%;max-height:80vh;overflow:auto;padding:22px;font-size:1.05em;line-height:1.5"><h3 style="margin:0 0 10px">Шинэ зүйл</h3>'+fresh.map(function(w){return '<p style="margin:10px 0 4px;color:#5b7a82;font-size:.9em">'+w.d+'</p><ul style="margin:0 0 0 18px;padding:0">'+w.t.map(function(x){return '<li style="margin:6px 0">'+x+'</li>'}).join("")+'</ul>'}).join("")+'<button id="wnOk" style="margin-top:16px;width:100%;padding:14px;font-size:1.1em;border:0;border-radius:12px;background:#0B3D47;color:#fff">Ойлголоо</button></div>';
     document.body.appendChild(o);
-    o.querySelector("#wnOk").onclick=function(){ls.set("elimWN",String(WHATSNEW[WHATSNEW.length-1].id));o.remove()};
+    o.querySelector("#wnOk").onclick=function(){ls.set("elimWN",String(WHATSNEW[0].id));o.remove()};
   },900);
 })();
 }
