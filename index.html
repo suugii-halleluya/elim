@@ -638,6 +638,7 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 .glink:active{transform:translateY(1px)}
 .chl{display:flex;gap:12px;align-items:flex-start;border-bottom:2px solid var(--line);padding:12px 0}
 .chl>span{flex:1;min-width:0}.chl [data-cb1]{cursor:pointer}
+.chw{display:block;margin-top:6px;font-size:.92rem;font-weight:700;line-height:1.5}.chw span{display:block}
 .chb{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .chb button{min-height:48px;padding:0 14px;border-radius:14px;border:2px solid var(--coral);background:var(--card);color:var(--coral);font:inherit;font-weight:800;font-size:1rem;cursor:pointer}
 .chl:last-of-type{border-bottom:0}
@@ -1703,8 +1704,8 @@ const LISTS={
     f:(x,i)=>F("Дууны нэр",`songs.${i}.title`,x.title)+F("YouTube холбоос",`songs.${i}.url`,x.url,"url",'placeholder="https://youtu.be/…"')},
   games:{blank:()=>({name:"",desc:"",link:""}),
     f:(x,i)=>F("Тоглоомын нэр",`games.${i}.name`,x.name)+F("Тайлбар",`games.${i}.desc`,x.desc||"","textarea")+F("Линк (заавал биш)",`games.${i}.link`,x.link||"","url",'placeholder="https://…"')},
-  challenges:{blank:()=>({title:"",desc:""}),
-    f:(x,i)=>F("Challenge нэр",`challenges.${i}.title`,x.title)+F("Тайлбар",`challenges.${i}.desc`,x.desc||"","textarea")},
+  challenges:{blank:()=>{const n=new Date();return {title:"",desc:"",min:0,start:`${n.getFullYear()}-${pad(n.getMonth()+1)}-${pad(n.getDate())}`,end:""}},
+    f:(x,i)=>F("Challenge нэр",`challenges.${i}.title`,x.title)+F("Тайлбар",`challenges.${i}.desc`,x.desc||"","textarea")+F("Нийт хэдэн минут",`challenges.${i}.min`,x.min||"","number",'min="0" placeholder="Жишээ: 60"')+F("Эхлэх өдөр",`challenges.${i}.start`,x.start||String(x.added||"").slice(0,10),"date")+F("Дуусах өдөр",`challenges.${i}.end`,x.end||"","date")},
   teams:{blank:()=>({name:"",leader:"",desc:"",plans:[]}),
     f:(x,i)=>F("Багийн нэр",`teams.${i}.name`,x.name)+F("Ахлагч",`teams.${i}.leader`,x.leader)+F("Үйл ажиллагаа, тайлбар",`teams.${i}.desc`,x.desc,"textarea")+`<div class="sub2l"><b>Төлөвлөгөө</b>${(x.plans||[]).map((p,j)=>`<div class="row">${F("Огноо",`teams.${i}.plans.${j}.date`,p.date,"date")+F("Цаг",`teams.${i}.plans.${j}.time`,p.time,"time")+F("Юу хийх",`teams.${i}.plans.${j}.title`,p.title)+F("Тайлбар",`teams.${i}.plans.${j}.note`,p.note)}<button type="button" class="del" data-del="teams.${i}.plans.${j}" aria-label="Устгах">✕</button></div>`).join("")}<button type="button" class="add" data-add="teams.${i}.plans">+ Төлөвлөгөө нэмэх</button></div>`},
   plans:{blank:()=>({date:todayStr(),time:"",title:"",note:""})},
@@ -2177,13 +2178,19 @@ function chBooks(t){
   return out.filter(o=>o.c||!out.some(x=>x.bi===o.bi&&x.c))}
 function chBtns(c){const R=chBooks((c.title||"")+"\n"+(c.desc||"")).slice(0,12);
   return `<span class="chb" data-notr>${R.map(x=>`<button type="button" data-cb="${x.bi}:${x.c}">📖 ${esc(bname(x.bi))}${x.c?" "+x.c+(x.c2?"–"+x.c2:""):""}</button>`).join("")||`<button type="button" data-cb="">📖 ${T3("Библи унших","Read the Bible","성경 읽기")}</button>`}</span>`}
+/* Минут, эхлэх, дуусах өдөр. Эхлэх өдөр хоосон бол нэмсэн өдрийг нь авна. */
+function chWhen(c){const s=ymd(c.start||String(c.added||"").slice(0,10)),e=ymd(c.end),n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate()),L=[];
+  if(+c.min>0)L.push("⏱ "+T3(`Нийт ${+c.min} минут`,`${+c.min} minutes in total`,`총 ${+c.min}분`));
+  if(s){const d=fmtDate(s);L.push("📅 "+(s>t?T3(`${d}-нд эхэлнэ`,`Starts ${d}`,`${d} 시작`):T3(`${d}-нд эхэлсэн`,`Started ${d}`,`${d} 시작`)))}
+  if(e){const d=fmtDate(e),k=Math.round((e-t)/864e5);L.push("🏁 "+(k<0?T3(`${d}-нд дууссан`,`Ended ${d}`,`${d} 종료`):T3(`${d}-нд дуусна`,`Ends ${d}`,`${d} 마감`)+" · "+(k?T3(`${k} өдөр үлдсэн`,`${k} day${k>1?"s":""} left`,`${k}일 남음`):T3("өнөөдөр дуусна","ends today","오늘 마감"))))}
+  return L.length?`<span class="chw" data-notr>${L.map(x=>`<span>${esc(x)}</span>`).join("")}</span>`:""}
 function renderGames(){const gl=$("gameList"),cl=$("chList");if(!gl||!cl)return;
   const G=cfg.games||[],C=cfg.challenges||[],st=chState(),on=chOn(),mine=on?chMine():{},key=c=>c.id||c.title;
   gl.innerHTML=G.map(g=>`<div class="game"><h4>${esc(g.name)}</h4>${g.desc?`<p>${esc(g.desc)}</p>`:""}${g.link?`<button type="button" class="glink" data-gl="${esc(g.link)}">Тоглох ›</button>`:""}</div>`).join("")||'<p class="glead">Одоогоор тоглоом нэмэгдээгүй. Удахгүй нэмнэ.</p>';
   const dn=c=>on?!!mine[key(c)]:!!st[c.title];
   $("chLead").textContent=on?"Ном дээр дарж Библиэ уншаад, дуусгаад дөрвөлжинг дарж тэмдэглээрэй. Таны нэр, дуусгасан огноо бусад гишүүдэд харагдана.":"Ном дээр дарж Библиэ уншаад, дуусгаад дөрвөлжинг дарж тэмдэглээрэй. Энэ утсан дээр хадгалагдана.";
   cl.innerHTML=C.map(c=>{const d=dn(c),k=key(c),at=mine[k]||"",lock=on&&(chBusy||!CB||(d&&at.slice(0,10)!==CB.today));
-    return `<div class="chl${d?" done":""}"><input type="checkbox" aria-label="${esc(c.title)}" data-ch="${esc(on?k:c.title)}" ${d?"checked":""} ${lock?"disabled":""}><span><b data-cb1>${esc(c.title)}</b><small data-cb1>${esc(c.desc||"")}</small>${chBtns(c)}${on&&d?`<small class="dn"><span>Дуусгасан</span>: <span>${chDay(at)}</span></small>`:""}${on&&!d&&st[c.title]?'<small>Өмнө нь энэ утсанд тэмдэглэсэн. Дахин дарж бүртгүүлээрэй.</small>':""}${on&&CB&&CB.win.includes(k)?'<span class="pt">Шинэ challenge</span>':""}</span></div>`}).join("")||'<p class="glead">Одоогоор challenge алга.</p>';
+    return `<div class="chl${d?" done":""}"><input type="checkbox" aria-label="${esc(c.title)}" data-ch="${esc(on?k:c.title)}" ${d?"checked":""} ${lock?"disabled":""}><span><b data-cb1>${esc(c.title)}</b><small data-cb1>${esc(c.desc||"")}</small>${chWhen(c)}${chBtns(c)}${on&&d?`<small class="dn"><span>Дуусгасан</span>: <span>${chDay(at)}</span></small>`:""}${on&&!d&&st[c.title]?'<small>Өмнө нь энэ утсанд тэмдэглэсэн. Дахин дарж бүртгүүлээрэй.</small>':""}${on&&CB&&CB.win.includes(k)?'<span class="pt">Шинэ challenge</span>':""}</span></div>`}).join("")||'<p class="glead">Одоогоор challenge алга.</p>';
   const n=C.filter(dn).length,pc=C.length;
   $("chBar").style.width=(pc?Math.round(n/pc*100):0)+"%";$("chNum").textContent=n+"/"+pc;
   renderBoard()}
