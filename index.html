@@ -1930,9 +1930,11 @@ $("saveBtn").addEventListener("click",async()=>{
   if(bad){admMsg("Холбоос https:// -ээр эхлэх ёстой",false);return}
   draft.services.forEach(s=>{s.day=Number(s.day)||0;s.len=Number(s.len)||120});
   $("saveBtn").disabled=true;admMsg("Хадгалж байна…",true);
-  try{const j=await api({pin:pin(),action:"save",cfg:draft});
+  try{let j=await api({pin:pin(),action:"save",cfg:draft}),msg="Өргөлийн данс солих гэж байна. Чуулганы имэйл рүү 6 оронтой код илгээлээ. Кодоо оруулна уу:";
+    while(!j.ok&&(j.error==="code"||j.error==="codebad")){const code=prompt(msg);if(!code){$("saveBtn").disabled=false;admMsg("Код оруулаагүй тул юу ч хадгалагдсангүй.",false);return}
+      j=await api({pin:pin(),action:"save",cfg:draft,code:code.trim()});msg="Код буруу байна. Дахин оруулна уу:"}
     if(!j.ok)throw j.error;dirty=false;draft=null;applyCfg(j.cfg);buildForm();admMsg("Хадгаллаа ✓ Бүх утсанд шинэчлэгдэнэ.",true)}
-  catch(err){$("saveBtn").disabled=false;admMsg(err==="pin"?"ПИН хүчингүй, дахин нэвтэрнэ үү":"Хадгалж чадсангүй, дахин оролдоно уу",false)}});
+  catch(err){$("saveBtn").disabled=false;admMsg(err==="pin"?"ПИН хүчингүй, дахин нэвтэрнэ үү":err==="codeold"?"Кодын хугацаа дууссан. «Хадгалах» дарж шинэ код авна уу.":err==="many"?"Хэт олон код илгээлээ. 1 цагийн дараа оролдоно уу.":err==="mail"?"Код бүхий имэйл явуулж чадсангүй. Данс солигдоогүй.":"Хадгалж чадсангүй, дахин оролдоно уу",false)}});
 $("syncNow").addEventListener("click",()=>{admMsg("Шинэчилж байна…",true);doSync(true)});
 /* ===== Хэл: Монгол / English / 한국어 ===== */
 const I18N={
